@@ -1,0 +1,454 @@
+# Catalog: batch 2 (8 reference photos, Columbia GS control room)
+
+Notes: Tag IDs are transcribed as printed. "?" marks partly legible text. "unreadable" marks text I could not make out. Photos are handheld and some are angled or fisheye, so small labels carry low confidence.
+
+---
+
+## 2026-05-01-08-34-28-786.jpg
+
+- **Scene:** Benchboard, centre section, straight-on view. Upper-centre shows the RMW operator console CRT and key switches. Upper-left and upper-right show APRM and RBM monitors. Lower half shows the rod-select matrix and the rod-motion control panels.
+- **Panel / area identifier:** "PPC-CRT-RWM" / "RMW OPERATORS CONSOLE" (printed label under the CRT). Also "APRM CHANNELS 1 & 3 / APRM-MON-ODA1" and "APRM CHANNELS 2 & 4 / APRM-MON-ODA2" on the upper panel. "RBM CHANNEL A / RBM-MON-ODA/A" and "RBM CHANNEL B / RBM-MON-ODA/B" on the lower monitors. "IRM/APRM/RBM MONITORS" label on the bench edge. "SDV SYSTEM" at the far right.
+- **Systems visible:** RMW (rod worth minimizer), APRM, RBM (rod block monitor), IRM range select, reactor scram (A1/B1, A2/B2), rod drift and rod motion overrides, RDCS/RPIS status, rod-select matrix, SDV vent/drain test, Yokogawa digital indicators (APRM / RBM).
+- **Components (approx. counts):**
+  - 2 AVERAGE POWER RANGE MONITOR CRT screens (upper left and right).
+  - 2 ROD BLOCK MONITOR CRT screens (lower left and right).
+  - 1 RMW operator CRT (beige bezel), 1 key switch with label "BYPASS SWITCH", 1 rotary "REACTOR MODE" switch, 1 "FOUR ROD DISPLAY" thumbwheel readout (shows 4 8 4 8, with the digits 4 8 4 8 on the top row and 4 8 4 8 on the bottom).
+  - Upper panel: ~20 red-lit "FULL IN / DRIFT" pushbuttons and ~10 "ADSCM" or similar small pushbuttons (labels unreadable), in a dark trapezoid.
+  - 2 scram pushbuttons (red mushroom, in red-edged plates), 2 more in the upper right.
+  - 4 Yokogawa digital indicators (2 left, 2 right) and 2 small Yokogawa units at top left and top right.
+  - 2 IRM range-select GE switches on the lower left, 2 on the lower right, 2 more at the lower far left and far right.
+  - Approx. 200+ rod-select pushbuttons in a circular matrix (centre).
+  - Rod-motion pushbuttons: 2 amber "INSERT BLOCK" and "WITHDRAW BLOCK" on the right, 2 amber lamps "INSERT"/"WITHDRAW" lower right, 1 "SETTLE" pushbutton.
+  - Left panel: "STABILIZER VALVES" with 2 pushbuttons at top, 1 "ACCUMULATOR TROUBLE" amber, 1 "ROD SELECTION" pushbutton, 1 "SELECT BLOCK" amber, 2 "ROD DRIFT" amber pushbuttons, 1 "CONTINUOUS WITHDRAW" pushbutton, 1 red mushroom, 1 amber pushbutton "CONTINUOUS" / "INSERT", 1 "NO ROD SEL" pushbutton.
+- **Legible text labels (exact):**
+  - "PPC-CRT-RWM"
+  - "RMW OPERATORS CONSOLE"
+  - "NORMAL BYPASS"
+  - "BYPASS SWITCH"
+  - "REACTOR MODE"
+  - "FOUR ROD DISPLAY"
+  - "AVERAGE POWER RANGE MONITOR" (x2)
+  - "ROD BLOCK MONITOR" (x2)
+  - "APRM CHANNELS 1 & 3" / "APRM-MON-ODA1"
+  - "APRM CHANNELS 2 & 4" / "APRM-MON-ODA2"
+  - "RBM CHANNEL A" / "RBM-MON-ODA/A"
+  - "RBM CHANNEL B" / "RBM-MON-ODA/B"
+  - "IRM/APRM/RBM MONITORS"
+  - "SDV SYSTEM"
+  - "IRM RANGE SELECT" (x2)
+  - "IRM CHANNEL A", "IRM CHANNEL C", "IRM CHANNEL E" (lower left, partly visible), "IRM CHANNEL B", "IRM CHANNEL D", "IRM CHANNEL F", "IRM CHANNEL H" (lower right, partly visible)
+  - "RANGE SWITCH" (x4 visible)
+  - "STABILIZER VALVES"
+  - "ACCUMULATOR TROUBLE"
+  - "ROD SELECTION"
+  - "SELECT BLOCK"
+  - "ROD DRIFT"
+  - "ROD MOTION OVERRIDES"
+  - "CONTINUOUS WITHDRAW"
+  - "CONTINUOUS" / "INSERT" / "WITHDRAW" (bottom-left panel, partly visible)
+  - "NO ROD SEL"
+  - "RDCS STATUS"
+  - "ROD BYPASSED" (amber, likely)
+  - "ROD SEQUENCE CONTROL" or similar (amber, unreadable)
+  - "RPIS STATUS"
+  - "DATA BAD" (amber, likely; medium)
+  - "ROD MOTION BLOCKS"
+  - "INSERT BLOCK"
+  - "WITHDRAW BLOCK"
+  - "ROD MOTION CONTROLS"
+  - "SETTLE"
+  - "INSERT", "WITHDRAW" (lower right)
+  - "REACTOR SCRAM" plates: "REACTOR SCRAM CHANNEL A1" (partly, "?"), "PUSH BOTH A1/B1 TO SCRAM" (partly, "?"), and right-hand equivalent "REACTOR SCRAM CHANNEL B1 / A2 / B2" (unreadable)
+  - Yokogawa displays (left): "APRM 3 104.9", "APRM 1 0.0" (values read as 104.9 and 0.0). Lower-left small label "RBM/APRM/IRM LR-6C3C" (low, "?")
+  - Yokogawa displays (right): "APRM 4 103.3", "RBM B 0.0", "APRM 2 98.2" (partly visible; 98.2 on screen edge)
+  - "RBM CHANNEL B" on the RBM monitor face.
+  - Upper-left small units: "PERIOD" with "A" and "B" tiles (low).
+  - Upper-right small unit: "PERIOD" with "C" and "D" tiles (low); "SRM C" "SRM D" and "SRM-LR-6C3B"? (low, partly unreadable)
+  - Rod-select grid labels (sample, read in several cells): "18-59", "22-59", "26-55", "30-55", "34-59", "38-59", "42-55", "10-51", "14-55", "18-55", "22-55", "26-51", "30-51", "34-51", "38-51", "42-51", "46-51", "50-51", "54-47", "58-43", "02-43", "06-43", "10-43", "14-43", "18-43", "22-43", "26-43", "30-43", "34-43", "38-43", "42-43", "46-43", "50-43", "54-43", "58-39", "02-39", "06-39"... (dense grid; the full set is not transcribed here). Also "02-18", "06-19", "10-19", "14-19", "18-19", "22-19", "26-19", "30-19", "34-19", "38-19", "42-19", "46-19", "50-19", "54-19", "58-19" (lower rows, partly visible).
+  - Circle-grid bottom labels: "02-03"? "06-03"? (unreadable at this scale)
+  - "NO ROD SEL"
+- **Layout notes:**
+  - Light blue bench, black or dark-grey control blocks.
+  - Top: a dark red-lit APRM/IRM pushbutton block spanning the top centre, with white-face labels.
+  - Centre: RMW CRT (beige) above two rows of Yokogawa/CRT monitors.
+  - Lower centre: rod-select grid (light grey pushbuttons, black keyboards).
+  - Lower left: stabilizer-valves and rod-motion-override panel (black face).
+  - Lower right: RDCS/RPIS and rod-motion-controls panel (black face).
+  - Far right: SDV system with four vent-test pushbuttons (2 grey and 2 red/green lamps) and "HEADER VENT" lamps.
+- **Confidence:**
+  - Scene and system identification: high.
+  - Panel label "PPC-CRT-RWM / RMW OPERATORS CONSOLE": high.
+  - APRM and RBM panel labels: high.
+  - Rod-select grid labels: medium (only a subset read).
+  - Yokogawa values and "RBM/APRM/IRM LR-6C3C": low to medium.
+  - Scram pushbutton labels: low.
+
+---
+
+## 2026-05-01-08-34-31-968.jpg
+
+- **Scene:** Wide benchboard view, angled slightly left, wide-angle distortion at the edges. Shows the upper annunciator panels at both top corners, the SRM and SBLC section, the RMW/APRM centre, the rod-select grid, and the RDCS/RPIS panel.
+- **Panel / area identifier:** "SRM A/B MONITORS" and "SRM C/D MONITORS" (box labels). "STANDBY LIQUID CONTROL" (box label). "RFW CONTROL SYSTEM" and "SDV SYSTEM" at lower right. "CRD SYSTEM" at left edge. "ROD SELECT" printed at the bottom edge. "IRM/APRM/RBM MONITORS" on the bench edge. "BACKUP SCRAM SYSTEM" (label under scram-group solenoid lamps). "SCRAM GROUP SOLENOID" (label). Upper-left and upper-right annunciator plates: unreadable from this view (see 08-34-41 for partial text).
+- **Systems visible:** SRM (source range monitor), SBLC (standby liquid control), RFW control (feedwater control), SDV (scram discharge volume), RPS scram (group solenoid lamps, backup scram system), IRM/APRM/RBM, RDCS/RPIS, rod-select matrix, CRD.
+- **Components (approx. counts):**
+  - 2 scram-group-solenoid lamps (pale, top centre-left) and 2 more (top centre-right), with 2 amber backup scram lamps below each.
+  - 4 SRM-area Yokogawa indicators (centre left) and 4 more (centre right).
+  - Several dual-indicator panels with analog scales (tape-type meters) on both sides of the SRM box.
+  - 2 keyswitches on the SBLC panel (labelled "OFF OPEN" positions, low).
+  - SBLC: 4 green/red lamp pairs, 2 switches with keys attached.
+  - 2 red-collar scram pushbuttons (red plate, centre-left) and 2 more (red plate, centre-right).
+  - Upper-right SRM C/D monitors and RFW monitor boxes outlined in red.
+  - Rod-select matrix (centre, roughly 200+ pushbuttons).
+  - RDCS/RPIS panel (right of matrix, black face) with amber pushbuttons.
+- **Legible text labels (exact):**
+  - "SRM A/B MONITORS"
+  - "SRM C/D MONITORS"
+  - "STANDBY LIQUID CONTROL"
+  - "SCRAM GROUP SOLENOID" (over the lamps)
+  - "BACKUP SCRAM SYSTEM" (under the amber lamps)
+  - "RFW CONTROL SYSTEM"
+  - "SDV SYSTEM"
+  - "CRD SYSTEM"
+  - "IRM/APRM/RBM MONITORS"
+  - "ROD SELECT" (bottom edge)
+  - "RDCS STATUS", "RPIS STATUS", "ROD MOTION BLOCKS", "ROD MOTION CONTROLS", "ROD MOTION OVERRIDES", "STABILIZER VALVES" (black panel)
+  - "CONTINUOUS", "INSERT", "WITHDRAW" (lower left panel, partly visible)
+  - "INSERT", "WITHDRAW" (lower right panel, partly visible)
+  - "SRM CHANNEL", "SRM A" / "SRM B" (small labels on the Yokogawa/indicator boxes, partly unreadable)
+  - Yokogawa values visible: "101.4" and "105.8 / 0.0" (left); "101.6 / 0.0" and "99.1" (right)
+  - "SRM LOW LOW" / "SRM HIGH" (tiles on SRM units, partly unreadable)
+  - "SRM DRIVE" (small tile), "SRM INTERMEDIATE STATUS DISPLAY" (partially readable on upper left plate, low)
+  - SBLC lamp labels: "TEST TANK HEATER" (low), "STORAGE TANK LEVEL" (low), "STORAGE TANK TEMP" (low)
+  - Upper-left and upper-right annunciator tiles: unreadable at this scale.
+- **Layout notes:**
+  - Centre: large black rod-select/RMW board above the rod-select grid.
+  - Left of centre: SRM A/B box (tape meters and a Yokogawa unit).
+  - Right of centre: SRM C/D box and SBLC box (with its label at top, lamps and keyswitches below).
+  - Lower left: IRM range switches and ROD MOTION OVERRIDES panel.
+  - Lower right: RFW and SDV systems, with two Yokogawa-type units and the RPIS panel.
+  - Colours: light blue bench, dark grey/black panels, red scram plates, amber and green lamps.
+- **Confidence:**
+  - Scene and system identification: high.
+  - Box and system labels (SRM A/B, SRM C/D, SBLC, RFW CONTROL SYSTEM, SDV SYSTEM, CRD SYSTEM): high.
+  - Yokogawa values: medium.
+  - SBLC lamp labels and SRM tile labels: low.
+
+---
+
+## 2026-05-01-08-34-41-856.jpg
+
+- **Scene:** Angled view of the benchboard from the right side. Shows the RFW control section, RFW monitor box, SDV section, IRM range switches and reactor scram plates. The left shows the SRM/SBLC block. The top right shows the feedwater pump monitor.
+- **Panel / area identifier:** "STANDBY LIQUID CONTROL", "SRM C/D MONITORS", "SRM A/B MONITORS" (above the centre box), "RFW MONITORS" (red-outlined box), "RFW CONTROL SYSTEM", "SDV SYSTEM", "IRM RANGE SELECT", "RFW TURBINE A" (lower right console), "IRM/APRM/RBM MONITORS", "REACTOR SCRAM LOGIC A RESET" / "REACTOR SCRAM LOGIC B RESET" (lower centre). Annunciator plate top right: partly legible "ANN PANEL ... A8" (exact tag unreadable).
+- **Systems visible:** RFW control and monitoring (feedwater pump A and B speed/discharge), SBLC, SRM, IRM range select, SDV, reactor scram logic reset, RPS monitors, annunciator.
+- **Components (approx. counts):**
+  - 1 feedwater pump monitor (dark bezel, top right, with 2 small CRT-style windows showing "Feedwater Pump RFW-P-1A" and "RFW-P-1B" readings, medium confidence on the tags).
+  - 1 RFW control unit (small dark module with green/red LEDs, centre).
+  - 1 RFW control keypad module (black box, centre).
+  - 2 RFW control switches (black lever switches with "RFW CONTROL" labels) at the centre-lower.
+  - 3 scram reset pushbuttons (2 with "RESET" labels, 1 on the lower far right).
+  - 4 amber/red scram lamps (lower centre).
+  - 6 Yokogawa-type digital indicators in the centre and right (values readable below).
+  - 2 RFW monitor analog panels (tape-type meters, red outline).
+  - Lower-right RFW turbine A section with approx. 10 green/red lamp pairs and 6 lever switches (not all labels readable).
+- **Legible text labels (exact):**
+  - "STANDBY LIQUID CONTROL"
+  - "SRM C/D MONITORS"
+  - "SRM A/B MONITORS"
+  - "RFW MONITORS"
+  - "RFW CONTROL SYSTEM"
+  - "SDV SYSTEM"
+  - "IRM RANGE SELECT"
+  - "IRM CHANNEL E", "IRM CHANNEL F" (lower-left range switches, partly readable)
+  - "IRM CHANNEL G", "IRM CHANNEL H" (lower-right range switches, partly readable)
+  - "RANGE SWITCH" (x4)
+  - "RFW TURBINE A"
+  - "REACTOR SCRAM LOGIC A RESET" (partly)
+  - "REACTOR SCRAM LOGIC B RESET" (partly)
+  - "RESET" (x2 pushbuttons, lower right and lower centre)
+  - "IRM/APRM/RBM MONITORS"
+  - "ROD SELECT" (partly)
+  - "RFW-P-1A", "RFW-P-1B" (feedwater pump monitor; medium)
+  - "Actual Speed (rpm)", "Discharge Pressure (psig)" (feedwater pump monitor labels; medium)
+  - Feedwater pump values: "4843" and "1105" (A), "4744" and "1105" (B) (medium)
+  - "Model AUTO" (feedwater pump monitor; medium)
+  - Yokogawa values: "101.8 / 0.0", "100.1", "14.73" (total steam flow), "15.44" (total feed flow), "39.61", "36.39", "1021.8", "14.49" (medium)
+  - "TOTAL STEAM FLOW PLUS" / "TOTAL FEED FLOW PLUS" (partly readable; "?")
+  - "SRM STATUS", "SRM CHANNEL" tile labels (low)
+  - Annunciator plate top right: "ANN PANEL ... A8" (partly; low)
+- **Layout notes:**
+  - Left: SRM/SBLC box with tape meters, Yokogawa units, and a keyswitch on the SBLC block below the lamps.
+  - Centre-top: red-outlined RFW MONITORS box with 4 tape-type meters.
+  - Centre-lower: RFW control unit and 2 lever switches.
+  - Right: RFW turbine A section on a lower console, with lamps and lever switches; a dark feedwater-pump monitor at top right.
+  - Colours: light blue bench, dark grey/black modules, green and red lamps, red and white labels.
+- **Confidence:**
+  - Scene and system identification: high.
+  - RFW CONTROL SYSTEM, SDV SYSTEM, RFW MONITORS, STANDBY LIQUID CONTROL: high.
+  - RFW-P-1A / RFW-P-1B tags and pump speeds: medium.
+  - Scram reset labels: medium.
+  - Annunciator tag: low.
+
+---
+
+## 2026-05-01-08-38-43-926.jpg
+
+- **Scene:** Close-up of a single chart recorder (CMS-TR-5 family) mounted on the benchboard. Shows the digital readout, the paper chart and the front-panel buttons. Labels above the unit are cut off at the top edge.
+- **Panel / area identifier:** "CMS-TR-5" (printed on the chart legend plate). Labels above the recorder: "LPCS-P-1", "RHR-P-2A", "CONDUCT" (partly visible).
+- **Systems visible:** Containment monitoring / drywell and suppression pool temperatures (per the chart legend), with an LPCS and RHR pump label above.
+- **Components (approx. counts):**
+  - 1 chart recorder (grey housing) with a dark digital display (2 channels shown).
+  - 1 red seven-segment alarm-status readout ("02").
+  - Front buttons: "MAN PRINT", "LIST", "CHART FEED", "SCAN" (blue), "PRINT" (blue), "DISPLAY", "FORMAT", "MODE", up and down arrow pushbuttons, "GP-IB REMOTE" / "LOCAL" pushbutton.
+  - Status LEDs and legend text along the front bezel: "CLOCK", "DATA AUTO", "DATA MAN (▼▲)", "ALARM SEARCH", "OPTION", "MULTIPLE", "TREND", "LOGGING", "NORMAL", "PRINT on ALARM", "CHANGE on ALARM".
+  - 1 paper chart (rolling, with trend lines, scale 0 to 100 % on the lower axis and 50 to 400 °F).
+  - 1 "BUSY" indicator (grey pushbutton-like plate at lower right).
+  - 1 red-bordered sticker, lower right.
+- **Legible text labels (exact):**
+  - "LPCS-P-1" (top, partly visible)
+  - "RHR-P-2A" (top, partly visible)
+  - "CONDUCT" (top right, partly visible)
+  - "ALARM STATUS"
+  - "DISPLAY"
+  - "FORMAT"
+  - "MODE"
+  - "MAN PRINT"
+  - "SCAN"
+  - "LIST"
+  - "PRINT"
+  - "CHART FEED"
+  - "DATA AUTO", "DATA MAN (▼▲)", "ALARM SEARCH", "OPTION", "MULTIPLE"
+  - "TREND", "LOGGING"
+  - "NORMAL", "PRINT on ALARM", "CHANGE on ALARM"
+  - "CLOCK"
+  - "GP-IB" / "REMOTE" / "LOCAL"
+  - Display (channel 1): "A01   107.9 °F"
+  - Display (channel 2): "A02   59.7 °F"
+  - Display function-key labels: "F1", "F2", "F3", "F4"
+  - Alarm status number: "02"
+  - "BUSY"
+  - Chart legend (lower left, black plate):
+    - "AO1  AVG DRYWELL TEMP (NORMAL OPERATION)  °F"
+    - "220  AVG SUPP POOL TEMP (UPPER LEVEL)  °F"
+    - "109  WETWELL AIR TEMP  °F"
+    - "110  AVG DRYWELL TEMP (POST ACCIDENT)  °F"
+    - "CMS-TR-5"
+    - Small print at the right end of the legend: "892075 CMS-TR-5" (low, partly unreadable)
+  - Red-bordered sticker (lower right): "IF SP LEVEL DECREASES TO L... / MONITOR PT 102 FOR SP TAV" (partly obscured; "PT 102" medium, "SP TAV" medium). Small fields: "SM", "DATE", "#" (handwritten fields blank).
+  - Chart scale labels: "0 10 20 30 40 50 60 70 80 90 100 %" and "50 100 150 200 250 300 350 400 °F" (sampled).
+- **Layout notes:**
+  - Top: light blue benchboard with three labels (LPCS-P-1, RHR-P-2A, CONDUCT) on white plates, and a red stripe.
+  - Middle: the recorder (grey housing) fills the width. Digital display to the left, buttons on the right.
+  - Lower centre: paper chart with blue, red and green trend lines.
+  - Lower left: black legend plate with coloured tags (purple AO1, red 220, green 109, blue 110).
+  - Lower right: "BUSY" plate and a red-bordered sticker.
+- **Confidence:**
+  - Recorder type and scene: high.
+  - Legend lines (AO1, 220, 109, 110): high.
+  - Digital values 107.9 °F and 59.7 °F: high.
+  - Tag "CMS-TR-5": high.
+  - Labels above the unit (LPCS-P-1, RHR-P-2A, CONDUCT): high for LPCS-P-1 and RHR-P-2A; low for CONDUCT (cut off).
+  - Sticker text: medium.
+
+---
+
+## 2026-05-01-08-40-31-658.jpg
+
+- **Scene:** Close-up of the MSIV isolation and ADS panel section on the benchboard, centre. Shows two MSIV isolation logic blocks and the start of the ADS valve lamp block at right.
+- **Panel / area identifier:** "MSIV ISOLATION LOGIC A", "MSIV ISOLATION LOGIC B" (plates). "ADS 1" (bottom right plate, partly visible). Plate above: "PUSH BOTH LOGIC A/B FOR ISOL / PUSH LOGIC B FOR OUTBD ISOL".
+- **Systems visible:** MSIV isolation logic (A and B), RHR-RMS (RHR shutdown cooling / RMS valves), ADS (automatic depressurization system) valve status lamps.
+- **Components (approx. counts):**
+  - 2 red-guarded pushbuttons (red plate, chrome bezel, white arrow symbol), one per MSIV logic block.
+  - 4 small lamps (2 per logic block, dark or unlit at this moment; "DISARMED" / "ARMED" legend).
+  - 2 keyswitches with 3 positions (chrome, labelled "RESET", "CLOSE", "OPEN" on a black plate above).
+  - 6 red lamps (ADS valve status), arranged 2 + 2 + 2 (partly visible on the right edge).
+  - ADS valve labels (3 groups).
+- **Legible text labels (exact):**
+  - "PUSH BOTH LOGIC A/B FOR ISOL"
+  - "PUSH LOGIC B FOR OUTBD ISOL"
+  - "MSIV ISOLATION"
+  - "LOGIC A"
+  - "LOGIC B"
+  - "DISARMED"
+  - "ARMED"
+  - "RHR-RMS-V/75A"
+  - "DEACTIVATED"
+  - "RHR-RMS-V/75B"
+  - "DEACTIVATED"
+  - "RESET"
+  - "CLOSE"
+  - "OPEN"
+  - "ADS VALVES" (x3 groups)
+  - "MS-RV-4C/5C"
+  - "MS-RV-4D/4B"
+  - "MS-RV-4A/5B/3D" (partly; the "3D" and "5B" are partly obscured)
+  - Lamp labels above the ADS groups: "4C", "5C", "4D", "4B", "4A", "5B", "3D" (partly legible)
+  - "ADS 1" (bottom right plate)
+- **Layout notes:**
+  - Left half: MSIV logic plates (A on left, B on right), each with a red pushbutton, 2 small lamps, a label plate, and a keyswitch below.
+  - Top centre: a long plate with the "PUSH BOTH..." instruction.
+  - Right: a black vertical divider separates the MSIV block from the ADS block; ADS lamps are in a 2-2-2 layout with labels underneath.
+  - Colours: light blue panel, red pushbutton plates, black labels, chrome and dark-grey lamps.
+- **Confidence:**
+  - MSIV logic and RHR-RMS label text: high.
+  - ADS valve group labels (MS-RV-4C/5C, MS-RV-4D/4B): high.
+  - MS-RV-4A/5B/3D: medium.
+  - Lamp numbers: medium.
+
+---
+
+## 2026-05-01-08-44-41-880.jpg
+
+- **Scene:** Wider view of the same benchboard section, showing the MSIV isolation block at left, the ADS 1 block at centre, and the safety relief valve (SRV) block at right. The bottom row shows the main steam drain and RHR shutdown-cooling isolation switches.
+- **Panel / area identifier:** "MSIV ISOLATION LOGIC A", "MSIV ISOLATION LOGIC B", "ADS 1", "SAFETY RELIEF VALVES" (header plate). Lower left partial header "...L SYSTEM" (cut off, probably "RHR" or "MS"; unreadable).
+- **Systems visible:** MSIV isolation (logic A/B), RHR-RMS, ADS (automatic depressurization system), safety relief valves (SRV), main steam line drain isolation, RHR shutdown cooling suction isolation, suppression pool level (CMS-LR-3), MSIV outboard (MS-V-28A).
+- **Components (approx. counts):**
+  - MSIV logic: 2 red-guarded pushbuttons, 4 small lamps, 2 keyswitches (reset/close/open).
+  - ADS: 1 red manual-initiation pushbutton ("ADS DIVISION 1 MANUAL INITIATION"), 6 red ADS lamps (3 + 3, partly visible).
+  - SRV: 3 SRV control switches (3-position OFF / AUTO / OPEN, chrome), 4 lamps (green and red pairs) for SRV status; the 3rd switch is partly visible at the right edge.
+  - Lower bench: 3 lever switches (black, with "OPEN", "CLOSE", "NORM" positions) for main steam drain, RHR suction and MS line A drain; 4 green/red lamp pairs above them; 1 blue "OPEN PERM" pushbutton; 1 "TEST" pushbutton at the far left.
+  - Upper right: "SUPPRESSION POOL LEVEL" plate with a "PAM" tag and a blue lamp.
+- **Legible text labels (exact):**
+  - "MSIV ISOLATION" / "LOGIC A" / "LOGIC B" / "DISARMED" / "ARMED"
+  - "PUSH BOTH LOGIC A/B FOR ISOL" / "PUSH LOGIC B FOR OUTBD ISOL"
+  - "RHR-RMS-V/75A" / "DEACTIVATED"
+  - "RHR-RMS-V/75B" / "DEACTIVATED"
+  - "RESET", "CLOSE", "OPEN"
+  - "ADS VALVES" / "MS-RV-4C/5C"
+  - "ADS VALVES" / "MS-RV-4D/4B"
+  - "ADS VALVES" / "MS-RV-4A/5B/3D"
+  - "ADS 1"
+  - "PUSH BOTH MANUAL CONTROLS FOR ADS INITIATION"
+  - "ADS DIVISION 1 MANUAL INITIATION" / "MS-RMS-ADS 30A" / "DISARMED" / "ARMED"
+  - "SAFETY RELIEF VALVES" (header)
+  - "SAFETY RELIEF" / "MS-RV-2A" (with "PAM" tag, pressure "1111 PSIG" partly; low)
+  - "SAFETY RELIEF" / "MS-RV-1B" (with "PAM" tag, pressure "1091 PSIG" partly; low)
+  - "SAFETY RELIEF" / "MS-RV-1A" (with "PAM" tag, pressure "1101 PSIG" partly; low)
+  - "SAFETY RELIEF" / "MS-RV-5B" (partly visible, "ADS" "PAM" tag; low)
+  - "OFF", "AUTO", "OPEN" (SRV switch positions)
+  - "MSIV A OUTBOARD" / "MS-V-28A" (lower left)
+  - "TEST" (pushbutton at lower left)
+  - "MAIN STEAM LINE DRAIN" / "OUTBOARD ISOLATION" / "MS-V-19" / "MC-81-1D" (tag below; "MC-81-1D" low)
+  - "RHR SHUTDOWN COOLING" / "SUCTION OUTBOARD ISOL" / "RHR-V-8" (partly; "PAM" tag visible) / "MC-82-1A" (low)
+  - "MAIN STEAM" / "LINE A DRAIN" / "MS-V-67A" (partly obscured, "-67A" visible; medium) / "MC-7B-A" (low)
+  - "OPEN PERM" (blue pushbutton)
+  - "NORM", "OPEN", "CLOSE" (lever-switch positions)
+  - "SUPPRESSION POOL LEVEL" / "CMS-LR-3" / "PAM"
+  - "...L SYSTEM" (cut off, top left; unreadable)
+- **Layout notes:**
+  - Top: wide light-blue area with the MSIV and ADS plates; a red-outlined rail along the top right (containment area).
+  - Left: MSIV logic plates with label, red pushbutton, lamps, keyswitch.
+  - Centre: ADS 1 column (dark vertical dividers), with the manual-initiation pushbutton at bottom.
+  - Right: SRV section with 3 chrome switches and paired green/red lamps.
+  - Bottom row, left to right: MSIV outboard test pushbutton, main steam line drain lever switch with green/red lamps, RHR shutdown cooling lever switch with green/red lamps and a blue "OPEN PERM" box, MS line A drain lever switch with green/red lamps.
+  - Colours: light blue panel, dark grey lever switch plates, red and green lamps, red PAM tags.
+- **Confidence:**
+  - Scene and MSIV/ADS/SRV labels: high.
+  - SRV tags MS-RV-2A, MS-RV-1B, MS-RV-1A: high (tags); pressure values: low.
+  - Lever-switch tags (MS-V-19, RHR-V-8, MS-V-67A): medium.
+  - MC-81-1D, MC-82-1A, MC-7B-A: low.
+  - MSIV A OUTBOARD MS-V-28A: high.
+  - SUPPRESSION POOL LEVEL CMS-LR-3: high.
+
+---
+
+## 2026-05-01-08-45-09-192.jpg
+
+- **Scene:** Operator workstation, looking at two monitors on a desk in front of the benchboard (left screen: rod-worth data; centre screen: Plant Overview). Right of the centre monitor is a partly visible third screen. Benchboard behind the monitors (top).
+- **Panel / area identifier:** none visible on the panel. Screen titles: "Reflection Workspace - [TDASV.rdox]" (centre monitor title bar) and "TDASV.rdox" (tab). Plant Overview header: "PPC SOFT OVERLAY V?" (top right, partly readable; low).
+- **Systems visible (on screen):** Rod worth / rod positions (left screen), plant overview: MUR (LEFM status), average period, power, core flow, balance of plant data, met tower, reactor data, APRM % difference, main generator, OPRM, miscellaneous plant data, thermal limits.
+- **Components (approx. counts):**
+  - 3 monitors (left, centre, right partial), each Dell brand.
+  - 2 keyboards (one white Microsoft, one black Dell).
+  - 1 KVM or switch box (black, "StarTech"-like label, unreadable).
+  - Cables and a wireless or Ethernet link (no label).
+  - Benchboard: 4 Yokogawa displays visible at top centre and 2 CRT screens.
+- **Legible text labels (exact on screen):**
+  - Left screen (partly cut off): "1-MAY-2026  08:45:33", "SUBSTITUTED [UN] = UNCOUPLED", "...WM BYPASSED  CR DENSITY 0.0567577", "MON" (green highlight), axis labels "03 07 11 15 19 23 27 31 35 39 43 47 51 55 59" (right side), "02 06 10 14 18 22 26 30 34 38 42 46 50 54 58" (bottom), "06" (boxed red cells), "TERMINATE ****" (bottom).
+  - Centre screen title bar: "Reflection Workspace - [TDASV.rdox]"; tab: "TDASV.rdox"
+  - Header: "Plant Overview", "01-MAY-2026 08:45:36"
+  - "MUR STATUS: LEFM FAILED (LCS RFO 1.3.9.A, C & E)"
+  - "AVG PERIOD: 12 HOUR  6 HOUR  2 HOUR  1 HOUR  15 MIN  1 MIN"
+  - "ALLOWED PWR:  0.0  0.0  0.0  0.0  0.0  0.0  3486.0"
+  - "CURRENT PWR:  0.0  0.0  0.0  0.0  0.0  0.0  3732.9"
+  - "% POWER:  0.00 ... 105.33" (105.33 highlighted yellow)
+  - "APRM STP:  0.00 ... 0.00"
+  - "CORE FLOW:  0.0 ... 96.1"
+  - "% FLOW:  0.0 ... 88.5"
+  - "GEN MWE:  0.0 ... 1202.4"
+  - "THERMAL LIMITS (from Core Monitor)"
+  - "CALC DATE / 0/", "CALC TIME 00:00:00", "CYCLE EXP 0.0", "MFLCPR 0.000", "MAPRAT 0.000", "MFLPD 0.000"
+  - "BALANCE OF PLANT DATA"
+  - "SJAE A DRAIN TEMP 101.0 °F", "SJAE B DRAIN TEMP 78.4 °F"
+  - "CNDSR VAC HP ZONE 27.0 "HG VAC", "TURB BACK PRESS 3.0 "HG ABS"
+  - "TURB GOV VLV 1 25.2 % OPEN", "TURB GOV VLV 4 25.2 % OPEN"
+  - "HEAT RATE 10593.3 BTU/KWH"
+  - "MET TOWER INFORMATION"
+  - "WIND SPEED[33FT] 2.2 MPH", "WIND DIR [33FT] 329.4 DEGREES", "AIR TEMP [33FT] 40.0 °F", "STABILITY CLASS D"
+  - "REACTOR DATA"
+  - "PWR 100.4  PR 1020.3  RWL 35.7", "1 HR % POWER CHANGE 0.00", "RODLN 113.4  CR. DENS 0.05676"
+  - "AVE. APRM % DIFF (1-4)"; "1: -4.777", "2: -6.211", "3: -0.108", "4: -1.887" (2 values highlighted cyan)
+  - "MAIN GENERATOR DATA", "GWE 1202.4  LIMIT 1229.6  MARGIN 27.1", "MAIN GENERATOR MVARS 27.8 MVARS OUT", "HYDROGEN PRESS (PSIG) 77.3"
+  - "OPRM1", "OPRM2", "OPRM3", "OPRM4" (OFF on each)
+  - "MISCELLANEOUS PLANT DATA"
+  - "DRYWELL PRESS 0.33", "ATMOS PRESS 0.00", "FEED WTR °F => RX 418.1", "SLC TANK LVL 4900", "RCC FLOW TEMP 63.3", "TSW TO RCC °F 55.3", "TMU MAKEUP FLOW 13940"
+  - Footer: "Ctrl-A=Acknowledge, LCS RFO 1.3.9 Status, Info, Help, Ctrl-P=Print, Ctrl-Z=Exit"
+  - Status bar: "Connected to the host (192.168.60.14) (VT500-7)" (low on the small text)
+  - Benchboard labels visible in background: "CRD SYSTEM", "RFW CONTROL SYSTEM" (top right, right of the centre monitor, small plate)
+- **Layout notes:**
+  - Left: partial screen (cut off at left edge), green and red text.
+  - Centre: main monitor, Plant Overview in green, cyan and yellow text on black.
+  - Right: partial third monitor, dark.
+  - Background: Columbia control-room benchboard with 2 APRM CRT screens, RMW CRT, Yokogawa indicators, rod-block monitors, and the rod-select matrix.
+  - Desk: two keyboards and a KVM box at the front.
+- **Confidence:**
+  - Screen content (Plant Overview): high.
+  - Numeric values on screen: medium (some digits are small; a few may be misread).
+  - KVM / switch box label: unreadable.
+  - "PPC SOFT OVERLAY V?" header: low.
+  - Host address: low.
+
+---
+
+## 2026-05-01-08-45-13-218.jpg
+
+- **Scene:** Operator workstation, wider view with the rod-worth minimizer (RWM) screen as the main subject. Shows a monitor in the centre-right with the rod-worth grid. A second partly visible monitor (Plant Overview) at the right edge. Benchboard and console in the background (left and centre).
+- **Panel / area identifier:** None visible on the benchboard. Screen header: "Reflection Workspace - [TDASV.rdox]". Background label "CRD SYSTEM" (bottom left of the benchboard). Brown document holder labelled "...NCIATOR" (partly; likely "ANNUNCIATOR", low).
+- **Systems visible (on screen):** Rod worth minimizer (rod-worth grid, transfer time, CR status, power), plant overview (partial, right edge). Background: CRD system, IRM/APRM monitors, rod-select matrix.
+- **Components (approx. counts):**
+  - 2 monitors (centre main, right partial), 2 keyboards (one white Microsoft, one white partial).
+  - Background benchboard: 4 Yokogawa displays on left-centre, 3 Yokogawa displays right-centre, 2 APRM CRT screens, 2 rod block monitor CRTs, RMW CRT (beige bezel), rod-select matrix, IRM range switches, CRD joysticks and pushbutton plates.
+  - Left side console: approx. 20 pushbuttons (amber and grey) in a block, 6 green and red lamp pairs, 2 joysticks.
+- **Legible text labels (exact on screen):**
+  - Title bar: "Reflection Workspace - [TDASV.rdox]"
+  - Top line: "C.R. STATUS 100.4 %PWR 3558.8 MWTH 1202. MWE  1-MAY-2026 08:45:38"
+  - Legend line 1: "[green block] = FI [??] = UNKNOWN  <- = SELECTED  S = SUBSTITUTED  [UN] = UNCOUPLED"
+  - Legend line 2: "[red diamond] = FO [BA] = BAD IND.  [DR] = DRIFT  B = RWM BYPASSED  CR DENSITY 0.056757"
+  - "ROD WORTH MINIMIZER TRANSFER TIME    (JULIAN DAY/TIME)  121 08:45:38:09"
+  - Column axis (top and bottom): "02 06 10 14 18 22 26 30 34 38 42 46 50 54 58"
+  - Row axis (left and right): "03 07 11 15 19 23 27 31 35 39 43 47 51 55 59"
+  - Boxed red cells: "06" (x 9 or so); "<-" marker (near the 22-19 cell); the grid is red diamonds and green lines.
+  - Footer: "**** CTRL Z TO TERMINATE ****"
+  - Right partial monitor (Plant Overview): "MUR STATUS: LEFM FAILED (LCS RFO", "AVG PERIOD", "ALLOWED PWR", "CURRENT PWR", "BALANCE OF PLANT DATA", "SJAE A DRAIN TEMP 101.0 °F", "TURB GOV VLV 1 25.2 % OPEN", "HEAT RATE 10515.5 BTU/KWH", "MET TOWER INFORMATION", "WIND SPEED[33FT] 2.2 MPH", "WIND DIR [33FT] 329.4 DEGREES", "STABILITY CLASS D", "REACTOR DATA", "GWE 1202.4", "HYDROGEN 77.3", "Ctrl-A=Acknowledge, LCS RFO 1.3.9 Status" (partly).
+  - Background labels: "CRD SYSTEM" (bottom left of the benchboard) and "IRM/APRM/RBM MONITORS" (small plate on the bench). Yokogawa values in background: "94.79 / 50.33", "99.0", "101.1 / 0.0", "96.4", "38.30 / 38.59" (left unit), "14.50 / 15.22" (partly).
+  - Monitor display in the lower-right background: "1 ... 14.51" (low).
+  - "ANNUNCIATOR" (brown holder, partly; low)
+- **Layout notes:**
+  - Centre: RWM screen in red, green and white text on black, with the rod grid at centre and the header at top.
+  - Right: partial Plant Overview monitor.
+  - Left-background: CRD system console with pushbutton block and joysticks.
+  - Centre-background: APRM CRTs, RMW console, rod-select matrix.
+  - Colours: light blue benchboard, grey carpet at bottom left, red and green screen text.
+- **Confidence:**
+  - RWM screen content and header: high.
+  - Plant Overview fragments on the right screen: medium.
+  - Background Yokogawa values: medium to low.
+  - "CRD SYSTEM" label: high.
+  - "ANNUNCIATOR" holder label: low.
+
+---
+
+## Summary of batch 2
+
+- 8 images catalogued (08-34-28-786 through 08-45-13-218).
+- Main content: APRM/RBM/RMW benchboard (images 1-2), RFW and SBLC/SRM areas (images 2-3), CMS-TR-5 recorder (image 4), MSIV/ADS/SRV section (images 5-6), and two operator workstations showing the Plant Overview and RWM screens (images 7-8).
+- Known gaps: the annunciator tile text in images 2-3 is unreadable at this distance; the RBM/APRM panel tags in image 1 (lower-left LR tag and exact scram-button labels) are low confidence; the rod-select matrix tags are only partly transcribed.
