@@ -176,3 +176,11 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 **Unresolved gap:** the FSAR value is reproduced only at C0 = 0.966, which is below the usual 1.0–1.2 range for BWR channels. The likely causes are the axial power shape, bypass and channel flow split, and the FSAR void definition (its analysis is not a 1-D channel). None of these is checked. The model is kept at C0 = 1.13 until the gap is resolved.
 
 **Saturation:** verified against the installed `iapws` package to 1e-6 (Tsat, hf, hg at 7.134 MPa).
+
+### 10. Fuel rod and fuel design data (`sim/thermal_hydraulics/fuel_rod_thermal.gd`)
+
+- **Current design: GNF2, 10 × 10 array, 92 fuel rods and 2 large water rods per assembly** (`4.1_*`, `4.2_*`, FSAR text). Rod dimensions are **not** in the FSAR text.
+- **Legacy design in the comparison table** (`1.3_COMPARISON_TABLES.md`, first column = CGS, but it describes an 8 × 8 array with 62 rods): pellet diameter 0.410 in, clad OD 0.483 in, clad wall 0.032 in, radial pellet-to-clad gap 0.0045 in, UO₂ at 95 % theoretical density. The model uses these legacy dimensions until GNF2 data is supplied.
+- **Average LHGR** at rated: 4.18 kW/ft = 13.71 kW/m (`4.4_THERMAL_HYDRAULIC_DESIGN.md`). Core average power density 52.4 kW/L and average LHGR together reproduce the 3544 MWt core volume (67.6 m³ from 187.1 in × 150 in).
+- **Assumed (not FSAR):** UO₂ conductivity (Martin 1988 correlation, scaled to 95 % TD), Zircaloy conductivity 13 W/(m K), gap conductance 5000 W/(m² K), coolant film 40000 W/(m² K).
+- **Checks (tests only):** energy balance in the pellet, ordering of temperatures, rise of centreline with power, and a plausible centreline near 13.7 kW/m. No measured centreline temperature was available to validate against.
