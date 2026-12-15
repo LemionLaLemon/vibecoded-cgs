@@ -166,3 +166,13 @@ Still not modeled: moderator temperature, the 764-bundle radial map, and the spa
 - **Calibrated critical rod insertion:** average rod-in fraction 0.10010, with ASSUMED Xe = 0.5 and Sm = 0.3. The nominal radial core is critical at that point (keff 1.000 ± 2e-3), which is the physical requirement that a BWR be critical at rated power.
 - **Rod worth scale:** all rods in gives keff = 0.43. This follows from the assumed absorber coefficients (section 8.3) and is not checked against FSAR rod worth.
 - **Not modeled:** axial dependence, the actual rod pattern (185 cells), and moderator temperature.
+
+### 9. Boiling channel (implemented: `sim/thermal_hydraulics/boiling_channel_1d.gd`)
+
+Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, dome pressure 1020 psig, active height 150 in, equivalent core diameter 187.1 in (`1.3_COMPARISON_TABLES.md`, `15.0_GENERAL.md` Table 15.0-2, `4.3_NUCLEAR_DESIGN.md`). Power 3544 MWt, sine axial shape (assumed).
+
+**Result:** the core-average void is **35.6 %** at the standard distribution parameter C0 = 1.13, against the FSAR target of **41.32 %** (§15.0 Table 15.0-2, item 18).
+
+**Unresolved gap:** the FSAR value is reproduced only at C0 = 0.966, which is below the usual 1.0–1.2 range for BWR channels. The likely causes are the axial power shape, bypass and channel flow split, and the FSAR void definition (its analysis is not a 1-D channel). None of these is checked. The model is kept at C0 = 1.13 until the gap is resolved.
+
+**Saturation:** verified against the installed `iapws` package to 1e-6 (Tsat, hf, hg at 7.134 MPa).
