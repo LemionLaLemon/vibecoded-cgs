@@ -93,3 +93,71 @@ func test_rejects_bad_bc_count(t: Object) -> void:
 		_one_group_materials(), _uniform_map(4), _linspace(0.0, 10.0, 5),
 		KEigenSolver1D.Geometry.SLAB, [] as Array[BoundaryCondition])
 	t.check(not solver.valid, "solver rejects a BC list that does not match n_groups")
+
+
+## Cross-check against the ndiffusion driver's *computed* keff values (cpp/src/main.cpp run,
+## MIT, Ben Whewell). Its printed "Reference" column is stale for several cases, so the
+## computed values are the reference here.
+func _mats(nm: int, ng: int, D: Array, rem: Array, sc: Array, chi: Array, nsf: Array) -> Materials:
+	var m: Materials = Materials.new()
+	m.n_mat = nm
+	m.n_groups = ng
+	m.D = PackedFloat64Array(D)
+	m.removal = PackedFloat64Array(rem)
+	m.scatter = PackedFloat64Array(sc)
+	m.chi = PackedFloat64Array(chi)
+	m.nusigf = PackedFloat64Array(nsf)
+	return m
+
+
+func _bcs(b: BoundaryCondition, n: int) -> Array[BoundaryCondition]:
+	var out: Array[BoundaryCondition] = []
+	for i: int in range(n):
+		out.append(b)
+	return out
+
+
+func _two_mat_map(cells: int, iface: int) -> PackedInt32Array:
+	var out: PackedInt32Array = PackedInt32Array()
+	for i: int in range(cells):
+		out.append(0 if i < iface else 1)
+	return out
+
+
+func test_upstream_driver_cases(t: Object) -> void:
+	var slab: int = KEigenSolver1D.Geometry.SLAB
+	var cyl: int = KEigenSolver1D.Geometry.CYLINDER
+	var sph: int = KEigenSolver1D.Geometry.SPHERE
+	var zf: BoundaryCondition = BoundaryCondition.new(1.0, 0.0)
+	var refl: BoundaryCondition = BoundaryCondition.new(0.0, 1.0)
+	var mv: BoundaryCondition = BoundaryCondition.new(0.25, 0.5)
+	var one_g: Materials = _mats(1, 1, [3.850204978408833], [0.1532], [0.0], [1.0], [0.1570])
+	var two_m: Materials = _mats(2, 1, [5.0, 1.0], [0.5, 0.01], [0.0, 0.0], [1.0, 1.0], [0.7, 0.0])
+	var cases: Array = [
+		["1g slab 1mat", one_g, _zero(20), _lin(0, 50, 21), slab, _bcs(zf, 1), 1.00001243938],
+		["1g slab 2mat", two_m, _two_mat_map(100, 50), _lin(0, 10, 101), slab, _bcs(zf, 1), 1.29550639],
+		["1g cyl 1mat", one_g, _zero(20), _lin(0, 76.5535, 21), cyl, _bcs(zf, 1), 1.00002257],
+		["1g cyl 2mat", two_m, _two_mat_map(100, 50), _lin(0, 10, 101), cyl, _bcs(zf, 1), 1.14148685],
+		["1g sphere 1mat", one_g, _zero(20), _lin(0, 100, 21), sph, _bcs(zf, 1), 1.00002959],
+		["1g sphere 2mat", two_m, _two_mat_map(150, 75), _lin(0, 10, 151), sph, _bcs(zf, 1), 0.95890326],
+		["2g sphere no-scatter", _mats(1, 2, [3.850204978408833, 3.850204978408833], [0.1532, 0.1532], [0, 0, 0, 0], [1.0, 0.0], [0.1570, 0.1570]), _zero(20), _lin(0, 100, 21), sph, _bcs(zf, 2), 1.00002959],
+		["2g sphere downscatter", _mats(1, 2, [0.1, 0.1], [0.0362, 0.121], [0, 0, 0.0241, 0], [1.0, 0.0], [0.0085, 0.185]), _zero(50), _lin(0, 5, 51), sph, _bcs(refl, 2), 1.25268253],
+		["2g sphere 2mat", _mats(2, 2, [1, 1, 1, 1], [0.01, 0.01, 0.01, 0.00049], [0, 0, 0.001, 0, 0, 0, 0.009, 0], [1, 0, 1, 0], [0.00085, 0.057, 0, 0]), _two_mat_map(100, 50), _lin(0, 100, 101), sph, _bcs(mv, 2), 1.06508509],
+		["2g sphere subcritical", _mats(1, 2, [1, 1], [0.01, 0.01], [0, 0, 0.001, 0], [1.0, 0.0], [0.00085, 0.057]), _zero(100), _lin(0, 50, 101), sph, _bcs(mv, 2), 0.36870269],
+	]
+	for c: Array in cases:
+		var solver: KEigenSolver1D = KEigenSolver1D.new(c[1], c[2], c[3], c[4], c[5], 1e-8, 1000, 1000)
+		var res: SolverResult = solver.solve()
+		t.check(res.converged, "%s converged" % c[0])
+		t.check_near(res.keff, c[6], 1e-7, "%s keff vs ndiffusion computed value" % c[0])
+
+
+func _zero(cells: int) -> PackedInt32Array:
+	var out: PackedInt32Array = PackedInt32Array()
+	out.resize(cells)
+	out.fill(0)
+	return out
+
+
+func _lin(a: float, b: float, n: int) -> PackedFloat64Array:
+	return _linspace(a, b, n)

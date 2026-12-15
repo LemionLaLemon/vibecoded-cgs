@@ -40,7 +40,8 @@ Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusio
   - Coupled 2-D radial XY core map (764-bundle / 185-control-cell layout) + 1-D axial boiling-channel synthesis (or direct 3-D structured FVM extension of `ndiffusion`'s PCG solver if frame budget permits — benchmark in Godot 4.7.2!)
   - Local power distribution feeding 43 LPRM strings (4 axial levels A/B/C/D = 172 detectors), 4 SRMs, 8 IRMs, and APRMs
 - [ ] Verify against `ndiffusion` analytical & published benchmarks in `tests/test_neutronics.gd`:
-  - Bare U-235 1-group sphere: **plan's `keff = 1.00000 ± 1e-5` is met at 40 cells** (analytic keff = 1 by construction; O(h²) error 3.0e-5 @20, 7.4e-6 @40). The upstream C++ reference `1.00001243892` for this case equals the slab value and is not reproduced by the scheme; see test comments.
+  - Bare U-235 1-group sphere: **plan's `keff = 1.00000 ± 1e-5` is met at 40 cells** (analytic keff = 1 by construction; O(h²) error 3.0e-5 @20, 7.4e-6 @40). Resolved: compiled upstream `ndiffusion_driver` (scratch build) computes 1.00002959 for this case; the port gives 1.00002956 (matches to 3e-8). The driver's printed "Reference" column (1.00001244) is stale copy-paste from the slab case.
+  - Upstream cross-check: all 10 driver cases (1-group slab/cylinder/sphere, 1 and 2 materials; 2-group no-scatter, downscatter, 2-material, subcritical) match the computed upstream keff to ≤3e-8 (`tests/test_neutronics.gd`).
   - 2-group 1-D/2-D benchmarks (TWIGL transient & IAEA/Ringhals BWR benchmark)
   - Performance benchmark: confirm real-time step budget (< 8 ms/tick) in headless Godot
 
@@ -136,3 +137,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - **2026-12-16**: Created `project.godot` (Godot 4.7, Forward+, no main scene yet), `sim/ mcr/ ui/ assets/ docs/` (with `.gitkeep`), and headless runner `tests/run_tests.gd` (auto-discovers `res://tests/test_*.gd`). Verified: `godot --headless --script res://tests/run_tests.gd` exits 0, 2/2 self-checks pass. Next: FSAR extraction into `docs/cgs_design_data.md` and `sim/data/cgs_constants.gd`.
 - **2026-12-16 (Phase 0 data)**: Extracted FSAR values into `docs/cgs_design_data.md` and `sim/data/cgs_constants.gd` (tested). Corrected rating to 3544 MWt. Could not verify in FSAR: `SRM-LCRM-600A..D` tags, 20 jet pumps, 43 LPRM strings, 4 SRM / 8 IRM counts, `12.0 in` control cell pitch. Numeric trip setpoints still to extract.
 - **2026-12-16 (Phase 1, KEigenSolver1D)**: Ported ndiffusion 1-D k-eigenvalue solver (slab/cylinder/sphere, Robin BCs, Gauss-Seidel + Thomas, power iteration) to `sim/neutronics/`. Verified against an independent dense eigen-solve of the same scheme (matches to ~1e-9). 25/25 headless tests pass.
+- **2026-12-16 (cross-check)**: Compiled upstream ndiffusion (scratch build, not in repo) and ran its driver. Port matches all 10 computed cases. 45/45 headless tests pass.
