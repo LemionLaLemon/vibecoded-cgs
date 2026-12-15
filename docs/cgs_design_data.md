@@ -184,3 +184,10 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - **Average LHGR** at rated: 4.18 kW/ft = 13.71 kW/m (`4.4_THERMAL_HYDRAULIC_DESIGN.md`). Core average power density 52.4 kW/L and average LHGR together reproduce the 3544 MWt core volume (67.6 m³ from 187.1 in × 150 in).
 - **Assumed (not FSAR):** UO₂ conductivity (Martin 1988 correlation, scaled to 95 % TD), Zircaloy conductivity 13 W/(m K), gap conductance 5000 W/(m² K), coolant film 40000 W/(m² K).
 - **Checks (tests only):** energy balance in the pellet, ordering of temperatures, rise of centreline with power, and a plausible centreline near 13.7 kW/m. No measured centreline temperature was available to validate against.
+
+### 11. Reactor pressure vessel, lumped (implemented: `sim/thermal_hydraulics/rpv_lumped.gd`)
+
+- **FSAR inputs:** inside diameter with clad 251 in (`5.3_REACTOR_VESSEL.md`, `1.3`), normal water level 563.55 in and the level definitions L1–L8 (`5.3`), rated power 3544 MWt, feedwater 426 °F (`15.0` Table 15.0-2), dome 1020 psig (`15.0`).
+- **Assumed (not FSAR):** total vessel height above datum 21.0 m, used only for the steam-dome volume. The model uses a single saturated volume, with no internal structures and no separate downcomer.
+- **Checks passed:** feedwater enthalpy at 426 °F near 940 kJ/kg; the heat-balance steam flow at 3544 MWt is within 5 % of the FSAR analysis value (15.73 Mlb/hr at 3629 MWt, scaled); the balanced rated state is stationary; a 2 % steam-flow reduction raises pressure and level.
+- **Not modelled:** the separate steam dome and downcomer, two-phase level swell detail, and the L1–L8 trip logic (that belongs with the RPS).
