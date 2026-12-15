@@ -17,7 +17,7 @@ func test_rated_preset_matches_fsar(t: Object) -> void:
 
 func test_rated_preset_is_critical_in_the_core_model(t: Object) -> void:
 	var p: Dictionary = IcPresets.get_preset("IC-05")
-	var rod_in: float = 0.1000977   # calibrated critical insertion (docs/cgs_design_data.md 8.4)
+	var rod_in: float = 0.6103516   # calibrated critical insertion (docs/cgs_design_data.md 8.4)
 	var core: CoreRadialXY = CoreRadialXY.new()
 	var res: SolverResult = core.solve(BWRSyntheticXS.ALPHA_NOMINAL, BWRSyntheticXS.T0_K, rod_in, p["xe"], p["sm"], 0.0)
 	t.check(res.converged, "IC-05 core solve converged")

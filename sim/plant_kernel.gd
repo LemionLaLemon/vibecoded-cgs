@@ -22,7 +22,7 @@ const DECAY_HEAT_EXP: float = -0.2
 
 var power: float = 1.0                  # fraction of rated thermal power
 var precursors: PackedFloat64Array = PackedFloat64Array()
-var rod_in: float = 0.1000977           # calibrated critical insertion
+var rod_in: float = 0.6103516           # calibrated critical insertion
 var scram_time: float = -1.0            # sim time at scram start, -1 if not scrammed
 var sim_time: float = 0.0
 var k_ref: float = 0.0

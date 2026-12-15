@@ -90,8 +90,8 @@ static func k_inf(alpha: float, t_fuel_k: float) -> float:
 
 ## ASSUMPTIONS for absorber/poison terms (no numeric values found in the FSAR text).
 ## Each is a homogenized absorption added per unit of its state variable.
-const ROD_A1: float = 0.05         # per unit rod-in fraction, fast group (assumed)
-const ROD_A2: float = 0.40         # per unit rod-in fraction, thermal group (assumed)
+const ROD_A1: float = 0.0082       # per unit rod-in fraction, fast group. Tuned: OpenMC reduced-core total worth 23070 pcm (openlwr-bench report/nums.tex)
+const ROD_A2: float = 0.0656       # per unit rod-in fraction, thermal group. Tuned with ROD_A1 (same scale 0.164)
 const XE_A2: float = 0.02          # per unit normalized Xe-135 (assumed)
 const SM_A2: float = 0.005         # per unit normalized Sm-149 (assumed)
 const BORON_A2: float = 0.001      # per unit normalized soluble boron (assumed)

@@ -272,3 +272,10 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - Results: nominal void 35.7 % (FSAR 41.3 %, the C0 gap in section 9 is still open). At 60 % flow the void is 45.7 %. Lower power gives positive reactivity, which is the expected BWR behaviour with a negative void coefficient.
 - Test: reducing core flow to 80 % lowers power within 8 s.
 - Still missing: pressure dependence of void. That is the mechanism behind the FSAR turbine-trip flux spike (section 27), so the turbine-trip mismatch is still open.
+
+### 29. Tuning to the OpenMC reduced-core reference (openlwr-bench)
+- Source: `~/Documents/openlwr-bench/report/nums.tex` and `out/ref_scram.json`. The reference is a reduced-core model (2×2 GE-like 10×10 rod cell and a 19×19 pin-explicit core). The report states it is not the Columbia loading. It is the only OpenMC reference available, and the user identified it as a reduced-size Columbia model.
+- **Tuned:** ROD_A1 = 0.0082 and ROD_A2 = 0.0656 (scale 0.164 on the previous assumed values). Total rod worth at the nominal state is now 0.2307 Δk (23,070 pcm), matching the OpenMC all-185-rods worth.
+- **Consequence:** the critical rod insertion for the radial core moved from 0.100 to **0.610** (about 61 % average insertion at rated, with the assumed Xe 0.5 and Sm 0.3). This is a real consequence of the reference's excess reactivity, not a physical result. Xenon and samarium are still assumed.
+- **Scram comparison** (kernel vs OpenMC): 10 % power at 2.03 s vs 1.9 s (matched, tested). **50 % power is not matched**: 0.53 s vs 1.2 s, so the kernel's prompt drop is too fast. 1 % at 29 s vs 3.1 s; 10 s power 2.3 % vs 0.4 %. The **tail is not matched**. The kernel's void feedback (power falls, void falls, reactivity rises) and the assumed Λ are candidate causes; not yet tested.
+- Not tuned: β (kernel uses the set in the kinetics tests, 0.0065; OpenMC gives 0.006582), the void and Doppler coefficients (FSAR-calibrated), and the single central rod (6,215 pcm in OpenMC; homogeneous model has no single-rod value).

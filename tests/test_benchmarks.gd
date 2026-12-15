@@ -94,6 +94,6 @@ func test_radial_core_critical_at_nominal(t: Object) -> void:
 	for v: int in core.mask:
 		n += v
 	t.check(n == 764, "radial core has 764 assemblies")
-	var res: SolverResult = core.solve(BWRSyntheticXS.ALPHA_NOMINAL, BWRSyntheticXS.T0_K, 0.1000977, 0.5, 0.3, 0.0)
+	var res: SolverResult = core.solve(BWRSyntheticXS.ALPHA_NOMINAL, BWRSyntheticXS.T0_K, 0.6103516, 0.5, 0.3, 0.0)
 	t.check(res.converged, "radial core k-eigen converged")
 	t.check_near(res.keff, 1.0, 2e-3, "nominal radial core is critical at calibrated rod insertion")
