@@ -2,6 +2,13 @@
 
 **Target**: 100% accurate singleplayer Godot 4 (`4.7.2`) 3D Main Control Room simulator of **Columbia Generating Station (GE BWR/5-251, Mark II Containment)** with a GDScript port of [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusion) coupled to full BWR/5 plant thermal-hydraulics, electrical, and safety systems.
 
+## Fidelity Decision (2026-12-16, user-approved)
+- **Core neutronics**: 2-D structured FVM (XY and RZ), ported from ndiffusion. No 3-D grid.
+- **Plant thermal-hydraulics**: 1-D axial boiling channel (drift-flux) + lumped RPV/containment.
+- **Safety, ECCS, electrical**: logic-level, using FSAR setpoints, sequences, timers, and flow curves.
+- **Validation targets**: FSAR Ch. 15 peak values and FSAR Ch. 10 heat balance. FSAR analysis codes (TRACG, ODYN, SAFER, RELAP, PANACEA, GESTR-LOCA) are not reproduced.
+- **Known limit**: group constants are not in the FSAR. Cross sections are parameterized from the available data.
+
 ---
 
 ## Phase 0: Repository, Project Skeleton & Ground-Truth Data Extraction
