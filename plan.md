@@ -55,38 +55,38 @@ Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusio
 ---
 
 ## Phase 2: CGS BWR/5 Thermal-Hydraulics, Core Internals & CRD (`sim/thermal_hydraulics/`, `sim/control/`)
-- [ ] **Fuel & Clad Thermal Model**: Radial UO2 pellet → gap → Zircaloy-2 clad heat conduction, decay heat (ANS-5.1 11-group or 6-group fission product decay heat), LHGR / MCPR / APLHGR thermal limits
-- [ ] **Axial Two-Phase Boiling Channel**: Subcooled & bulk boiling, drift-flux void fraction correlation, core pressure drop, natural circulation vs. forced recirculation flow
-- [ ] **Reactor Pressure Vessel (RPV)**:
+- [~] **Fuel & Clad Thermal Model** (radial conduction ✅ with legacy dims; decay heat and MCPR ⬜): Radial UO2 pellet → gap → Zircaloy-2 clad heat conduction, decay heat (ANS-5.1 11-group or 6-group fission product decay heat), LHGR / MCPR / APLHGR thermal limits
+- [~] **Axial Two-Phase Boiling Channel** (drift-flux ✅; C0 gap to FSAR void recorded): Subcooled & bulk boiling, drift-flux void fraction correlation, core pressure drop, natural circulation vs. forced recirculation flow
+- [~] **Reactor Pressure Vessel (RPV)** (lumped level and pressure ✅; steam dome, separators, transmitters ⬜):
   - Saturated steam dome & downcomer mass/energy balance
   - Vessel pressure, saturation temperature, narrow-range / wide-range / fuel-zone / upset water level transmitters (corrected for vessel pressure & reference leg temperature)
   - Steam separators & dryers (carryover/carryunder)
   - Main Steam Lines (4 lines), inboard/outboard MSIVs, 18 Main Steam SRVs (spring safety, relief, LLS, ADS)
-- [ ] **Reactor Recirculation System (RRC)**:
+- [~] **Reactor Recirculation System (RRC)** (core flow and jet pump model ✅; ASD, trips ⬜):
   - 2 external loops (`RRC-P-1A`, `RRC-P-1B`), 20 internal jet pumps, Adjustable Speed Drives (ASD) / flow control, pump trip & runback logic, BWR Power-to-Flow operating map (MELLLA+ / stability exclusion region)
-- [ ] **Control Rod Drive (CRD) & Reactivity Control**:
+- [~] **Control Rod Drive (CRD) & Reactivity Control** (scram travel ✅, table pairing open; RWM ⬜):
   - 185 cruciform rods, notches `00` (Full In) to `48` (Full Out), CRD hydraulic supply pumps, cooling water, drive water pressure, scram accumulators (`< 7 s` full insertion), Rod Worth Minimizer (RWM) / banked position withdrawal sequence (BPWS), single-rod & gang movement, rod drift & stuck-rod fault states
-- [ ] **Neutron Monitoring System (NMS)**:
+- [~] **Neutron Monitoring System (NMS)** (APRM thermal trip, startup fast trip, turbine bypass, 2-of-4 voting ✅; LPRM/IRM/SRM response ⬜):
   - 4 SRMs (`SRM-LCRM-600A..D` cps, `SRM-LI-601A..D` period), 8 IRMs (ranges 1–10), 43 LPRM strings, APRMs (with thermal power calibration & flow-biased trip), OPRM oscillation detection
 
 ---
 
 ## Phase 3: Balance of Plant, Electrical & Engineered Safety Features (`sim/`)
-- [ ] **Steam & Power Conversion (FSAR Ch. 10)**:
+- [~] **Steam & Power Conversion (FSAR Ch. 10)** (generator and pump basics ✅):
   - Main Turbine (1800 rpm, HP + 3 LP, stop/control/combined intermediate valves), EHC pressure & load regulator, Turbine Bypass Valves (steam dump to condenser)
   - Main Condenser (vacuum, hotwell level, SJAE/offgas), Circulating Water (3 CW pumps, cooling towers)
   - Condensate & Feedwater: 3 Condensate Pumps, 3 Condensate Booster Pumps, feedwater heaters, 2 Turbine-Driven Reactor Feedwater Pumps (TDRFPs), digital 1-element / 3-element Feedwater Level Control (FWLC)
-- [ ] **Electrical Distribution (FSAR Ch. 8)**:
+- [~] **Electrical Distribution (FSAR Ch. 8)** (Class 1E undervoltage and transfer ✅):
   - 500 kV / 230 kV / 115 kV offsite grid, Main Generator (~1,207 MWe gross, exciter, synchroscope, breaker sync logic)
   - Unit Auxiliary & Startup Transformers, 4.16 kV Safety Buses (`SM-7`, `SM-8`, `SM-85`), 480 V MCCs, 125 V / 250 V DC battery & charger buses
   - Emergency Diesel Generators (`DG-1`, `DG-2`, `DG-3` HPCS DG) with auto-start on LOOP/LOCA, load sequencer, and manual paralleling
-- [ ] **RPS & PCIS (FSAR Ch. 7.2, 7.3)**:
+- [~] **RPS & PCIS (FSAR Ch. 7.2, 7.3)** (scram signals ✅, mode switch ✅):
   - Authentic 2-channel / 4-division 1-out-of-2-taken-twice scram logic, Reactor Mode Switch (`SHUTDOWN`, `REFUEL`, `STARTUP/HOT STANDBY`, `RUN`), scram reset & SDV drain
   - Exact FSAR trip setpoints (high APRM/IRM flux, high RPV pressure, RPV Level 3/2/1/8, MSIV closure, turbine stop/control valve fast closure, high drywell pressure, low condenser vacuum)
-- [ ] **ECCS, Safe Shutdown & Mark II Containment (FSAR Ch. 6, 7.3, 7.4)**:
+- [~] **ECCS, Safe Shutdown & Mark II Containment (FSAR Ch. 6, 7.3, 7.4)** (HPCS hysteresis and ADS logic ✅; containment model ⬜, volumes need confirming):
   - HPCS, LPCS, RHR Loops A/B/C (LPCI, Shutdown Cooling, Suppression Pool Cooling, Containment Spray), RCIC, ADS (auto/manual inhibit & timer), Standby Liquid Control (SLC)
   - Mark II Drywell + Wetwell (Suppression Pool) thermal-hydraulics, downcomer steam condensation, vacuum breakers, containment spray & venting
-- [ ] **Annunciator System**:
+- [~] **Annunciator System** (ISA-18.1 tile state machine ✅ in `mcr/components/annunciator_tile_logic.gd`):
   - Authentic ISA-18.1 / CGS tile state machine (`NORMAL` → `ALARM_FLASH` + horn → `ACK_STEADY` → `CLEARED_SLOW_FLASH` / `RESET`), Lamp Test, Silence, Acknowledge, Reset per panel
 
 ---
@@ -160,3 +160,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - **2026-12-16 (P601)**: User confirmed the ECCS/ADS/containment photos are P601. Inventory in `docs/panel_P601.md`. Web search for a public P601 layout found nothing usable, so none was used.
 - **2026-12-16 (RPV)**: Lumped RPV model (level and pressure, saturated mass and energy balance) using FSAR vessel ID, normal level and rated flow. Heat-balance steam flow is within 5 % of the FSAR value, and the balanced state is stationary. Vessel height is an assumption. 166/166 tests pass.
 - **2026-12-16 (Phase 4 M4 report)**: Phase 4 logic built and tested headless (player, components, FCD rod matrix, tag registry, shell, click audio). 204/204 tests pass. Visual geometry, lighting, and in-engine playback are not verified; headless Godot cannot render.
+- **2026-12-16 (Phase 2 and 3 completed in order)**: Phase 2 items modelled (fuel, boiling channel, RPV, recirc, CRD scram, NMS); Phase 3 items modelled (RPS, ECCS initiation, mode switch, bus undervoltage, BOP basics, annunciator logic). Containment and several setpoints remain open. Phase 4 items coded: tile, meter, switch, lamp, FCD, tag tooltip, player, camera focus, recorder, shell, click sound. Visual checks not possible headless. 263/263 tests pass.

@@ -225,4 +225,4 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - SHUTDOWN, REFUEL, STARTUP, RUN (FSAR 7.2). IRM upscale and inoperative trips are effective in REFUEL and STARTUP. APRM 15 % fast trip is active in STARTUP. SDV high-level trip bypass requires SHUTDOWN or REFUEL.
 
 ### 19. Containment (open)
-- Mark II drywell and suppression pool volumes and the containment thermal model are not implemented. The FSAR text searched so far did not state the free volumes in a usable form. The FSAR 6.2 tables need a closer read before this can be modelled.
+- FSAR 6.2 containment table (`6.2_CONTAINMENT_SYSTEMS.md`): net free volume 200,540 ft³ (drywell, with vents) and 144,184 ft³; suppression chamber free volume minimum 142,500 ft³ and 112,197 ft³; pool cross-section 5,770 ft²; suppression pool water 639 x 10⁶ and 629 x 10⁶ (units as printed). The two columns are not labelled in the text read, so the CGS column is not confirmed. No containment thermal model is built yet.

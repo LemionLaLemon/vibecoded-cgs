@@ -105,3 +105,26 @@ func test_switch_click_envelope(t: Object) -> void:
 	for i: int in range(s.size() - 50, s.size()):
 		tail = maxf(tail, absf(s[i]))
 	t.check(tail < head * 0.1, "click decays to near silence")
+
+
+func test_hover_tooltip_format(t: Object) -> void:
+	var tip: String = HoverInspect.tooltip("MS-RV-2A", 1091.0, "psig")
+	t.check(tip.begins_with("MS-RV-2A:"), "tooltip starts with tag")
+	t.check(tip.ends_with("1091.00 psig"), "tooltip shows value with unit")
+
+
+func test_camera_focus_endpoints(t: Object) -> void:
+	var a: Vector3 = Vector3.ZERO
+	var b: Vector3 = Vector3(2, 0, 4)
+	t.check(CameraFocus.lerp_position(a, b, 0.0).is_equal_approx(a), "focus starts at origin")
+	t.check(CameraFocus.lerp_position(a, b, 1.0).is_equal_approx(b), "focus ends on target")
+	var mid: Vector3 = CameraFocus.lerp_position(a, b, 0.5)
+	t.check(mid.is_equal_approx(b * 0.5), "smoothstep is symmetric at midpoint")
+
+
+func test_recorder_ring_buffer(t: Object) -> void:
+	var r: RecorderLogic = RecorderLogic.new(3)
+	for v: float in [1.0, 2.0, 3.0, 4.0]:
+		r.push(v)
+	t.check(r.length() == 3, "buffer holds at most capacity")
+	t.check_near(r.latest(), 4.0, 1e-9, "latest is the most recent sample")
