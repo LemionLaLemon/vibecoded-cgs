@@ -85,3 +85,12 @@ func test_relief_discharge_heats_suppression_pool(t: Object) -> void:
 	var t0: float = k.pool_t_k
 	k.run(10.0)
 	t.check(k.pool_t_k > t0, "suppression pool warms from relief discharge (%s K -> %s K)" % [t0, k.pool_t_k])
+
+
+## MSIV closure (FSAR 15.2.4): scram when the valves reach 85 % open, which is 0.45 s into a 3 s closure.
+func test_msiv_closure_scram_timing(t: Object) -> void:
+	var k: PlantKernel = PlantKernel.new()
+	k.trip_msivs()
+	k.run(1.0)
+	t.check(k.scram_reason.has("MSIV_CLOSURE"), "MSIV closure scram recorded")
+	t.check(absf(k.scram_time - 0.45) < 0.05, "scram at about 0.45 s (%s)" % k.scram_time)

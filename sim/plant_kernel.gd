@@ -41,6 +41,10 @@ const SRV_SET_FULL_PSIG: float = 1241.0    # FSAR 15.0 item 19 / item 22: safety
 var turbine_valve_frac: float = 1.0        # 1 = fully open, 0 = closed
 var _tsv_closing: bool = false
 var _trip_time: float = -1.0
+var msiv_frac: float = 1.0           # main steam isolation valve position, 1 = open
+var _msiv_closing: bool = false
+const MSIV_CLOSE_TIME_S: float = 3.0      # FSAR 15.2.4: worst case 3 s closure
+const MSIV_SCRAM_FRACTION: float = 0.85  # FSAR 15.2.4: scram at 85 % open (analysis assumption)
 var pool_t_k: float = 305.0          # suppression pool temperature, K (ASSUMPTION: initial)
 
 
@@ -151,8 +155,10 @@ func step() -> void:
 	var w_rated: float = RpvLumped.steady_steam_flow(RATED_MWT * 1.0e6, 940.0e3, rpv.pressure)
 	if _tsv_closing:
 		turbine_valve_frac = maxf(0.0, turbine_valve_frac - DT / TSV_CLOSE_TIME_S)
-	var outflow_frac: float = power * turbine_valve_frac
-	if bypass_open and not turbine_open:
+	if _msiv_closing:
+		msiv_frac = maxf(0.0, msiv_frac - DT / MSIV_CLOSE_TIME_S)
+	var outflow_frac: float = power * turbine_valve_frac * msiv_frac
+	if bypass_open and not turbine_open and not _msiv_closing:
 		outflow_frac += minf(power, BYPASS_CAP_FRACTION)
 	# Safety/relief valves: linear ramp of relief flow between the lowest setpoint and the full-capacity setpoint
 	# (ASSUMPTION: full relief capacity equals rated steam flow; FSAR item 22 gives capacity as a %NBR at setpoint).
@@ -181,6 +187,9 @@ func decay_heat_fraction() -> float:
 func _check_scram() -> void:
 	if scram_time >= 0.0:
 		return
+	if _msiv_closing and msiv_frac <= MSIV_SCRAM_FRACTION:
+		scram("MSIV_CLOSURE")
+		return
 	if _tsv_closing and turbine_valve_frac <= STOP_VALVE_SCRAM_FRACTION and power >= STOP_VALVE_SCRAM_MIN_POWER:
 		scram("TURBINE_STOP_VALVE")
 		return
@@ -205,6 +214,11 @@ func trip_turbine(with_bypass: bool) -> void:
 	bypass_open = with_bypass
 	_tsv_closing = true
 	_trip_time = sim_time
+
+
+## MSIV closure on all lines (FSAR 15.2.4): linear closure over 3 s, scram when 85 % open.
+func trip_msivs() -> void:
+	_msiv_closing = true
 
 
 func run(seconds: float) -> void:

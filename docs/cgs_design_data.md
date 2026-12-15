@@ -316,3 +316,9 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - Model: all steam released to the pool condenses there, heating the pool. Drywell pressure equals the pool saturation pressure. Tested for volumes, pool heating, and saturation pressure. Suite 599/599.
 - Not yet coupled to the plant kernel (steam release from the RPV, vent path, and air partial pressure are not modelled).
 - **Relief discharge to pool (added):** relief-valve steam from the kernel heats the suppression pool through `ContainmentLumped.step_pool`. The turbine trip without bypass peaks at about 1077 psig, below the 1156 psig lowest relief setpoint, so the valves do not open there and the pool does not warm. The pool path is tested with the dome started at 1200 psig. Suite 600/600.
+
+### 35. MSIV closure against FSAR 15.2.4 (added to the kernel)
+- Model: all MSIVs close linearly over 3 s (worst case, FSAR 15.2.4). Steam flow is isolated, including the bypass. Scram at 85 % open (analysis value in FSAR 15.2.4).
+- **Scram time matches:** 0.451 s in the model, FSAR 0.45 s.
+- **Pressure response does not match:** model dome peaks at 1049 psig, and the relief valves never open (lowest setpoint 1156 psig). FSAR 15.2.4 has the relief valves opening at 3.08 s, and starts from 104.5 % of uprated power. Model peak power is 1.013.
+- Likely causes, same family as the turbine trip: no void collapse from the pressure rise, and the model starts at 100 %, not 104.5 %. Not tuned. Suite 603/603.
