@@ -240,3 +240,7 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - `docs/visual/room_view_P602.png` and `docs/visual/room_view_P835.png`: floor, back wall, ceiling, and three omni lights are present. The ceiling lights glare, so the light energy needs reducing. The panel tags are still too small to read at the default distance.
 - Photo-only groups (turbine/BOP, radiation monitors, RWCU/drain, workstations) sit on placeholder walls, outside the H13 panel list.
 - Screenshot command: `xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-method gl_compatibility -- --view=<P601|P602|P603|P800|P835> --screenshot=<png>`.
+
+### 23. Visual inspection, room v3 (closer bookmark view, larger tags, lower light energy)
+- `docs/visual/room_view_P602_close.png`: camera 2.2 m from the bookmark; tag labels are legible for short tags (e.g. BUS SM-7, BUS SM-8). Long tags still overlap, so they need truncation or hover text.
+- Light energy reduced to 0.5. The light fittings are still visible as bright points on the ceiling, which is expected for fittings.

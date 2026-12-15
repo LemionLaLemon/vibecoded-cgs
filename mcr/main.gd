@@ -20,7 +20,7 @@ func _ready() -> void:
 			view = a.trim_prefix("--view=")
 	var target: Vector3 = PlayerLogic.bookmark(view)
 	var cam: Camera3D = Camera3D.new()
-	cam.position = target + Vector3(0.0, 0.6, 4.2)
+	cam.position = target + Vector3(0.0, 0.3, 2.2)
 	add_child(cam)
 	cam.look_at(target + Vector3(0.0, 1.0, 0.0))
 	cam.current = true

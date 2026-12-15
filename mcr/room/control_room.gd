@@ -50,7 +50,7 @@ func _build_room() -> void:
 		var lamp: OmniLight3D = OmniLight3D.new()
 		lamp.position = Vector3(float(i) * 3.5, 3.0, -1.0)
 		lamp.omni_range = 9.0
-		lamp.light_energy = 1.2
+		lamp.light_energy = 0.5
 		lamp.name = "RoomLight_%d" % (i + 1)
 		add_child(lamp)
 
@@ -102,8 +102,8 @@ func _build_panel(panel: Dictionary, layout: Dictionary) -> void:
 		add_child(block)
 		var label: Label3D = Label3D.new()
 		label.text = c["tag"]
-		label.font_size = 20
-		label.pixel_size = 0.0022
+		label.font_size = 24
+		label.pixel_size = 0.0035
 		label.position = Vector3(x, y - cell_h * 0.42, z + 0.01)
 		add_child(label)
 
