@@ -28,6 +28,7 @@ var sim_time: float = 0.0
 var k_ref: float = 0.0
 var rpv: RpvLumped = RpvLumped.new()
 var scram_reason: PackedStringArray = PackedStringArray()
+var fw_fraction: float = 1.0           # feedwater flow as a fraction of steam flow (1 = balanced)
 
 
 func _init() -> void:
@@ -82,7 +83,7 @@ func step() -> void:
 	var decay: float = decay_heat_fraction()
 	var q: float = (power + decay) * RATED_MWT * 1.0e6
 	var w_steam: float = RpvLumped.steady_steam_flow(power * RATED_MWT * 1.0e6, 940.0e3, rpv.pressure) * power
-	rpv.step(DT, w_steam, w_steam, q, 940.0e3)
+	rpv.step(DT, w_steam * fw_fraction, w_steam, q, 940.0e3)
 	sim_time += DT
 	_check_scram()
 

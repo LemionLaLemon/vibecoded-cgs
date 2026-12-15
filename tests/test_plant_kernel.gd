@@ -23,3 +23,15 @@ func test_decay_heat_keeps_thermal_power_up_after_scram(t: Object) -> void:
 	k.run(10.0)
 	t.check(k.decay_heat_fraction() > 0.02, "decay heat still above 2 %% at 10 s (%s)" % k.decay_heat_fraction())
 	t.check(k.power < 0.01, "neutron power small after scram (%s)" % k.power)
+
+
+func test_loss_of_feedwater_scrams_on_level_3(t: Object) -> void:
+	var k: PlantKernel = PlantKernel.new()
+	k.fw_fraction = 0.0
+	var waited: float = 0.0
+	while k.scram_time < 0.0 and waited < 300.0:
+		k.run(1.0)
+		waited += 1.0
+	t.check(k.scram_time >= 0.0, "loss of feedwater leads to a scram within 300 s")
+	t.check(k.scram_reason.has("RPV_LOW_LEVEL_3"), "scram reason is low level 3 (%s)" % [k.scram_reason])
+	t.check(k.rpv.level / 0.0254 <= RpsLogic.LEVEL3_SCRAM_IN + 5.0, "level near L3 at scram")

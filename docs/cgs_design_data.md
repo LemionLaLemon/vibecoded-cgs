@@ -260,3 +260,4 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - Steady state at rated holds within 1 % over 3 s. A manual scram drops neutron power to under 1 % within 0.5 s and under 0.3 % by 3 s. Decay heat (Way-Wigner 0.066 t^-0.2, assumed) keeps thermal power above 2 % at 10 s.
 - Reactivity with all rods in is about -1.35 (k ≈ 0.43). It comes from the assumed absorber coefficients (section 8.3), so the scram magnitude is a placeholder, not a calibrated value.
 - Not modelled: spatial power shape, void distribution from the channel model, feedwater control, and the level trips (L3 trip is wired but not tested in a transient).
+- Loss of feedwater (feedwater set to zero, `fw_fraction = 0`): the RPV falls to the L3 scram level (540.5 in) and the RPS scram fires on `RPV_LOW_LEVEL_3`. Tested to occur within 300 s with the level near L3 at scram. The elapsed time is not compared with any FSAR value.
