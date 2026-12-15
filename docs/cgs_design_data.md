@@ -210,3 +210,7 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - RPS: RPV low water level 3 scram at 540.5 in (FSAR 5.3, 7.2); RPV high pressure scram at 1086 psig (FSAR 15.0, Table 15.0-2 item 28, CGS column).
 - ECCS: HPCS starts at L2 (477.5 in) and stops at L8 (582.0 in) (FSAR 5.3 levels). ADS: seven relief valves (FSAR 7.3).
 - Not extracted from the FSAR text (inputs only): drywell high pressure scram, scram discharge volume level setpoint, ADS timer, RCIC and LPCS/LPCI initiation pressure. The FSAR 5.4 RCIC text gives level 1 and drywell pressure 2.0 psig, but the level reference is ambiguous.
+
+### 16. Class 1E 4.16 kV bus undervoltage (implemented: `sim/electrical/bus_logic.gd`)
+- FSAR 8.3: primary undervoltage 3.5 s for Divisions 1 and 2 (transfer to backup and load shed); second-level degraded voltage about 89.4 % of nominal for about 8 s (DG start and shed); Division 3 primary undervoltage 2 s.
+- Nominal 4160 V (4.16 kV class). Load sequencing timers are not modelled.
