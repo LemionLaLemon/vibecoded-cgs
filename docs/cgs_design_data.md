@@ -249,3 +249,8 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - On-panel labels are truncated to 14 characters with a "~" marker. The full tag and description appear on hover (`mcr/player/hover_picker.gd`, a physics raycast from the camera through the mouse position; text from `TagRegistry`).
 - `docs/visual/room_view_P602_truncated.png`: rendered check of the truncated labels.
 - Hover is not exercised headless; it needs an interactive run with a mouse.
+
+### 25. Initial conditions and transient catalogue (Phase 6 start)
+- `sim/malfunctions/ic_presets.gd`: IC-01 to IC-05. Only IC-05 uses FSAR values (3544 MWt, 1020 psig). Others are plan values with assumptions noted. IC-05 is tested as critical in the radial core model.
+- `sim/malfunctions/sim_clock.gd`: pause, 1x, 2x, 5x, 10x.
+- `sim/malfunctions/transient_catalog.gd`: 13 FSAR Chapter 15 events with section files. The event-to-section mapping is unchecked and must be verified.
