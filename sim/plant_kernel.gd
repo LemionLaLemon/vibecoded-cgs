@@ -41,6 +41,7 @@ const SRV_SET_FULL_PSIG: float = 1241.0    # FSAR 15.0 item 19 / item 22: safety
 var turbine_valve_frac: float = 1.0        # 1 = fully open, 0 = closed
 var _tsv_closing: bool = false
 var _trip_time: float = -1.0
+var pool_t_k: float = 305.0          # suppression pool temperature, K (ASSUMPTION: initial)
 
 
 func _init() -> void:
@@ -156,8 +157,13 @@ func step() -> void:
 	# Safety/relief valves: linear ramp of relief flow between the lowest setpoint and the full-capacity setpoint
 	# (ASSUMPTION: full relief capacity equals rated steam flow; FSAR item 22 gives capacity as a %NBR at setpoint).
 	var dome_psig: float = (rpv.pressure / PSI_TO_MPA_INV) - 14.7
+	var srv_frac: float = 0.0
 	if dome_psig > SRV_SET_LOW_PSIG:
-		outflow_frac += clampf((dome_psig - SRV_SET_LOW_PSIG) / (SRV_SET_FULL_PSIG - SRV_SET_LOW_PSIG), 0.0, 1.0)
+		srv_frac = clampf((dome_psig - SRV_SET_LOW_PSIG) / (SRV_SET_FULL_PSIG - SRV_SET_LOW_PSIG), 0.0, 1.0)
+	outflow_frac += srv_frac
+	# SRV discharge goes to the suppression pool (FSAR 6.2 / ADS description): heat the pool.
+	if srv_frac > 0.0:
+		pool_t_k = ContainmentLumped.step_pool(pool_t_k, w_rated * srv_frac, 2770.0e3, DT)
 	var w_out: float = w_rated * outflow_frac
 	rpv.step(DT, w_rated * power * fw_fraction, w_out, q, 940.0e3)
 	sim_time += DT

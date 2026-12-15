@@ -74,3 +74,14 @@ func test_scram_early_curve_matches_openmc(t: Object) -> void:
 	# 50 %% point is NOT matched: the kernel reaches it at about 0.5 s against OpenMC 1.2 s (docs section 29).
 	t.check(t50 > 0.0, "50 %% power reached after scram (%s)" % t50)
 	t.check(t10 > 0.0 and absf(t10 - 1.9) < 0.6, "10 %% power time near OpenMC 1.9 s (%s)" % t10)
+
+
+## Relief valve discharge heats the suppression pool (containment_lumped). The turbine trip peaks at about 1077 psig,
+## below the 1156 psig lowest relief setpoint, so the relief valves do not open there. This test starts the dome at
+## 1200 psig (above the setpoint) to exercise the pool heating path.
+func test_relief_discharge_heats_suppression_pool(t: Object) -> void:
+	var k: PlantKernel = PlantKernel.new()
+	k.rpv.pressure = 1200.0 * 0.006894757 + 0.101325
+	var t0: float = k.pool_t_k
+	k.run(10.0)
+	t.check(k.pool_t_k > t0, "suppression pool warms from relief discharge (%s K -> %s K)" % [t0, k.pool_t_k])
