@@ -207,7 +207,27 @@ func _build_room() -> void:
 		if m.name in NO_COLLIDE:
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			continue
+		if m.name == "Floor":
+			continue
 		m.create_trimesh_collision()
+	# The carpet is a single one-sided face; a trimesh of it lets the player tunnel through.
+	# Use a 0.5 m thick box under the whole room instead.
+	var lay: Dictionary = layout()
+	var lo: Vector3 = Vector3(INF, 0.0, INF)
+	var hi: Vector3 = Vector3(-INF, 0.0, -INF)
+	for p: Array in lay["room_px"]:
+		var w: Vector3 = to_world(p)
+		lo = Vector3(minf(lo.x, w.x), 0.0, minf(lo.z, w.z))
+		hi = Vector3(maxf(hi.x, w.x), 0.0, maxf(hi.z, w.z))
+	var floor_body: StaticBody3D = StaticBody3D.new()
+	floor_body.name = "FloorCollision"
+	floor_body.position = Vector3((lo.x + hi.x) * 0.5, -0.25, (lo.z + hi.z) * 0.5)
+	var fs: CollisionShape3D = CollisionShape3D.new()
+	var fb: BoxShape3D = BoxShape3D.new()
+	fb.size = Vector3(hi.x - lo.x + 2.0, 0.5, hi.z - lo.z + 2.0)
+	fs.shape = fb
+	floor_body.add_child(fs)
+	add_child(floor_body)
 
 
 func _build_environment() -> void:

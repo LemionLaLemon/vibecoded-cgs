@@ -36,7 +36,7 @@ func _ready() -> void:
 	else:
 		# Headed run: first-person player standing in front of the chosen panel, facing it.
 		var player: FirstPersonPlayer = FirstPersonPlayer.new()
-		player.position = Vector3(stand.x, 0.0, stand.z)
+		player.position = Vector3(stand.x, 0.05, stand.z)
 		var d: Vector3 = look - stand
 		player.rotation.y = atan2(-d.x, -d.z)
 		add_child(player)
