@@ -375,3 +375,24 @@ func test_2d_kinetics_matches_upstream(t: Object) -> void:
 	cn.update_materials(_medium_rho(0.5 * bt))
 	var rcn: TimeDependentResult = cn.run(1e-5, 2000)
 	t.check_near(rcn.flux[0], 1.8991403596, 1e-7, "2-D $0.50 step amplitude (CN) vs upstream")
+
+
+## Synthetic BWR library (see bwr_synthetic_xs.gd): calibration to FSAR 15.0 nominal targets.
+func test_synthetic_bwr_xs_calibration(t: Object) -> void:
+	var k0: float = BWRSyntheticXS.k_inf(BWRSyntheticXS.ALPHA_NOMINAL, BWRSyntheticXS.T0_K)
+	t.check_near(k0, BWRSyntheticXS.K_REF, 1e-9, "synthetic k_inf at reference equals K_REF")
+	var h: float = 0.5
+	var dka: float = (BWRSyntheticXS.k_inf(BWRSyntheticXS.ALPHA_NOMINAL + h * 0.01, BWRSyntheticXS.T0_K)
+		- BWRSyntheticXS.k_inf(BWRSyntheticXS.ALPHA_NOMINAL - h * 0.01, BWRSyntheticXS.T0_K)) / (2.0 * h * 0.01)
+	t.check_near(dka / BWRSyntheticXS.target_dk_dalpha(), 1.0, 1e-6, "void coefficient matches FSAR 15.0 (-7.48 cents/%)")
+	var dkt: float = (BWRSyntheticXS.k_inf(BWRSyntheticXS.ALPHA_NOMINAL, BWRSyntheticXS.T0_K + 0.5)
+		- BWRSyntheticXS.k_inf(BWRSyntheticXS.ALPHA_NOMINAL, BWRSyntheticXS.T0_K - 0.5)) / 1.0
+	t.check_near(dkt / BWRSyntheticXS.target_dk_dT(), 1.0, 1e-6, "Doppler coefficient matches FSAR 15.0 (-0.311 cents/F)")
+	# A reflective slab is an infinite medium, so the 1-D solver must return k_inf exactly.
+	var m: Materials = BWRSyntheticXS.materials(BWRSyntheticXS.ALPHA_NOMINAL, BWRSyntheticXS.T0_K)
+	var n: int = 40
+	var solver: KEigenSolver1D = KEigenSolver1D.new(m, _zero(n), _linspace(0.0, 100.0, n + 1),
+		KEigenSolver1D.Geometry.SLAB, _bcs(BoundaryCondition.new(0.0, 1.0), 2), 1e-10, 2000, 1000)
+	var res: SolverResult = solver.solve()
+	t.check(res.converged, "reflective slab k-eigen converged")
+	t.check_near(res.keff, k0, 1e-7, "reflective slab solver recovers analytic k_inf")

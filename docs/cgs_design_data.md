@@ -125,3 +125,22 @@ The synthetic core library is calibrated to the **FSAR §15.0 nominal case** (Ta
 - Core average void fraction: 41.32 % (nominal), 41.24 % (rated)
 
 The §15.8 ATWS values (void −12.937 ¢/%, Doppler −0.31087 %/°F, Table 15.8-1) are **not** used for calibration: they belong to the ATWS analysis, which is outside the normal-operation target.
+
+### 8.2 Synthetic two-group library (implemented: `sim/neutronics/bwr_synthetic_xs.gd`)
+
+**Status: synthetic, not lattice-accurate.** Calibrated to §8.1 targets and verified in `tests/test_neutronics.gd`:
+- Void coefficient (FSAR 15.0, −7.48 ¢/%) reproduced to 1e-6
+- Doppler coefficient (FSAR 15.0, −0.311 ¢/°F) reproduced to 1e-6
+- Reflective slab (infinite medium) solved with `KEigenSolver1D` recovers the analytic k∞ to 1e-7
+
+**Derived constants:** N1 = 0.033987 /cm, N2_ref = 0.010462 /cm, C_F = 0.55765 (void factor on thermal fission), dk/dT = −3.6387e-5 per K, dk/dα = −0.04862 per unit α.
+
+**Assumptions not in the FSAR** (each a free choice that calibration does not determine):
+- β_eff = 0.0065, used for the ¢-to-Δk conversion (the FSAR gives no delayed-neutron fraction)
+- k∞ = 1.20 at the nominal state
+- Fast absorption A1 = 0.010/cm, downscatter S12 = 0.020/cm, thermal absorption A2 = 0.080/cm, D1 = 1.30 cm, D2 = 0.40 cm
+- Void enters only through thermal fission (spectrum hardening). Void-dependent moderation is not modeled.
+
+**Consequence of the targets with these structures:** fast fission N1 dominates k∞ (about 1.13 of 1.20), while the thermal share is about 0.067. The Doppler target fixes that split, so it is a feature of the calibration, not evidence about the real core.
+
+**Not yet modeled:** control rods (notch), Xe-135, Sm-149, soluble boron, moderator temperature, and the 764-bundle radial map. These are the next steps in Phase 1.
