@@ -154,3 +154,10 @@ func test_components_carry_hover_metadata(t: Object) -> void:
 			found += 1
 	t.check(found >= 50, "many components are pickable (%d)" % found)
 	room.free()
+
+
+func test_click_player_builds_samples(t: Object) -> void:
+	var p: SwitchClickPlayer = SwitchClickPlayer.new()
+	p._ready()
+	t.check(p.sample_count() == int(0.025 * SwitchClick.SAMPLE_RATE), "click player holds the generated click")
+	p.free()
