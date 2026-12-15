@@ -98,3 +98,21 @@ Source: `8.3_ONSITE_POWER_SYSTEMS.md`, `8.2_OFFSITE_POWER_SYSTEM.md`.
 - Ch. 15 transient definitions (Phase 6)
 - Ch. 10.3/10.4 feedwater, condensate, condenser ratings (Phase 3)
 - Ch. 6 ECCS pump flow/head (Phase 3)
+
+## 8. Core Neutronics Calibration Targets (for the synthetic 2-group library)
+
+No lattice-physics 2-group library for CGS or any BWR/5 was found (web search 2026-12-16; the NRC cross-section report ML13204A296 returned HTTP 403, not read). The core library will therefore be **synthetic and calibrated to the FSAR targets below**. These are not lattice-accurate.
+
+| Target | Value | Source |
+| :--- | :--- | :--- |
+| Cold shutdown margin, highest-worth rod out | ≥ 0.38 % Δk/k (analytic) / ≥ 0.28 % (test) | `4.6_FUNCTIONAL_DESIGN_OF_REACTIVITY_CONTROL_SYSTEMS.md` (Tech Spec text) |
+| Core average rated void fraction | 41.24 % (rated, steady state) / 41.32 % (nominal) / 43.1 % | `15.0_GENERAL.md` Table 15.0-2 item 18 |
+| Initial core average void (transient case) | 41.8 % | `15.8_ANTICIPATED_TRANSIENTS_WITHOUT_SCRAM.md` table |
+| Doppler coefficient (nominal, EOC-1) | 0.311 ¢/°F (nominal); 0.227 (EOC-1) | `15.0_GENERAL.md` Table 15.0-2 item 16 |
+| Doppler coefficient (ATWS case) | −0.31087 %/°F | `15.8_ANTICIPATED_TRANSIENTS_WITHOUT_SCRAM.md` table |
+| Void reactivity coefficient (nominal, EOC-1) | 7.48 ¢/% (rated, nominal) | `15.0_GENERAL.md` Table 15.0-2 item 17 |
+| Void reactivity coefficient (ATWS case) | −12.937 ¢/% | `15.8_ANTICIPATED_TRANSIENTS_WITHOUT_SCRAM.md` table |
+| Rated thermal power used in analysis | 3486 MWt (analysis rated), 3544 MWt (licensed uprated) | `15.0_GENERAL.md` Table 15.0-2 item 1; `4.3_NUCLEAR_DESIGN.md` |
+| Core flow (rated) | 108.5 × 10⁶ lb/hr | `15.0_GENERAL.md` item 3 |
+
+**Conflicts to resolve before calibrating:** the void coefficient differs in sign and magnitude between §15.0 (+7.48 ¢/%) and §15.8 (−12.937 ¢/%), and the Doppler units differ (¢/°F vs %/°F). These come from different analysis cases and must not be averaged. The calibration will pick one case explicitly, and that choice will be written here.
