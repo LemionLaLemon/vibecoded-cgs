@@ -35,17 +35,61 @@ const BYPASS_CAP_FRACTION: float = 0.227   # FSAR 15.0 Table 15.0-2 item 8: turb
 
 
 func _init() -> void:
+	_build_void_table()
 	k_ref = _k_state(1.0, rod_in)
 	precursors.resize(6)
 	for i: int in range(6):
 		precursors[i] = BETA_GROUPS[i] / (LAMBDA_GROUPS[i] * LAMBDA_GEN) * power
 
 
-static func _alpha(p: float) -> float:
-	return BWRSyntheticXS.ALPHA_NOMINAL * sqrt(maxf(p, 0.0))
+## Void table: average core void from the drift-flux channel model over power and core flow (precomputed).
+const VOID_P_GRID: Array = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2]
+const VOID_F_GRID: Array = [0.4, 0.6, 0.8, 1.0]
+var _void: Array = []
+var core_flow_frac: float = 1.0       # recirculation core flow as a fraction of rated (1 = 108.5 Mlb/hr)
+const CORE_FLOW_RATED_MLBHR: float = 108.5
 
 
-static func _tf(p: float) -> float:
+func _build_void_table() -> void:
+	_void = []
+	var de: float = 187.1 * 0.0254
+	var area: float = PI / 4.0 * de * de
+	var p_mpa: float = (1020.0 + 14.696) * 6.894757e-3
+	for pf: float in VOID_P_GRID:
+		var row: Array = []
+		for ff: float in VOID_F_GRID:
+			var mflow: float = ff * CORE_FLOW_RATED_MLBHR * 1.0e6 * 0.45359237 / 3600.0
+			if pf <= 0.0:
+				row.append(0.0)
+				continue
+			var r: Dictionary = BoilingChannel1D.solve(p_mpa, pf * RATED_MWT * 1.0e6, mflow, 528.5 * 2.326e3,
+				150.0 * 0.0254, area, 1.13, 400)
+			row.append(r["avg_void"])
+		_void.append(row)
+
+
+## Bilinear interpolation in (power, flow) on the precomputed void table.
+func void_fraction(p: float, f: float) -> float:
+	var i: int = 0
+	while i < VOID_P_GRID.size() - 2 and p > VOID_P_GRID[i + 1]:
+		i += 1
+	var j: int = 0
+	while j < VOID_F_GRID.size() - 2 and f > VOID_F_GRID[j + 1]:
+		j += 1
+	var tp: float = clampf((p - VOID_P_GRID[i]) / (VOID_P_GRID[i + 1] - VOID_P_GRID[i]), 0.0, 1.0)
+	var tf: float = clampf((f - VOID_F_GRID[j]) / (VOID_F_GRID[j + 1] - VOID_F_GRID[j]), 0.0, 1.0)
+	var v00: float = _void[i][j]
+	var v01: float = _void[i][j + 1]
+	var v10: float = _void[i + 1][j]
+	var v11: float = _void[i + 1][j + 1]
+	return (1.0 - tp) * ((1.0 - tf) * v00 + tf * v01) + tp * ((1.0 - tf) * v10 + tf * v11)
+
+
+func _alpha(p: float) -> float:
+	return void_fraction(p, core_flow_frac)
+
+
+func _tf(p: float) -> float:
 	return BWRSyntheticXS.T0_K + FUEL_T_RISE_K * (p - 1.0)
 
 

@@ -266,3 +266,9 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - FSAR 15.2.3.3.3: turbine trip with bypass peaks at 138 % neutron flux (stop valve scram and RPT limit the rise); with bypass failure it peaks at 308 %. FSAR 15.2.2 and 15.2.3 give dome pressure peaks of 1136 to 1244 psig for the bypass-failure cases.
 - This model (`trip_turbine` in `sim/plant_kernel.gd`, bypass capacity 22.7 % NBR from FSAR Table 15.0-2 item 8): peak neutron power 1.00 (no rise), peak dome 1035 psig (bypass) and 1038 psig (no bypass). The mismatch is structural: no void collapse from the pressure rise, and an instantaneous scram. Relief valves are not modelled.
 - Not tuned to the FSAR. The real validation needs void-pressure feedback and a stop-valve scram delay.
+
+### 28. Void coupling in the plant kernel (fixed)
+- Earlier the kernel set void as a function of power only, so the boiling channel was never used. It now takes void from a precomputed table of the drift-flux channel model over power (0–1.2) and core flow (0.4–1.0), with bilinear interpolation (`void_fraction` in `sim/plant_kernel.gd`).
+- Results: nominal void 35.7 % (FSAR 41.3 %, the C0 gap in section 9 is still open). At 60 % flow the void is 45.7 %. Lower power gives positive reactivity, which is the expected BWR behaviour with a negative void coefficient.
+- Test: reducing core flow to 80 % lowers power within 8 s.
+- Still missing: pressure dependence of void. That is the mechanism behind the FSAR turbine-trip flux spike (section 27), so the turbine-trip mismatch is still open.

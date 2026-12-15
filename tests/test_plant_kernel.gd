@@ -46,3 +46,12 @@ func test_turbine_trip_runs_and_power_falls(t: Object) -> void:
 	k.run(5.0)
 	t.check(k.scram_reason.has("TURBINE_STOP_VALVE"), "turbine stop valve scram recorded")
 	t.check(k.power < 0.05, "power falls after the turbine trip scram (%s)" % k.power)
+
+
+## Void-coupled feedback: reducing core (recirculation) flow raises void, which lowers reactivity, so power falls.
+func test_core_flow_reduction_lowers_power(t: Object) -> void:
+	var k: PlantKernel = PlantKernel.new()
+	k.core_flow_frac = 0.8
+	k.run(8.0)
+	t.check(k.power < 0.99, "power falls after core flow is reduced to 80 %% (%s)" % k.power)
+	t.check(k.void_fraction(k.power, 0.8) > k.void_fraction(1.0, 1.0), "void rises when flow is reduced")
