@@ -23,17 +23,22 @@ static func look(yaw: float, pitch: float, dx: float, dy: float, sens: float = 0
 	return Vector2(y, p)
 
 
-## Camera bookmarks for the panels named in the plan. Positions are placeholders for layout
-## (metres in room coordinates). Panel IDs follow FSAR naming.
+## Camera bookmarks: view name -> layout element (horseshoe segment or mount) in mcr/room/layout.json.
+## ControlRoomShell.view_pose() turns the element into a standing position and a look target.
 const BOOKMARKS: Dictionary = {
-	"P601": Vector3(-2.0, 1.4, 0.0),
-	"P602": Vector3(0.0, 1.4, 0.0),
-	"P603": Vector3(2.0, 1.4, 0.0),
-	"P800": Vector3(0.0, 1.4, -4.0),
-	"P835": Vector3(-5.0, 1.4, 1.5),
-	"P603_WIDE": Vector3(2.0, 1.4, 0.0),
+	"P601": "P601",
+	"P602": "P602",
+	"P603": "P603",
+	"P603_WIDE": "P603_WIDE",
+	"P840": "P840",
+	"P820": "P820",
+	"P800": "P800",
+	"P835": "H13-P835",
+	"RAD": "UNASSIGNED-RADIATION-MONITORS",
+	"RWCU": "UNASSIGNED-RWCU-DRAIN-LEAKAGE",
+	"PPC": "UNASSIGNED-PPC-OPS",
 }
 
 
-static func bookmark(name: String) -> Vector3:
-	return BOOKMARKS.get(name, Vector3.ZERO)
+static func bookmark(name: String) -> String:
+	return BOOKMARKS.get(name, name)

@@ -1,0 +1,96 @@
+{
+  "_source": "WPPSS Hanford No. 2 Control Room Elev. 501 ft floor plan (Bechtel, 12-11-81, docket 50-397, 8202020153-02), user-supplied scan references/control_room_floor_plan_elev501.png. Coordinates are scan pixels; north is up (-Z in Godot). Scale is not printed on the scan: 14 px/ft is ASSUMED from duplex cabinet depth (~3.3 ft), double-door leaf (~3.3 ft) and P601 length (~20 ft).",
+  "m_per_px": 0.02177,
+  "origin_px": [1450, 700],
+  "ceiling_m": 3.7,
+  "wall_m": 0.25,
+  "room_px": [[97, 68], [1930, 68], [1930, 1290], [1290, 1290], [1290, 1425], [97, 1425]],
+  "columns_px": [[490, 698, 575, 783], [1035, 705, 1110, 790]],
+
+  "benchboard": {
+    "_note": "Cross-section (d = metres back from the desk front edge, h = metres above floor). Depth 2.29 m from the plan (105 px). Heights and slopes ASSUMED from the photos.",
+    "depth_m": 2.29,
+    "profile": [
+      [0.10, 0.00], [0.10, 0.10], [0.05, 0.10], [0.05, 0.84],
+      [0.012, 0.865], [0.0, 0.89], [0.0, 0.915], [0.012, 0.935], [0.04, 0.945],
+      [0.08, 0.95], [1.00, 1.18], [1.03, 1.20],
+      [1.15, 2.31], [1.19, 2.36], [2.29, 2.36], [2.29, 0.00]
+    ],
+    "profile_mats": ["kick", "kick", "lower", "steel", "steel", "steel", "steel", "steel", "steel", "paint", "paint", "paint", "paint", "paint", "paint", "none"],
+    "desk": [9, 10],
+    "vertical": [11, 12],
+    "lower": [2, 3]
+  },
+
+  "horseshoe_px": {
+    "_note": "Desk front edge polyline from the plan; panels split at the corner mitres exactly as drawn.",
+    "points": [[1155, 393], [1430, 393], [1542, 393], [1650, 512], [1650, 733], [1650, 950], [1650, 1233]],
+    "segments": [
+      {"name": "P601", "panel": "H13-P601", "from": 0, "to": 1, "style": "eccs"},
+      {"name": "P602", "panel": "H13-P602", "from": 1, "to": 2, "style": "recirc"},
+      {"name": "P603", "panel": "H13-P603", "from": 2, "to": 3, "style": "core"},
+      {"name": "P840", "panel": "", "from": 3, "to": 4, "style": "generic", "_note": "Board A P840 per plan; no photos identify its contents"},
+      {"name": "P820", "panel": "UNASSIGNED-TURBINE-BOP", "from": 4, "to": 5, "style": "turbine", "_note": "Board B; photo 2026-05-01-08-29-57-170 shows H13-P820 BOARD B with generator/turbine aux (medium confidence)"},
+      {"name": "P800", "panel": "H13-P800", "from": 5, "to": 6, "style": "electrical"}
+    ]
+  },
+
+  "cabinet_height_m": 2.29,
+  "cabinets_px": [
+    {"name": "P893", "rect": [182, 160, 318, 213], "face": "S"},
+    {"name": "P891", "rect": [322, 160, 462, 213], "face": "S"},
+    {"name": "P689", "rect": [466, 160, 586, 213], "face": "S"},
+    {"name": "P687", "rect": [588, 160, 728, 213], "face": "S"},
+    {"name": "P685", "rect": [728, 160, 866, 213], "face": "S"},
+    {"name": "P683", "rect": [866, 160, 1003, 213], "face": "S"},
+    {"name": "P681", "rect": [1003, 160, 1140, 213], "face": "S"},
+    {"name": "P680", "rect": [1140, 160, 1280, 213], "face": "S"},
+    {"name": "C53", "rect": [1280, 160, 1360, 213], "face": "S"},
+    {"name": "P679", "rect": [1360, 160, 1567, 213], "face": "S"},
+
+    {"name": "P894", "rect": [165, 1260, 305, 1312], "face": "N"},
+    {"name": "P892", "rect": [308, 1260, 440, 1312], "face": "N"},
+    {"name": "P823", "rect": [440, 1260, 575, 1312], "face": "N"},
+    {"name": "P688", "rect": [575, 1260, 713, 1312], "face": "N"},
+    {"name": "P686", "rect": [713, 1260, 850, 1312], "face": "N"},
+    {"name": "P684", "rect": [850, 1260, 987, 1312], "face": "N"},
+    {"name": "P682", "rect": [987, 1260, 1120, 1312], "face": "N"},
+
+    {"name": "P833-P831", "rect": [222, 260, 262, 615], "face": "E"},
+    {"name": "P814-P811", "rect": [357, 260, 405, 615], "face": "E"},
+    {"name": "P607-P628", "rect": [497, 262, 547, 600], "face": "E"},
+    {"name": "P607-P608", "rect": [630, 265, 683, 565], "face": "E"},
+    {"name": "P611-P626", "rect": [770, 268, 820, 575], "face": "E"},
+    {"name": "P618-P642", "rect": [903, 270, 955, 578], "face": "E"},
+    {"name": "P625-P614", "rect": [1043, 272, 1090, 580], "face": "E"},
+
+    {"name": "P842-P841", "rect": [213, 845, 262, 1210], "face": "E"},
+    {"name": "P827-P821", "rect": [355, 840, 403, 1210], "face": "E"},
+    {"name": "P612-P630", "rect": [490, 895, 540, 1215], "face": "E"},
+    {"name": "P659-P615", "rect": [625, 852, 675, 1215], "face": "E"},
+    {"name": "P606-P609", "rect": [760, 852, 812, 1215], "face": "E"},
+    {"name": "P632-P629", "rect": [893, 852, 945, 1215], "face": "E"},
+    {"name": "P672-P612", "rect": [1035, 848, 1083, 1215], "face": "E"},
+    {"name": "P851", "rect": [1170, 878, 1222, 1140], "face": "E"},
+
+    {"name": "P807", "rect": [110, 375, 165, 515], "face": "E"},
+    {"name": "CB", "rect": [110, 560, 160, 700], "face": "E"},
+    {"name": "CA", "rect": [108, 775, 160, 910], "face": "E"},
+    {"name": "CSI", "rect": [108, 910, 160, 1015], "face": "E"},
+
+    {"name": "P806-P801", "rect": [1798, 430, 1855, 1233], "face": "W"}
+  ],
+
+  "consoles_px": [
+    {"name": "C91-OPS", "rect": [1220, 525, 1400, 570], "face": "S", "_note": "C91 operator workstations (PPC) in the horseshoe"},
+    {"name": "C91-P606", "rect": [1510, 615, 1550, 715], "face": "W"}
+  ],
+
+  "mounts": {
+    "_note": "Where the non-horseshoe panel groups are drawn. PLACEHOLDERS: the 1981 plan does not show these groups; positions chosen near the horseshoe.",
+    "H13-P835": {"cabinet": "P687", "span": [0.1, 0.9]},
+    "UNASSIGNED-RADIATION-MONITORS": {"cabinet": "P625-P614", "span": [0.5, 0.98]},
+    "UNASSIGNED-RWCU-DRAIN-LEAKAGE": {"cabinet": "P625-P614", "span": [0.02, 0.45]},
+    "UNASSIGNED-PPC-OPS": {"console": "C91-OPS"}
+  }
+}
