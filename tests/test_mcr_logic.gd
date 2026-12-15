@@ -76,3 +76,32 @@ func test_control_room_shell_builds_panels(t: Object) -> void:
 	t.check(room.get_child_count() == ControlRoomShell.PANELS.size(), "one mesh per panel")
 	t.check(room.panel_ids().has("H13-P601"), "P601 present in shell")
 	room.free()
+
+
+func test_rod_matrix_counts(t: Object) -> void:
+	var m: RodMatrixLogic = RodMatrixLogic.new()
+	t.check(m.positions.size() == CGSConstants.CONTROL_ROD_COUNT, "185 rods")
+	t.check(m.count_full_in() == CGSConstants.CONTROL_ROD_COUNT, "all rods start full in")
+	m.set_position(0, RodMatrixLogic.NOTCH_MAX)
+	m.set_position(1, 24)
+	t.check(m.count_full_out() == 1 and m.count_full_in() == CGSConstants.CONTROL_ROD_COUNT - 2, "one rod full out, one partial, neither full in")
+	t.check(not m.set_position(0, 49), "notch above 48 rejected")
+	t.check(not m.set_position(999, 1), "rod index out of range rejected")
+
+
+func test_tag_registry_lookup(t: Object) -> void:
+	t.check(TagRegistry.known("RRC-P-1A"), "recirc pump tag known")
+	t.check(TagRegistry.describe("MS-RV-2A").begins_with("MS-RV-2A:"), "description starts with tag")
+	t.check(not TagRegistry.known("NOT-A-TAG"), "unknown tag not invented")
+
+
+func test_switch_click_envelope(t: Object) -> void:
+	var s: PackedFloat32Array = SwitchClick.clack(0.025, 180.0, 1)
+	t.check(s.size() == int(0.025 * SwitchClick.SAMPLE_RATE), "click length matches duration")
+	var head: float = 0.0
+	var tail: float = 0.0
+	for i: int in range(50):
+		head = maxf(head, absf(s[i]))
+	for i: int in range(s.size() - 50, s.size()):
+		tail = maxf(tail, absf(s[i]))
+	t.check(tail < head * 0.1, "click decays to near silence")
