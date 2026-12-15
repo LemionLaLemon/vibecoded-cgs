@@ -124,16 +124,16 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 ---
 
 ## Phase 6: Operating Modes, Initial Conditions & FSAR Ch. 15 Malfunctions
-- [ ] **Initial Condition (IC) Presets**:
+- [~] **Initial Condition (IC) Presets** (IC-01 to IC-05 defined; IC-05 FSAR-sourced and critical in the core model; others assumed; `sim/malfunctions/ic_presets.gd`):
   - `IC-01`: Cold Shutdown (Mode 4, 100°F, atmospheric, all 185 rods `00`, RHR SDC running)
   - `IC-02`: Approach to Criticality / Startup (Mode 2, SRM range, ready for BPWS rod pull)
   - `IC-03`: Hot Standby / Heatup & Pressurization (Mode 2/3, 500–920 psig)
   - `IC-04`: Low Power (~15% rated, Turbine Rolling / Ready to Sync)
   - `IC-05`: 100% Rated Full Power Equilibrium (Mode 1, 3544 MWt, equilibrium Xenon)
-- [ ] **Instructor / Malfunction Panel (`ui/`)**:
+- [~] **Instructor / Malfunction Panel (`ui/`)** (time acceleration ✅, IC save/load ✅, trend channels ✅; malfunction triggers and HUD ⬜; FSAR transient catalogue ✅ definitions only):
   - Time acceleration (`1x`, `2x`, `5x`, `10x`, pause), IC save/load, trend plotter
   - FSAR Ch. 15 Transients: Turbine Trip (with & without bypass), MSIV Closure, Loss of Feedwater, Recirc Pump Trip / Seizure, Control Rod Drop / Continuous Withdrawal, Small/Large Break LOCA, Loss of Offsite Power (LOOP) / Station Blackout (SBO), ATWS
-- [ ] **End-to-End Validation**:
+- [~] **End-to-End Validation** (100 % steady balance checks in pieces ✅; full startup and transient validation ⬜ — transients not simulated yet):
   - Verify steady-state heat balance at 100% power against FSAR Table 1.3-1 / Ch. 10
   - Verify Cold Shutdown → Criticality → Heatup → Sync → 100% Power full startup sequence
   - Verify key FSAR Ch. 15 transient responses (peak pressure, minimum water level, SCRAM timing, ECCS actuation)
@@ -163,3 +163,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - **2026-12-16 (Phase 2 and 3 completed in order)**: Phase 2 items modelled (fuel, boiling channel, RPV, recirc, CRD scram, NMS); Phase 3 items modelled (RPS, ECCS initiation, mode switch, bus undervoltage, BOP basics, annunciator logic). Containment and several setpoints remain open. Phase 4 items coded: tile, meter, switch, lamp, FCD, tag tooltip, player, camera focus, recorder, shell, click sound. Visual checks not possible headless. 263/263 tests pass.
 - **2026-12-16 (Phase 4 visual + Phase 5 start)**: main scene is the project entry point. Xvfb render check done: `docs/visual/mcr_populated_p602.png`. Phase 5 panel data written (`mcr/panels/panel_data.gd`) for P601 (user-confirmed), P602 and P800 (FSAR-assigned), P603 (candidate), P835 (plate seen). Turbine/BOP boards and radiation monitors not yet placed. 432 headless checks pass.
 - **2026-12-16 (Phase 5 populated)**: Panel data covers P601, P602, P800, P603 (candidate), P835, and photo-only groups for turbine/BOP, radiation monitors, RWCU/drain, and workstations. Placement in the shell is done for H13 panels. 500/500 checks pass.
+- **2026-12-16 (Phase 6 started)**: IC presets, time acceleration, transient catalogue (mapping unverified), instructor save/load and trend channels. 556/556 tests pass.
