@@ -7,8 +7,8 @@
 ## Phase 0: Repository, Project Skeleton & Ground-Truth Data Extraction
 - [x] Initialize git repository in `/home/lemion/Documents/egs/`, configure `.gitignore` (excluding `references/` and `.godot/`), set `origin` to `https://github.com/LemionLaLemon/vibecoded-cgs.git`
 - [x] Author `agents.md` and `plan.md` (no `README.md`)
-- [ ] Create Godot 4.7.2 `project.godot` and directory skeleton (`sim/`, `mcr/`, `ui/`, `assets/`, `tests/`, `docs/`)
-- [ ] Create headless test runner (`tests/run_tests.gd`) and verify `godot --headless` execution
+- [x] Create Godot 4.7.2 `project.godot` and directory skeleton (`sim/`, `mcr/`, `ui/`, `assets/`, `tests/`, `docs/`)
+- [x] Create headless test runner (`tests/run_tests.gd`) and verify `godot --headless` execution
 - [ ] Extract authoritative CGS design parameters from `/home/lemion/Nuclear_Docs/CGS_FSAR/` (Ch. 1, 4, 5, 6, 7, 8, 10, 15) into `docs/cgs_design_data.md` and `sim/data/cgs_constants.gd`:
   - Rated thermal/electrical power, core geometry (764 GNF2 10×10 bundles, 185 cruciform control rods, 12.0 in pitch, active fuel height), vessel pressure/levels (L1–L8), recirculation loops & 20 jet pumps
   - RPS / PCIS / ECCS trip & actuation setpoints (Ch. 7.2, 7.3)
@@ -132,3 +132,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 ## Progress Log
 
 - **2026-12-16**: Initialized git repo, configured `.gitignore` (excluding `references/` and `.godot/`), linked `origin` (`https://github.com/LemionLaLemon/vibecoded-cgs.git`), confirmed Godot `4.7.2.stable.official`, and authored `agents.md` and `plan.md`.
+- **2026-12-16**: Created `project.godot` (Godot 4.7, Forward+, no main scene yet), `sim/ mcr/ ui/ assets/ docs/` (with `.gitkeep`), and headless runner `tests/run_tests.gd` (auto-discovers `res://tests/test_*.gd`). Verified: `godot --headless --script res://tests/run_tests.gd` exits 0, 2/2 self-checks pass. Next: FSAR extraction into `docs/cgs_design_data.md` and `sim/data/cgs_constants.gd`.
