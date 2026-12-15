@@ -65,3 +65,15 @@ Source: `references/` (40 photos, not in git). Catalogued by five subagents, eig
 - Rod-worth workstation screens (Reflection Workspace)
 
 **Gaps:** the photos don't show the full rod-select grid labels, the full annunciator tile texts, or the P601 ECCS panel. These need closer photos before Phase 5 panel modelling. The tag IDs in the table above are the ones read from the photos. The FSAR remains the authority, and any tag not in the FSAR should be treated as unverified.
+
+## Added photos (user-supplied, 2026-12-16)
+
+| # | File | Scene | Panel / area identifier | Main systems | Confidence |
+|---|---|---|---|---|---|
+| 41 | references/1.jpg | Recirc control, loops A and B (benchboard) | "RECIRCULATION SYSTEM LOOP A/B"; RRC-P-1A MOTOR INTERLOCK CB-RPT4A; RRC-P-1A PUMP CONTROL CB-RPT3A; RRC-P-1A BUS TIE CB-RRA (SH-5); ASD MASTER CONTROL STATION RRC-M/A-MSTR/ASD; ASD A/B CONTROL STATION RRC-M/A-ASDA / ASDB; pump suction RRC-V-23A/B; pump discharge RRC-V-67A | Reactor recirculation, ASD drive flow control, pump interlocks | High (loop and station labels), medium (small tags) |
+| 42 | references/2.jpg | Recirc control, loops A and B, with recorders | RRC-P-1B MOTOR INTERLOCK CB-RPT4B; RRC-P-1B PUMP CONTROL CB-RPT3B; RRC-P-1B BUS TIE CB-RRB; RRC-LS-1A/1B, 2A/2B level readings; RRC-LI-1 oil level; RWCU discharge to radwaste RWCU-V-35 / V-40 | Recirc pumps, ASD, shaft-seal, RWCU isolation | High |
+| 43 | references/3.jpg | Recirc instrument panel with recorders and GDS2 display | RRC-P-1A TEMP (535.0 °F), RRC-P-1B TEMP (535.3 °F); RECIRC LOOP A 7.37 KGPM, LOOP B 13.39 KGPM; RRC-LS levels; MS-FI-609A/B/C, 611A/B calibrated jet pump flow JP-5/10/15/20; RRC-PI-603A/B, RRC-PI-606A/B, RRC-DPI-612A/B; RFW-LI-6060; MS-LI-605; GDS2 "Reactivity / Core Cooling / Coolant System Integrity / Containment Integrity / Radioactivity Control" (grid screen); ASD A REMOTE HMI RRC-HMI-ASD/R; ASD B REMOTE HMI RRC-HMI-ASD/R | Recirc temps, flows, jet pump flow, level, safety-function status | High (recirc flows and temps), low (GDS2 tag) |
+| 44 | references/8.jpg | Feedwater heater and moisture separator reheater drain level control, wall of controllers | "FEEDWATER HEATER DUAL LEVEL CONTROL"; HD-LIC-9A/9B, HD-LIC-6A/6B, HD-LIC-5A/5B, HD-LIC-7A/7B, HD-LIC-8A/8B, HD-LIC-1A/1B, HD-LIC-2A/2B; MSR A/B DRN TK 1A-3C; PRESEPARATOR DRN TK 5B | Feedwater heater drains, MSR drain tanks | Medium (tags partial) |
+| 45 | references/9.jpg | Same wall, lower section | "H13-P835 BOARD Y" (vertical plate); "FEEDWATER HEATER / MS PRESEPARATOR DRAIN TANK LEVEL CONTROL"; HD-LIC-5A2, 5B2, 7A2, etc. | Feedwater heater and MSR drain controls | High (panel ID), medium (individual tags) |
+
+**New panel from these photos:** H13-P835 (Board Y): feedwater heater and MS preseparator drain tank level control. Add it to Phase 5. The recirc panels (1-3) confirm the plan's RRC-P-1A/1B, ASD, and ASD-loop items.
