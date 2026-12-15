@@ -92,11 +92,11 @@ Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusio
 ---
 
 ## Phase 4: 3D Main Control Room & Reusable Hardware Kit (`mcr/`)
-- [ ] **Player & Camera Controller (`mcr/player/`)**:
+- [~] **Player & Camera Controller (`mcr/player/`)** — logic ✅ (`player_logic.gd`: movement, look clamp, bookmarks P601/P602/P603/P800/P835); scene wiring and hover UI ⬜:
   - First-person walking around the Main Control Room (WASD + mouse look)
   - Click-to-focus / smooth zoom onto any benchboard or vertical panel section, free cursor interaction while focused, quick-jump camera bookmarks for panels (`P601`, `P602`, `P603`, `P800s`, etc.)
   - Live hover inspection tooltip showing exact CGS tag ID, description, and engineering value
-- [ ] **3D Reusable Hardware Components (`mcr/components/`)** modeled directly from `references/`:
+- [~] **3D Reusable Hardware Components (`mcr/components/`)** — logic ✅ for annunciator tile (ISA-18.1), analog meter (damped needle), switches (rotary, spring-return), lamps, FCD rod matrix (185 rods, notches 00–48), tag registry (hover text), procedural switch click; visual geometry ⬜ (needs rendered check):
   - CGS teal-blue benchboard & vertical panel geometry with stainless trim, black borders, and color-coded mimic bus tape
   - GE Edgewise Vertical & Horizontal Analog Meters (curved glass, accurate scales, colored danger/caution bands, smooth damped needle)
   - GE SBM Pistol-Grip Breaker Switches (with spring-return, pull-to-lock, sync permit)
@@ -105,7 +105,7 @@ Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusio
   - Overhead Annunciator Panel Modules (e.g., `ANN PANEL P800-C6`) with crisp legible tile text
   - Full Core Display (FCD) 185-rod illuminated matrix (`FULL IN`, `FULL OUT`, `ACCUM`, `SCRAM`, `DRIFT`) + 4-rod display + rod select pushbutton matrix
   - Digital/Chart Recorders & Plant Process Computer / SPDS screens
-- [ ] **Control Room Shell & Audio (`mcr/room/`, `assets/`)**:
+- [~] **Control Room Shell & Audio (`mcr/room/`, `assets/`)** — procedural placeholder shell at FSAR panel IDs ✅ (`control_room.gd`); lighting, carpet, stanchions and final geometry ⬜; click audio generator ✅ (`switch_click.gd`), sound playback ⬜:
   - Accurate horseshoe/wrap-around Main Control Room layout, drop-ceiling fluorescent lighting, carpet, Shift Supervisor desk, stanchions/doors
   - Procedural/sampled control room audio: switch clacks, breaker thumps, annunciator horns/chimes, ambient HVAC hum
 
@@ -159,3 +159,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - **2026-12-16 (P601 check)**: FSAR text and figure labels give no P601 layout. Only a 4,000 lb benchboard weight in §3.10. Gap recorded; the P601 panel stays blocked until photos or a layout source arrive. Added H13-P835 and the newly found monitor panels to Phase 5.
 - **2026-12-16 (P601)**: User confirmed the ECCS/ADS/containment photos are P601. Inventory in `docs/panel_P601.md`. Web search for a public P601 layout found nothing usable, so none was used.
 - **2026-12-16 (RPV)**: Lumped RPV model (level and pressure, saturated mass and energy balance) using FSAR vessel ID, normal level and rated flow. Heat-balance steam flow is within 5 % of the FSAR value, and the balanced state is stationary. Vessel height is an assumption. 166/166 tests pass.
+- **2026-12-16 (Phase 4 M4 report)**: Phase 4 logic built and tested headless (player, components, FCD rod matrix, tag registry, shell, click audio). 204/204 tests pass. Visual geometry, lighting, and in-engine playback are not verified; headless Godot cannot render.
