@@ -8,7 +8,7 @@ import eqlib as E  # noqa: E402
 
 E.reset()
 black = E.material("Escutcheon_Black", "#121314", rough=0.45)
-chrome = E.material("Chrome", "#D9DBDD", metal=0.85, rough=0.22)
+chrome = E.material("Chrome", "#D9DBDD", metal=0.6, rough=0.2)
 brass = E.material("Brass", "#C59A3A", metal=0.9, rough=0.28)
 dark = E.material("Keyway", "#2A2A2A", rough=0.5)
 white = E.material("Legend", "#E8E8E8", rough=0.5)

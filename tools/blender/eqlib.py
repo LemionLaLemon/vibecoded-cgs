@@ -114,7 +114,7 @@ class Part:
         ring = rounded_rect(cx, cy, w, h, r, segs)
         back = [self.v((x, y, z0)) for x, y in ring]
         if bevel > 0.0:
-            ring2 = rounded_rect(cx, cy, w - 2 * bevel, h - 2 * bevel, max(r - bevel, 0.0), segs)
+            ring2 = rounded_rect(cx, cy, w - 2 * bevel, h - 2 * bevel, max(r - bevel, 0.0004), segs)
             mid = [self.v((x, y, z1 - bevel)) for x, y in ring]
             front = [self.v((x, y, z1)) for x, y in ring2]
             self._bridge(back, mid, m)
