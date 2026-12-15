@@ -35,3 +35,14 @@ func test_loss_of_feedwater_scrams_on_level_3(t: Object) -> void:
 	t.check(k.scram_time >= 0.0, "loss of feedwater leads to a scram within 300 s")
 	t.check(k.scram_reason.has("RPV_LOW_LEVEL_3"), "scram reason is low level 3 (%s)" % [k.scram_reason])
 	t.check(k.rpv.level / 0.0254 <= RpsLogic.LEVEL3_SCRAM_IN + 5.0, "level near L3 at scram")
+
+
+## Turbine trip (FSAR 15.2.3). The FSAR peak flux (138 % with bypass, 308 % without) is NOT reproduced by this
+## model: it has no void collapse from the pressure rise and an instantaneous scram. The test checks only that
+## the transient runs and power falls after the scram. Mismatch recorded in docs/cgs_design_data.md section 27.
+func test_turbine_trip_runs_and_power_falls(t: Object) -> void:
+	var k: PlantKernel = PlantKernel.new()
+	k.trip_turbine(true)
+	k.run(5.0)
+	t.check(k.scram_reason.has("TURBINE_STOP_VALVE"), "turbine stop valve scram recorded")
+	t.check(k.power < 0.05, "power falls after the turbine trip scram (%s)" % k.power)

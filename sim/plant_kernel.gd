@@ -29,6 +29,9 @@ var k_ref: float = 0.0
 var rpv: RpvLumped = RpvLumped.new()
 var scram_reason: PackedStringArray = PackedStringArray()
 var fw_fraction: float = 1.0           # feedwater flow as a fraction of steam flow (1 = balanced)
+var turbine_open: bool = true          # turbine stop and control valves
+var bypass_open: bool = true           # turbine bypass valves
+const BYPASS_CAP_FRACTION: float = 0.227   # FSAR 15.0 Table 15.0-2 item 8: turbine bypass capacity 22.7 % NBR
 
 
 func _init() -> void:
@@ -82,8 +85,14 @@ func step() -> void:
 		precursors[i] += (gen - LAMBDA_GROUPS[i] * precursors[i]) * DT
 	var decay: float = decay_heat_fraction()
 	var q: float = (power + decay) * RATED_MWT * 1.0e6
-	var w_steam: float = RpvLumped.steady_steam_flow(power * RATED_MWT * 1.0e6, 940.0e3, rpv.pressure) * power
-	rpv.step(DT, w_steam * fw_fraction, w_steam, q, 940.0e3)
+	var w_rated: float = RpvLumped.steady_steam_flow(RATED_MWT * 1.0e6, 940.0e3, rpv.pressure)
+	var outflow_frac: float = 0.0
+	if turbine_open:
+		outflow_frac = power
+	elif bypass_open:
+		outflow_frac = minf(power, BYPASS_CAP_FRACTION)
+	var w_out: float = w_rated * outflow_frac
+	rpv.step(DT, w_rated * power * fw_fraction, w_out, q, 940.0e3)
 	sim_time += DT
 	_check_scram()
 
@@ -112,6 +121,13 @@ func scram(reason: String) -> void:
 	if scram_time < 0.0:
 		scram_time = sim_time
 		scram_reason.append(reason)
+
+
+## Turbine trip: stop and control valves close (stop valve position scram, FSAR 15.2.3). Bypass optional.
+func trip_turbine(with_bypass: bool) -> void:
+	turbine_open = false
+	bypass_open = with_bypass
+	scram("TURBINE_STOP_VALVE")
 
 
 func run(seconds: float) -> void:

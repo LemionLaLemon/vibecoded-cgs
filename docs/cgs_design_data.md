@@ -261,3 +261,8 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - Reactivity with all rods in is about -1.35 (k ≈ 0.43). It comes from the assumed absorber coefficients (section 8.3), so the scram magnitude is a placeholder, not a calibrated value.
 - Not modelled: spatial power shape, void distribution from the channel model, feedwater control, and the level trips (L3 trip is wired but not tested in a transient).
 - Loss of feedwater (feedwater set to zero, `fw_fraction = 0`): the RPV falls to the L3 scram level (540.5 in) and the RPS scram fires on `RPV_LOW_LEVEL_3`. Tested to occur within 300 s with the level near L3 at scram. The elapsed time is not compared with any FSAR value.
+
+### 27. Turbine trip against FSAR 15.2.3 (validation, NOT matched)
+- FSAR 15.2.3.3.3: turbine trip with bypass peaks at 138 % neutron flux (stop valve scram and RPT limit the rise); with bypass failure it peaks at 308 %. FSAR 15.2.2 and 15.2.3 give dome pressure peaks of 1136 to 1244 psig for the bypass-failure cases.
+- This model (`trip_turbine` in `sim/plant_kernel.gd`, bypass capacity 22.7 % NBR from FSAR Table 15.0-2 item 8): peak neutron power 1.00 (no rise), peak dome 1035 psig (bypass) and 1038 psig (no bypass). The mismatch is structural: no void collapse from the pressure rise, and an instantaneous scram. Relief valves are not modelled.
+- Not tuned to the FSAR. The real validation needs void-pressure feedback and a stop-valve scram delay.
