@@ -52,6 +52,16 @@ func build() -> void:
 ## Floor, back wall, ceiling and light fittings. Dimensions are placeholders (room size not from FSAR).
 func _build_room() -> void:
 	_box("Floor", Vector3(0.0, -0.05, -2.0), Vector3(24.0, 0.1, 20.0), Color(0.35, 0.35, 0.38))
+	# Floor collision so the first-person player can stand on it.
+	var floor_body: StaticBody3D = StaticBody3D.new()
+	floor_body.name = "FloorCollision"
+	floor_body.position = Vector3(0.0, -0.05, -2.0)
+	var floor_shape: CollisionShape3D = CollisionShape3D.new()
+	var floor_box: BoxShape3D = BoxShape3D.new()
+	floor_box.size = Vector3(24.0, 0.1, 20.0)
+	floor_shape.shape = floor_box
+	floor_body.add_child(floor_shape)
+	add_child(floor_body)
 	_box("Ceiling", Vector3(0.0, 3.2, -2.0), Vector3(24.0, 0.1, 20.0), Color(0.92, 0.92, 0.9))
 	_box("BackWall", Vector3(0.0, 1.6, -8.0), Vector3(24.0, 3.2, 0.1), Color(0.55, 0.62, 0.6))
 	for i: int in range(-1, 2):

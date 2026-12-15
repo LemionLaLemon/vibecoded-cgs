@@ -19,12 +19,23 @@ func _ready() -> void:
 		if a.begins_with("--view="):
 			view = a.trim_prefix("--view=")
 	var target: Vector3 = PlayerLogic.bookmark(view)
-	var cam: Camera3D = Camera3D.new()
-	cam.position = target + Vector3(0.0, 0.3, 2.2)
-	add_child(cam)
-	cam.look_at(target + Vector3(0.0, 1.0, 0.0))
-	cam.current = true
-	_cam = cam
+	var headless_shot: bool = false
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--screenshot="):
+			headless_shot = true
+	if headless_shot:
+		var cam: Camera3D = Camera3D.new()
+		cam.position = target + Vector3(0.0, 0.3, 2.2)
+		add_child(cam)
+		cam.look_at(target + Vector3(0.0, 1.0, 0.0))
+		cam.current = true
+		_cam = cam
+	else:
+		# Headed run: first-person player standing 2.2 m in front of the chosen panel bookmark.
+		var player: FirstPersonPlayer = FirstPersonPlayer.new()
+		player.position = Vector3(target.x, 0.0, target.z + 2.2)
+		add_child(player)
+		_cam = player.cam
 	var layer: CanvasLayer = CanvasLayer.new()
 	add_child(layer)
 	_tip = Label.new()
