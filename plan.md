@@ -39,7 +39,7 @@ Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusio
   - Slab, Cylinder, and Sphere geometries
   - Matrix-free Gauss-Seidel group sweep + Thomas tridiagonal inner solve
   - `KEigenSolver1D`, `FixedSourceSolver1D`, `TimeDependentSolver1D` (theta-weighted / Crank-Nicolson + delayed precursors + time-dependent external source for SRM startup)
-- [ ] Port 2-D structured XY / RZ finite-volume multigroup solver (`sim/neutronics/solver_2d.gd`):
+- [ ] Port 2-D structured XY / RZ finite-volume multigroup solver (`sim/neutronics/keigen_solver_2d.gd` ✅ for `KEigenSolver2D`, CG + GS, matches upstream to 1e-8; `FixedSourceSolver2D` and `TimeDependentSolver2D` ⬜):
   - Matrix-free Gauss-Seidel group sweep + Jacobi-preconditioned Conjugate Gradient (PCG) inner solve
   - `KEigenSolver2D`, `FixedSourceSolver2D`, `TimeDependentSolver2D`
 - [ ] Build BWR/5 coupled 3-D core neutronics model (`sim/neutronics/bwr_core_neutronics.gd`):
@@ -145,3 +145,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - **2026-12-16 (Phase 0 data)**: Extracted FSAR values into `docs/cgs_design_data.md` and `sim/data/cgs_constants.gd` (tested). Corrected rating to 3544 MWt. Could not verify in FSAR: `SRM-LCRM-600A..D` tags, 20 jet pumps, 43 LPRM strings, 4 SRM / 8 IRM counts, `12.0 in` control cell pitch. Numeric trip setpoints still to extract.
 - **2026-12-16 (Phase 1, KEigenSolver1D)**: Ported ndiffusion 1-D k-eigenvalue solver (slab/cylinder/sphere, Robin BCs, Gauss-Seidel + Thomas, power iteration) to `sim/neutronics/`. Verified against an independent dense eigen-solve of the same scheme (matches to ~1e-9). 25/25 headless tests pass.
 - **2026-12-16 (cross-check)**: Compiled upstream ndiffusion (scratch build, not in repo) and ran its driver. Port matches all 10 computed cases. 45/45 headless tests pass.
+- **2026-12-16 (Phase 1, KEigenSolver2D)**: Ported structured XY/RZ k-eigenvalue solver with CG (default) and line-GS inner solvers. Cross-checked against the compiled upstream on 4 cases (XY/RZ × 1g/2g2m), all within 1e-8. Shared helpers: `tridiagonal_solver.gd`, `sweep_floor.gd`, `linalg.gd`. 61/61 headless tests pass.

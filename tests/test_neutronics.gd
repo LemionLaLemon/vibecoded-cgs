@@ -161,3 +161,44 @@ func _zero(cells: int) -> PackedInt32Array:
 
 func _lin(a: float, b: float, n: int) -> PackedFloat64Array:
 	return _linspace(a, b, n)
+
+
+## 2-D structured solver cross-check against the compiled upstream KEigenSolver2D
+## (scratch driver, both CG and GS inner solvers agree to 10 digits).
+func test_2d_structured_matches_upstream(t: Object) -> void:
+	var zf: BoundaryCondition = BoundaryCondition.new(1.0, 0.0)
+	var refl: BoundaryCondition = BoundaryCondition.new(0.0, 1.0)
+	var m1: Materials = _mats(1, 1, [1.0], [0.1], [0.0], [1.0], [0.11])
+	var m2: Materials = _mats(2, 2, [1.0, 0.4, 1.5, 0.5], [0.05, 0.1, 0.03, 0.08],
+		[0, 0, 0.02, 0, 0, 0, 0.01, 0], [1, 0, 1, 0], [0.012, 0.10, 0, 0])
+	var xy: int = KEigenSolver2D.Coords.XY
+	var rz: int = KEigenSolver2D.Coords.RZ
+
+	var split_x: PackedInt32Array = PackedInt32Array()
+	split_x.resize(30)
+	for i: int in range(6):
+		for j: int in range(5):
+			split_x[i * 5 + j] = 0 if i < 3 else 1
+	var split_r: PackedInt32Array = PackedInt32Array()
+	split_r.resize(30)
+	for i: int in range(6):
+		for j: int in range(5):
+			split_r[i * 5 + j] = 0 if j < 3 else 1
+	var uniform_100: PackedInt32Array = _zero(100)
+	var uniform_30: PackedInt32Array = _zero(30)
+
+	var cases: Array = [
+		["A xy 1g", m1, uniform_100, _linspace(0, 20, 11), _linspace(0, 20, 11), xy, zf, zf, 0.9794174584],
+		["B xy 2g2m", m2, split_x, _linspace(0, 12, 7), _linspace(0, 10, 6), xy, zf, refl, 0.3727902444],
+		["C rz 1g", m1, uniform_30, _linspace(0, 10, 7), _linspace(0, 5, 6), rz, zf, zf, 0.3116587078],
+		["D rz 2g2m", m2, split_r, _linspace(0, 12, 7), _linspace(0, 10, 6), rz, zf, zf, 0.1675544787],
+	]
+	for c: Array in cases:
+		for use_cg: bool in [true, false]:
+			var bcx: Array[BoundaryCondition] = _bcs(c[6], c[1].n_groups)
+			var bcy: Array[BoundaryCondition] = _bcs(c[7], c[1].n_groups)
+			var solver: KEigenSolver2D = KEigenSolver2D.new(c[1], c[2], c[3], c[4], c[5], bcx, bcy, 1e-8, 1000, 1000, false, use_cg)
+			var res: SolverResult = solver.solve()
+			var tag: String = "%s (%s)" % [c[0], "CG" if use_cg else "GS"]
+			t.check(res.converged, "%s converged" % tag)
+			t.check_near(res.keff, c[8], 1e-8, "%s keff vs upstream" % tag)
