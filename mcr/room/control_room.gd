@@ -10,6 +10,11 @@ const PANEL_LAYOUT: Dictionary = {
 	"H13-P603": {"pos": Vector3(2.0, 0.0, 0.0), "size": Vector3(2.4, 1.0, 1.0)},
 	"H13-P800": {"pos": Vector3(0.0, 0.0, -4.0), "size": Vector3(4.0, 2.4, 0.5)},
 	"H13-P835": {"pos": Vector3(-5.0, 0.0, 1.5), "size": Vector3(3.0, 2.4, 0.5)},
+	# Photo-only groups (panel IDs not seen): placed on a separate wall, placeholder position.
+	"UNASSIGNED-TURBINE-BOP": {"pos": Vector3(5.0, 0.0, -4.0), "size": Vector3(4.0, 2.4, 0.5)},
+	"UNASSIGNED-RADIATION-MONITORS": {"pos": Vector3(-7.0, 0.0, -4.0), "size": Vector3(3.0, 2.4, 0.5)},
+	"UNASSIGNED-RWCU-DRAIN-LEAKAGE": {"pos": Vector3(-7.0, 0.0, 2.5), "size": Vector3(2.4, 2.0, 0.5)},
+	"UNASSIGNED-PPC-OPS": {"pos": Vector3(5.0, 0.0, 2.5), "size": Vector3(2.4, 1.0, 1.0)},
 }
 
 const KIND_COLOUR: Dictionary = {
@@ -28,11 +33,39 @@ func _ready() -> void:
 func build() -> void:
 	for child: Node in get_children():
 		child.queue_free()
+	_build_room()
 	for panel: Dictionary in PanelData.PANELS:
 		var layout: Dictionary = PANEL_LAYOUT.get(panel["id"], {})
 		if layout.is_empty():
 			continue
 		_build_panel(panel, layout)
+
+
+## Floor, back wall, ceiling and light fittings. Dimensions are placeholders (room size not from FSAR).
+func _build_room() -> void:
+	_box("Floor", Vector3(0.0, -0.05, -2.0), Vector3(24.0, 0.1, 20.0), Color(0.35, 0.35, 0.38))
+	_box("Ceiling", Vector3(0.0, 3.2, -2.0), Vector3(24.0, 0.1, 20.0), Color(0.92, 0.92, 0.9))
+	_box("BackWall", Vector3(0.0, 1.6, -8.0), Vector3(24.0, 3.2, 0.1), Color(0.55, 0.62, 0.6))
+	for i: int in range(-1, 2):
+		var lamp: OmniLight3D = OmniLight3D.new()
+		lamp.position = Vector3(float(i) * 3.5, 3.0, -1.0)
+		lamp.omni_range = 9.0
+		lamp.light_energy = 1.2
+		lamp.name = "RoomLight_%d" % (i + 1)
+		add_child(lamp)
+
+
+func _box(node_name: String, pos: Vector3, size: Vector3, colour: Color) -> void:
+	var m: MeshInstance3D = MeshInstance3D.new()
+	var bm: BoxMesh = BoxMesh.new()
+	bm.size = size
+	m.mesh = bm
+	m.position = pos
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_color = colour
+	m.material_override = mat
+	m.name = node_name
+	add_child(m)
 
 
 func _build_panel(panel: Dictionary, layout: Dictionary) -> void:
@@ -78,6 +111,6 @@ func _build_panel(panel: Dictionary, layout: Dictionary) -> void:
 func panel_ids() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	for panel: Dictionary in PanelData.PANELS:
-		if PANEL_LAYOUT.has(panel["id"]):
+		if PANEL_LAYOUT.has(panel["id"]) and not String(panel["id"]).begins_with("UNASSIGNED-"):
 			out.append(panel["id"])
 	return out

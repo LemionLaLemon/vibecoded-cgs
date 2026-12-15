@@ -14,10 +14,15 @@ func _ready() -> void:
 	light.rotation_degrees = Vector3(-60.0, 30.0, 0.0)
 	add_child(light)
 
+	var view: String = "P602"
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--view="):
+			view = a.trim_prefix("--view=")
+	var target: Vector3 = PlayerLogic.bookmark(view)
 	var cam: Camera3D = Camera3D.new()
-	cam.position = PlayerLogic.bookmark("P602") + Vector3(0.0, 0.6, 4.2)
+	cam.position = target + Vector3(0.0, 0.6, 4.2)
 	add_child(cam)
-	cam.look_at(PlayerLogic.bookmark("P602") + Vector3(0.0, 1.0, 0.0))
+	cam.look_at(target + Vector3(0.0, 1.0, 0.0))
 	cam.current = true
 
 	for a: String in OS.get_cmdline_user_args():

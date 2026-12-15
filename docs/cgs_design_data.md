@@ -235,3 +235,8 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - `docs/visual/mcr_populated_p602.png`: the benchboards P601 (left), P602 (centre), P603 (right), and the P800 board behind them, with component blocks coloured by kind and tag labels.
 - Findings: the tag labels are too small to read from the default camera distance, so hover text and bookmark zoom are needed to read them. P835 is outside this view. The shell has no walls, floor, or ceiling yet, and only one directional light.
 - The geometry is placeholder: panel positions are not from FSAR, and component sizes are not from the photos.
+
+### 22. Visual inspection, room v2 (floor, walls, lights; per-view screenshots)
+- `docs/visual/room_view_P602.png` and `docs/visual/room_view_P835.png`: floor, back wall, ceiling, and three omni lights are present. The ceiling lights glare, so the light energy needs reducing. The panel tags are still too small to read at the default distance.
+- Photo-only groups (turbine/BOP, radiation monitors, RWCU/drain, workstations) sit on placeholder walls, outside the H13 panel list.
+- Screenshot command: `xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-method gl_compatibility -- --view=<P601|P602|P603|P800|P835> --screenshot=<png>`.

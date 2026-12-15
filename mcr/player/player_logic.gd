@@ -31,6 +31,7 @@ const BOOKMARKS: Dictionary = {
 	"P603": Vector3(2.0, 1.4, 0.0),
 	"P800": Vector3(0.0, 1.4, -4.0),
 	"P835": Vector3(-5.0, 1.4, 1.5),
+	"P603_WIDE": Vector3(2.0, 1.4, 0.0),
 }
 
 

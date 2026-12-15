@@ -128,3 +128,12 @@ func test_recorder_ring_buffer(t: Object) -> void:
 		r.push(v)
 	t.check(r.length() == 3, "buffer holds at most capacity")
 	t.check_near(r.latest(), 4.0, 1e-9, "latest is the most recent sample")
+
+
+func test_unassigned_groups_placed_but_not_counted_as_panels(t: Object) -> void:
+	var room: ControlRoomShell = ControlRoomShell.new()
+	room.build()
+	for pid: String in room.panel_ids():
+		t.check(pid.begins_with("H13-P"), "panel_ids lists only H13 panels (%s)" % pid)
+	t.check(room.find_child("UNASSIGNED_TURBINE_BOP", true, false) != null, "turbine/BOP group has a body in the shell")
+	room.free()
