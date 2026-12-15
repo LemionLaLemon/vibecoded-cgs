@@ -226,3 +226,7 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 
 ### 19. Containment (open)
 - FSAR 6.2 containment table (`6.2_CONTAINMENT_SYSTEMS.md`): net free volume 200,540 ft³ (drywell, with vents) and 144,184 ft³; suppression chamber free volume minimum 142,500 ft³ and 112,197 ft³; pool cross-section 5,770 ft²; suppression pool water 639 x 10⁶ and 629 x 10⁶ (units as printed). The two columns are not labelled in the text read, so the CGS column is not confirmed. No containment thermal model is built yet.
+
+### 20. Visual check procedure (Phase 4)
+- Headless Godot cannot render. Visual checks use the virtual framebuffer: `xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-method gl_compatibility -- --screenshot=<png>`.
+- `docs/visual/mcr_p602_placeholder.png` is the first check. It shows the placeholder benchboard at the P602 bookmark, with flat geometry and no meters or labels yet.

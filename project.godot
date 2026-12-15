@@ -10,6 +10,8 @@ config_version=5
 
 [application]
 
+run/main_scene="res://mcr/main.tscn"
+
 config/name="CGS Control Room Simulator"
 config/description="Singleplayer 3D Main Control Room simulator of Columbia Generating Station (GE BWR/5-251)."
 config/features=PackedStringArray("4.7", "Forward Plus")
