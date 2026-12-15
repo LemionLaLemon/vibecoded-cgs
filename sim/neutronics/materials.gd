@@ -17,6 +17,20 @@ var nusigf: PackedFloat64Array = PackedFloat64Array()
 var velocity: PackedFloat64Array = PackedFloat64Array()
 
 
+## Independent copy: every array is duplicated, so writes to the copy never alias the original.
+func copy() -> Materials:
+	var m: Materials = Materials.new()
+	m.n_mat = n_mat
+	m.n_groups = n_groups
+	m.D = D.duplicate()
+	m.removal = removal.duplicate()
+	m.scatter = scatter.duplicate()
+	m.chi = chi.duplicate()
+	m.nusigf = nusigf.duplicate()
+	m.velocity = velocity.duplicate()
+	return m
+
+
 func d(m: int, g: int) -> float:
 	return D[m * n_groups + g]
 
@@ -31,6 +45,10 @@ func sig_s(m: int, g_to: int, g_from: int) -> float:
 
 func chi_g(m: int, g: int) -> float:
 	return chi[m * n_groups + g]
+
+
+func v(g: int) -> float:
+	return velocity[g]
 
 
 func nu_sigf(m: int, g: int) -> float:

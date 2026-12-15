@@ -55,3 +55,24 @@ static func validate_increasing(edges: PackedFloat64Array) -> bool:
 		if edges[i] <= edges[i - 1]:
 			return false
 	return true
+
+
+## Fission source out[g * stride + c] = sum_gp chi_g nu_sigf_gp phi (or fission matrix).
+## Ghost rows stay zero. Output size groups * stride.
+static func accumulate_fission(mats: Materials, medium: PackedInt32Array, groups: int,
+		cells: int, stride: int, phi: PackedFloat64Array) -> PackedFloat64Array:
+	var out: PackedFloat64Array = PackedFloat64Array()
+	out.resize(groups * stride)
+	out.fill(0.0)
+	var fis_mat: bool = mats.use_fission_matrix()
+	for g: int in range(groups):
+		for c: int in range(cells):
+			var mat: int = medium[c]
+			var src: float = 0.0
+			for gp: int in range(groups):
+				if fis_mat:
+					src += mats.nu_sigf_mat(mat, g, gp) * phi[gp * stride + c]
+				else:
+					src += mats.chi_g(mat, g) * mats.nu_sigf(mat, gp) * phi[gp * stride + c]
+			out[g * stride + c] = src
+	return out

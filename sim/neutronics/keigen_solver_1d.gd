@@ -131,14 +131,14 @@ func solve() -> SolverResult:
 		change = _l2_diff(phi, phi_old)
 		dk = absf(keff - keff_old)
 		if _verbose:
-			print("Iter: %3d  keff: %.8f  change: %.2e  dk: %.2e" % [iter + 1, keff, change, dk])
+			print("Iter: %3d  keff: %.8f  change: %s  dk: %s" % [iter + 1, keff, change, dk])
 		iter += 1
 
 	var converged: bool = change <= _epsilon and dk <= _epsilon
 	if not inner_ok:
 		push_warning("KEigenSolver1D: inner Gauss-Seidel did not converge within %d sweeps" % _max_inner)
 	if not converged:
-		push_warning("KEigenSolver1D: outer power iteration not converged after %d iterations (change %.2e)" % [_max_outer, change])
+		push_warning("KEigenSolver1D: outer power iteration not converged after %d iterations (change %s)" % [_max_outer, change])
 
 	# Pack internal [g*N + cell] into public [cell*G + g], dropping the ghost row.
 	result.flux.resize(_cells * _groups)
@@ -193,76 +193,17 @@ func _resolve_left_bc(bc_left: Array[BoundaryCondition]) -> Array[BoundaryCondit
 
 
 func _compute_geometry() -> void:
-	_sa.resize(_cells + 1)
-	_vol.resize(_cells)
-	if _geom == Geometry.SLAB:
-		_sa.fill(1.0)
-		for i: int in range(_cells):
-			_vol[i] = _edges[i + 1] - _edges[i]
-	elif _geom == Geometry.CYLINDER:
-		for i: int in range(_cells + 1):
-			_sa[i] = 2.0 * PI * _edges[i]
-		for i: int in range(_cells):
-			_vol[i] = PI * (_edges[i + 1] * _edges[i + 1] - _edges[i] * _edges[i])
-	else:
-		for i: int in range(_cells + 1):
-			_sa[i] = 4.0 * PI * _edges[i] * _edges[i]
-		for i: int in range(_cells):
-			_vol[i] = (4.0 / 3.0) * PI * (pow(_edges[i + 1], 3.0) - pow(_edges[i], 3.0))
+	var geo: Dictionary = Discretization1D.geometry(_geom, _edges)
+	_sa = geo["sa"]
+	_vol = geo["vol"]
 
 
-## Per-group tridiagonal bands. Matches ndiffusion build_tridiagonals:
-##   interface D is the harmonic mean; distance is the centre-to-centre spacing.
+## Per-group tridiagonal bands (shared discretization; see Discretization1D.bands).
 func _build_tridiagonals() -> void:
-	_lower.resize(_groups * _N)
-	_diag.resize(_groups * _N)
-	_upper.resize(_groups * _N)
-	_lower.fill(0.0)
-	_diag.fill(0.0)
-	_upper.fill(0.0)
-
-	for g: int in range(_groups):
-		for i: int in range(_cells):
-			var idx: int = g * _N + i
-			var dx: float = _edges[i + 1] - _edges[i]
-			var mat: int = _medium[i]
-
-			# Right interface
-			var mat_r: int = _medium[i + 1] if i < _cells - 1 else mat
-			var dx_r: float = (_edges[i + 2] - _edges[i + 1]) if i < _cells - 1 else dx
-			var D_i: float = _mats.d(mat, g)
-			var D_r: float = _mats.d(mat_r, g)
-			var D_right: float = 2.0 * D_i * D_r / (D_i + D_r)
-			var coef_r: float = D_right * _sa[i + 1] / (0.5 * (dx + dx_r) * _vol[i])
-
-			_diag[idx] = coef_r + _mats.sig_r(mat, g)
-			_upper[idx] = -coef_r
-
-			# Left interface
-			if i > 0:
-				var mat_l: int = _medium[i - 1]
-				var dx_l: float = _edges[i] - _edges[i - 1]
-				var D_l: float = _mats.d(mat_l, g)
-				var D_left: float = 2.0 * D_i * D_l / (D_i + D_l)
-				var coef_l: float = D_left * _sa[i] / (0.5 * (dx_l + dx) * _vol[i])
-				_diag[idx] += coef_l
-				_lower[idx] = -coef_l
-			else:
-				var alpha: float = _robin_ghost_ratio(_bc_left[g], dx)
-				_diag[idx] += D_i * _sa[0] / (dx * _vol[0]) * (1.0 - alpha)
-
-		# Outer Robin BC ghost row
-		var idx_bc: int = g * _N + _cells
-		var dx_last: float = _edges[_cells] - _edges[_cells - 1]
-		_diag[idx_bc] = 0.5 * _bc[g].A + _bc[g].B / dx_last
-		_lower[idx_bc] = 0.5 * _bc[g].A - _bc[g].B / dx_last
-		_upper[idx_bc] = 0.0
-
-
-static func _robin_ghost_ratio(bc: BoundaryCondition, h: float) -> float:
-	var num: float = 0.5 * bc.A - bc.B / h
-	var denom: float = 0.5 * bc.A + bc.B / h
-	return (-num / denom) if absf(denom) > 1e-30 else 1.0
+	var b: Dictionary = Discretization1D.bands(_mats, _medium, _edges, _sa, _vol, _bc, _bc_left)
+	_lower = b["lower"]
+	_diag = b["diag"]
+	_upper = b["upper"]
 
 
 # ---------------------------------------------------------------------------
@@ -355,23 +296,12 @@ func _thomas() -> void:
 # ---------------------------------------------------------------------------
 
 static func _norm2(v: PackedFloat64Array) -> float:
-	var s: float = 0.0
-	for x: float in v:
-		s += x * x
-	return sqrt(s)
+	return NeutronLinalg.norm2(v)
 
 
 static func _l2_diff(a: PackedFloat64Array, b: PackedFloat64Array) -> float:
-	var s: float = 0.0
-	for i: int in range(a.size()):
-		var d: float = a[i] - b[i]
-		s += d * d
-	return sqrt(s)
+	return NeutronLinalg.l2_diff(a, b)
 
 
-## Relative change ||a-b|| / ||a||; NaN if the iterate overflowed (never reads as converged).
 static func _rel_l2_diff(a: PackedFloat64Array, b: PackedFloat64Array) -> float:
-	var na: float = _norm2(a)
-	if not is_finite(na):
-		return NAN
-	return _l2_diff(a, b) / (na if na > 0.0 else 1.0)
+	return NeutronLinalg.rel_l2_diff(a, b)

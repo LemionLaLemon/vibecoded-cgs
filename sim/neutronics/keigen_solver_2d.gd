@@ -154,14 +154,14 @@ func solve() -> SolverResult:
 		change = NeutronLinalg.l2_diff(phi, phi_old)
 		dk = absf(keff - keff_old)
 		if _verbose:
-			print("Iter: %3d  keff: %.8f  change: %.2e  dk: %.2e" % [iter + 1, keff, change, dk])
+			print("Iter: %3d  keff: %.8f  change: %s  dk: %s" % [iter + 1, keff, change, dk])
 		iter += 1
 
 	var converged: bool = change <= _epsilon and dk <= _epsilon
 	if not inner_ok:
 		push_warning("KEigenSolver2D: inner solve did not converge within %d sweeps" % _max_inner)
 	if not converged:
-		push_warning("KEigenSolver2D: outer power iteration not converged after %d iterations (change %.2e)" % [_max_outer, change])
+		push_warning("KEigenSolver2D: outer power iteration not converged after %d iterations (change %s)" % [_max_outer, change])
 
 	result.flux.resize(_cells * _groups)
 	for g: int in range(_groups):

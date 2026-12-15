@@ -202,3 +202,102 @@ func test_2d_structured_matches_upstream(t: Object) -> void:
 			var tag: String = "%s (%s)" % [c[0], "CG" if use_cg else "GS"]
 			t.check(res.converged, "%s converged" % tag)
 			t.check_near(res.keff, c[8], 1e-8, "%s keff vs upstream" % tag)
+
+
+## Fixed-source and time-dependent 1-D solvers, checked against the compiled upstream
+## (scratch driver, cpp FixedSourceSolver / TimeDependentSolver).
+func _kinetics_6g() -> KineticsData:
+	var k: KineticsData = KineticsData.new()
+	k.n_precursor = 6
+	k.lambda = PackedFloat64Array([0.0124, 0.0305, 0.111, 0.301, 1.14, 3.01])
+	k.beta = PackedFloat64Array([0.000215, 0.001424, 0.001274, 0.002568, 0.000748, 0.000273])
+	k.chi_delayed = PackedFloat64Array([1, 1, 1, 1, 1, 1])
+	return k
+
+
+func _medium_rho(rho: float) -> Materials:
+	var m: Materials = Materials.new()
+	m.n_mat = 1
+	m.n_groups = 1
+	m.D = PackedFloat64Array([1.0])
+	m.removal = PackedFloat64Array([0.1570 * (1.0 - rho)])
+	m.scatter = PackedFloat64Array([0.0])
+	m.chi = PackedFloat64Array([1.0])
+	m.nusigf = PackedFloat64Array([0.1570])
+	m.velocity = PackedFloat64Array([2.2e5])
+	return m
+
+
+func test_fixed_source_1g_slab_matches_upstream(t: Object) -> void:
+	var m: Materials = _one_group_materials()
+	m.velocity = PackedFloat64Array([2.2e5])
+	var fs: FixedSourceSolver1D = FixedSourceSolver1D.new(
+		m, _uniform_map(20), _linspace(0.0, 50.0, 21), Discretization1D.Geometry.SLAB,
+		_zero_flux_bc(), 1e-10, 2000)
+	t.check(fs.valid, "fixed-source solver constructs: " + fs.error_message)
+	var q: PackedFloat64Array = PackedFloat64Array()
+	q.resize(20)
+	q.fill(1.0)
+	var res: FixedSourceResult = fs.solve(q)
+	t.check(res.converged, "1-group fixed-source converged")
+	t.check_near(res.flux[0], 6.5267423079, 1e-7, "fixed-source flux at cell 0 vs upstream")
+	t.check_near(res.flux[10], 6.4692151523, 1e-7, "fixed-source flux at cell 10 vs upstream")
+	t.check_near(res.flux[19], 1.5792150532, 1e-7, "fixed-source flux at last cell vs upstream")
+
+
+func test_fixed_source_2g_sphere_downscatter_matches_upstream(t: Object) -> void:
+	var m: Materials = _mats(1, 2, [0.1, 0.1], [0.0362, 0.121], [0, 0, 0.0241, 0], [1.0, 0.0], [0.0085, 0.185])
+	m.velocity = PackedFloat64Array([1e7, 2e5])
+	var refl: BoundaryCondition = BoundaryCondition.new(0.0, 1.0)
+	var fs: FixedSourceSolver1D = FixedSourceSolver1D.new(
+		m, _zero(50), _linspace(0.0, 5.0, 51), Discretization1D.Geometry.SPHERE,
+		_bcs(refl, 2), 1e-10, 2000)
+	var q: PackedFloat64Array = PackedFloat64Array()
+	q.resize(100)
+	q.fill(0.0)
+	for c: int in range(50):
+		q[c * 2 + 0] = 1.0
+	var res: FixedSourceResult = fs.solve(q)
+	t.check(res.converged, "2-group fixed-source converged")
+	t.check_near(res.flux[0], 27.6243093923, 1e-6, "2g fixed-source g0 cell0 vs upstream")
+	t.check_near(res.flux[1], 5.5020318707, 1e-6, "2g fixed-source g1 cell0 vs upstream")
+	t.check_near(res.flux[99], 5.5020318707, 1e-6, "2g fixed-source g1 cell49 vs upstream")
+
+
+func test_kinetics_critical_stays_critical(t: Object) -> void:
+	var td: TimeDependentSolver1D = TimeDependentSolver1D.new(
+		_medium_rho(0.0), _zero(8), _linspace(0.0, 10.0, 9), Discretization1D.Geometry.SLAB,
+		_bcs(BoundaryCondition.new(0.0, 1.0), 1), _ones(8), 1e-10, 500, false, _kinetics_6g())
+	t.check(td.valid, "time-dependent solver constructs: " + td.error_message)
+	var r: TimeDependentResult = td.run(1.0, 10)
+	t.check(r.converged, "critical kinetics converged")
+	t.check_near(r.flux[0], 1.0, 1e-9, "critical infinite medium stays at amplitude 1")
+
+
+func test_kinetics_dollar_step_matches_upstream(t: Object) -> void:
+	var beta_total: float = 0.0
+	for b: float in _kinetics_6g().beta:
+		beta_total += b
+	var rho: float = 0.5 * beta_total
+	var td: TimeDependentSolver1D = TimeDependentSolver1D.new(
+		_medium_rho(0.0), _zero(8), _linspace(0.0, 10.0, 9), Discretization1D.Geometry.SLAB,
+		_bcs(BoundaryCondition.new(0.0, 1.0), 1), _ones(8), 1e-10, 500, false, _kinetics_6g())
+	td.update_materials(_medium_rho(rho))
+	var r: TimeDependentResult = td.run(1e-5, 2000)
+	t.check(r.converged, "dollar-step kinetics converged")
+	t.check_near(r.flux[0], 1.8990090076, 1e-7, "$0.50 step amplitude at 0.02 s vs upstream (BE)")
+
+	var cn: TimeDependentSolver1D = TimeDependentSolver1D.new(
+		_medium_rho(0.0), _zero(8), _linspace(0.0, 10.0, 9), Discretization1D.Geometry.SLAB,
+		_bcs(BoundaryCondition.new(0.0, 1.0), 1), _ones(8), 1e-10, 500, false, _kinetics_6g(),
+		PackedFloat64Array(), 0.5)
+	cn.update_materials(_medium_rho(rho))
+	var rc: TimeDependentResult = cn.run(1e-5, 2000)
+	t.check_near(rc.flux[0], 1.8991403596, 1e-7, "$0.50 step amplitude, Crank-Nicolson vs upstream")
+
+
+func _ones(n: int) -> PackedFloat64Array:
+	var out: PackedFloat64Array = PackedFloat64Array()
+	out.resize(n)
+	out.fill(1.0)
+	return out
