@@ -285,3 +285,9 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - Turbine trip, kernel peaks: with bypass 1043 psig, no flux rise (peak power 1.00). Without bypass 1061 psig, no flux rise. FSAR 15.2.3: bypass-failure case reaches 308 % flux and about 1244 psig dome pressure.
 - The gap is still there. The dominant remaining cause is the instantaneous stop-valve scram: the FSAR's flux spike needs the valve closing time, the 90 %-open scram threshold, and the stop-valve scram delay. Relief valves are still not modelled, which matters for the 1244 psig case.
 - Not tuned to the FSAR.
+
+### 31. Stop-valve closure, scram threshold and relief valves (added)
+- FSAR inputs: turbine stop valve full-stroke closure 0.1 s (15.2.3); stop-valve scram when valves are 90 % open or less, bypassed below 29.5 % power (7.2, 15.2.3); relief function setpoints 1156 to 1196 psig and safety setpoints 1200 to 1241 psig (15.0 Table 15.0-2 item 19, column not confirmed).
+- Model: valve closes linearly over 0.1 s; stop-valve scram at 90 % open; relief flow ramps from 1156 psig to 1241 psig and is ASSUMED to reach rated steam flow at full capacity.
+- Results: scram at 0.010 s. Peak dome 1042 psig (bypass) and 1060 psig (no bypass). Peak neutron power 1.00 in both cases. Suite 589/589.
+- Still unmatched against FSAR 15.2.3 (308 % flux and about 1244 psig dome for bypass failure). The model is missing the RPS response delay and the rod insertion delay before the scram starts moving the rods (FSAR 15.0 Table 15.0-2 item 26 gives the RPS response delay as "see LCS", value not extracted). Without those delays the power has no chance to rise.

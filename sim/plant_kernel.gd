@@ -32,6 +32,14 @@ var fw_fraction: float = 1.0           # feedwater flow as a fraction of steam f
 var turbine_open: bool = true          # turbine stop and control valves
 var bypass_open: bool = true           # turbine bypass valves
 const BYPASS_CAP_FRACTION: float = 0.227   # FSAR 15.0 Table 15.0-2 item 8: turbine bypass capacity 22.7 % NBR
+const TSV_CLOSE_TIME_S: float = 0.1        # FSAR 15.2.3: turbine stop valve full stroke closure 0.1 s
+const STOP_VALVE_SCRAM_FRACTION: float = 0.9   # FSAR 7.2: stop valve scram when valves are 90 % open or less
+const STOP_VALVE_SCRAM_MIN_POWER: float = 0.295  # FSAR 7.2: stop valve scram bypassed below 29.5 % power
+const SRV_SET_LOW_PSIG: float = 1156.0     # FSAR 15.0 Table 15.0-2 item 19: lowest relief function setpoint
+const SRV_SET_FULL_PSIG: float = 1241.0    # FSAR 15.0 item 19 / item 22: safety valve setpoint at full capacity
+var turbine_valve_frac: float = 1.0        # 1 = fully open, 0 = closed
+var _tsv_closing: bool = false
+var _trip_time: float = -1.0
 
 
 func _init() -> void:
@@ -139,11 +147,16 @@ func step() -> void:
 	var decay: float = decay_heat_fraction()
 	var q: float = (power + decay) * RATED_MWT * 1.0e6
 	var w_rated: float = RpvLumped.steady_steam_flow(RATED_MWT * 1.0e6, 940.0e3, rpv.pressure)
-	var outflow_frac: float = 0.0
-	if turbine_open:
-		outflow_frac = power
-	elif bypass_open:
-		outflow_frac = minf(power, BYPASS_CAP_FRACTION)
+	if _tsv_closing:
+		turbine_valve_frac = maxf(0.0, turbine_valve_frac - DT / TSV_CLOSE_TIME_S)
+	var outflow_frac: float = power * turbine_valve_frac
+	if bypass_open and not turbine_open:
+		outflow_frac += minf(power, BYPASS_CAP_FRACTION)
+	# Safety/relief valves: linear ramp of relief flow between the lowest setpoint and the full-capacity setpoint
+	# (ASSUMPTION: full relief capacity equals rated steam flow; FSAR item 22 gives capacity as a %NBR at setpoint).
+	var dome_psig: float = (rpv.pressure / PSI_TO_MPA_INV) - 14.7
+	if dome_psig > SRV_SET_LOW_PSIG:
+		outflow_frac += clampf((dome_psig - SRV_SET_LOW_PSIG) / (SRV_SET_FULL_PSIG - SRV_SET_LOW_PSIG), 0.0, 1.0)
 	var w_out: float = w_rated * outflow_frac
 	rpv.step(DT, w_rated * power * fw_fraction, w_out, q, 940.0e3)
 	sim_time += DT
@@ -160,6 +173,9 @@ func decay_heat_fraction() -> float:
 
 func _check_scram() -> void:
 	if scram_time >= 0.0:
+		return
+	if _tsv_closing and turbine_valve_frac <= STOP_VALVE_SCRAM_FRACTION and power >= STOP_VALVE_SCRAM_MIN_POWER:
+		scram("TURBINE_STOP_VALVE")
 		return
 	var psig: float = (rpv.pressure / PSI_TO_MPA_INV) - 14.7
 	var tr: Array = RpsLogic.active_trips(rpv.level / 0.0254, psig, false, false)
@@ -180,7 +196,8 @@ func scram(reason: String) -> void:
 func trip_turbine(with_bypass: bool) -> void:
 	turbine_open = false
 	bypass_open = with_bypass
-	scram("TURBINE_STOP_VALVE")
+	_tsv_closing = true
+	_trip_time = sim_time
 
 
 func run(seconds: float) -> void:
