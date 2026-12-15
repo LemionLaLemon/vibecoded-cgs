@@ -214,3 +214,9 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 ### 16. Class 1E 4.16 kV bus undervoltage (implemented: `sim/electrical/bus_logic.gd`)
 - FSAR 8.3: primary undervoltage 3.5 s for Divisions 1 and 2 (transfer to backup and load shed); second-level degraded voltage about 89.4 % of nominal for about 8 s (DG start and shed); Division 3 primary undervoltage 2 s.
 - Nominal 4160 V (4.16 kV class). Load sequencing timers are not modelled.
+
+### 17. Balance of plant basics (implemented: `sim/bop/bop_balance.gd`)
+- Generator 1,230 MVA at 0.975 PF (FSAR 8.2). The "Gross output (MWe)" line in FSAR 10.2 reads "1,230,000", which looks like a kVA value rather than MWe. The model uses 1230 MVA, which gives about 1199 MW electrical and a gross efficiency of about 33.8 % at 3544 MWt.
+- Three condensate pumps and three condensate booster pumps, each one-third capacity (FSAR 10.4).
+- Turbine 1800 rpm, tandem compound (FSAR 10.2).
+- Open: the number and type of reactor feed pumps (plan says two TDRFPs) is not confirmed in the text I read.
