@@ -7,7 +7,7 @@ const SAVE_PATH: String = "user://ic_snapshot.json"
 
 var sim_time: float = 0.0
 var preset_id: String = "IC-05"
-var rod_in: float = 0.6103516
+var rod_in: float = 0.2000000
 var xe: float = 0.5
 var sm: float = 0.3
 var trends: Dictionary = {}

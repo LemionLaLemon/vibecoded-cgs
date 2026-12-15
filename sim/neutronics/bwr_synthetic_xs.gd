@@ -22,7 +22,7 @@ const VOID_CENTS_PER_PCT: float = -7.48       # FSAR 15.0 item 17 (rated value s
 
 ## ASSUMPTIONS (not in the FSAR)
 const BETA_EFF: float = 0.0065                # effective delayed fraction, 1 cent = 0.01 beta
-const K_REF: float = 1.20                     # infinite-medium k at the reference state
+const K_REF: float = 1.0779                     # ASSUMPTION: k_inf at nominal, set so the radial core is critical near 20 % rod insertion (typical BWR rated rod pattern)
 const D1: float = 1.30                        # cm
 const D2: float = 0.40                        # cm
 const A1: float = 0.010                       # fast absorption, 1/cm

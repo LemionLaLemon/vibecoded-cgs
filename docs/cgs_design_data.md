@@ -298,3 +298,12 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - Notch 00 is not tabulated. Extrapolated with the 25-to-5 slope: about 3.89 s. Linear between points (`sim/control/crd_scram.gd`).
 - These are limits. Rods may be faster, so the model is conservative. The FSAR 4.6 table (0.528 / 0.866 / 1.917 / 3.437 s) is an earlier table and disagrees; the TS values are used.
 - Effect on the kernel scram curve: 50 % at 0.59 s, 10 % at 2.25 s (OpenMC 1.2 s and 1.9 s). The 10 % point moved away from OpenMC, so the earlier match was a coincidence of the old placeholder. Tail still mismatched (1 % at 29 s vs 3.1 s).
+
+### 33. Scram physics round (K_REF, scram delay, rod motion check)
+- **K_REF** lowered from 1.20 to 1.0779 (assumption). The radial core is now critical at about 20 % rod insertion (keff 1.0006), not 61 %. Cause: the old reference excess reactivity was too high for the rod worth from OpenMC. Calibrated rod position in tests and code updated to 0.200. Suite 594/594.
+- **Scram delay:** rods start moving 1.1 s after the scram (midpoint of the 1.0–1.2 s header-vent delay in the OpenMC reference, `openlwr-bench/report/main.tex` "Common rod motion"). Rod travel then follows the Tech Spec profile.
+- **Scram curve** (kernel vs OpenMC reference):
+  - Tech Spec rod motion: 50 % at 1.45 s (OpenMC 1.2), 10 % at 2.31 s (1.9), 1 % at 9.5 s (3.1).
+  - OpenMC's rod motion (16 notch/s from notch 30 after the delay): 50 % at 1.12 s, 10 % at 1.40 s, 1 % at 9.1 s.
+  - Rod speed does not explain the tail. The 1 % point is about 9 s in both cases against 3.1 s in OpenMC. Remaining candidates are the delayed-neutron set, the generation time, and the reactivity at full insertion. Not tested.
+- **Turbine trip** (FSAR 15.2.3) now shows a flux rise: peak power 1.024 with bypass and 1.030 without. Peak dome 1061 and 1077 psig. FSAR: 138 % and 308 %, and about 1244 psig for the bypass-failure case. Still far short, but the scram delay is now in the model.

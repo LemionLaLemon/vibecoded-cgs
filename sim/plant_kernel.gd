@@ -16,13 +16,14 @@ const BETA_GROUPS: Array = [0.000215, 0.001424, 0.001274, 0.002568, 0.000748, 0.
 const LAMBDA_GROUPS: Array = [0.0124, 0.0305, 0.111, 0.301, 1.14, 3.01]
 const LAMBDA_GEN: float = 1.0e-3
 const FUEL_T_RISE_K: float = 500.0      # fuel temperature rise at rated power (assumption)
+const SCRAM_DELAY_S: float = 1.1       # header-vent delay before rods move, midpoint of 1.0-1.2 s in the OpenMC reference (openlwr-bench report)
 const DT: float = 0.0005                # s, explicit step (stable for this stiffness)
 const DECAY_HEAT_COEF: float = 0.066    # Way-Wigner approximation (assumption)
 const DECAY_HEAT_EXP: float = -0.2
 
 var power: float = 1.0                  # fraction of rated thermal power
 var precursors: PackedFloat64Array = PackedFloat64Array()
-var rod_in: float = 0.6103516           # calibrated critical insertion
+var rod_in: float = 0.2000000           # calibrated critical insertion
 var scram_time: float = -1.0            # sim time at scram start, -1 if not scrammed
 var sim_time: float = 0.0
 var k_ref: float = 0.0
@@ -124,7 +125,7 @@ func reactivity(p: float, rod: float) -> float:
 func _rod_now() -> float:
 	if scram_time < 0.0:
 		return rod_in
-	var frac: float = clampf((sim_time - scram_time) / CrdScram.time_to_full_in(48.0), 0.0, 1.0)
+	var frac: float = clampf((sim_time - scram_time - SCRAM_DELAY_S) / CrdScram.time_to_full_in(48.0), 0.0, 1.0)
 	return rod_in + (1.0 - rod_in) * frac
 
 
