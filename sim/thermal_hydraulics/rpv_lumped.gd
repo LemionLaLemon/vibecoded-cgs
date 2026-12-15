@@ -2,21 +2,25 @@ class_name RpvLumped
 extends RefCounted
 ## Lumped reactor pressure vessel: saturated two-phase mass and energy balance with two states,
 ## collapsed liquid level L (m above the vessel datum) and dome pressure P (MPa).
-##   M(L, P) = rho_f A L + rho_g A (H_TOP - L)
-##   U(L, P) = u_f rho_f A L + u_g rho_g A (H_TOP - L)
+##   M(L, P) = rho_f A L + rho_g V_steam(L)
+##   U(L, P) = u_f rho_f A L + u_g rho_g V_steam(L)
 ##   dM/dt = W_fw - W_steam
 ##   dU/dt = W_fw h_fw + Q - W_steam h_g
 ## The 2x2 linear system for (dL/dt, dP/dt) is solved from finite-difference partials.
 ##
-## FSAR inputs: inside diameter with clad 251 in (FSAR 5.3 / 1.3), normal water level 563.55 in
-## (FSAR 5.3 level definitions), rated power 3544 MWt (FSAR 4.3), feedwater 426 F (FSAR 15.0).
-## ASSUMPTION (not FSAR): total vessel height above the datum H_TOP = 21.0 m, used only for the
-## steam-dome volume. Saturated properties come from SteamTables (IF97).
+## FSAR inputs: normal water level 563.55 in (FSAR 5.3), coolant volumes (FSAR Figure 5.1-2), rated power
+## 3544 MWt (FSAR 4.3), feedwater 426 F (FSAR 15.0). Saturated properties come from SteamTables (IF97).
 
 const ID_M: float = 251.0 * 0.0254
-const AREA: float = PI / 4.0 * ID_M * ID_M
-const H_TOP: float = 21.0
 const NORMAL_LEVEL_M: float = 563.55 * 0.0254
+## FSAR Figure 5.1-2 (Coolant Volumes of the BWR, Amendment 54): volumes in ft3.
+## Liquid below normal level: lower plenum 4010 + core 1990 + upper plenum and separators 2290 + downcomer 5210
+## + recirculating loops and jet pumps 1010 = 14510 ft3. Dome above normal level: 7160 ft3.
+const FT3_TO_M3: float = 0.0283168
+const LIQUID_BELOW_NORMAL_M3: float = 14510.0 * FT3_TO_M3
+const DOME_ABOVE_NORMAL_M3: float = 7160.0 * FT3_TO_M3
+## Effective area from the liquid volume below normal level (lumps plenum and downcomer into one column).
+const AREA: float = LIQUID_BELOW_NORMAL_M3 / NORMAL_LEVEL_M
 
 var level: float = NORMAL_LEVEL_M    # m
 var pressure: float = 7.13           # MPa absolute (1020 psig dome plus atmosphere)
@@ -30,7 +34,7 @@ static func _sat(p: float) -> Dictionary:
 static func inventory(lvl: float, p: float) -> Vector2:
 	var s: Dictionary = _sat(p)
 	var vl: float = AREA * lvl
-	var vv: float = AREA * (H_TOP - lvl)
+	var vv: float = DOME_ABOVE_NORMAL_M3 + AREA * (NORMAL_LEVEL_M - lvl)
 	var m: float = s["rhof"] * vl + s["rhog"] * vv
 	var u: float = s["hf"] * s["rhof"] * vl + s["hg"] * s["rhog"] * vv - p * 1.0e6 * (vl + vv)
 	return Vector2(m, u)

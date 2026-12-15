@@ -73,7 +73,9 @@ func test_scram_early_curve_matches_openmc(t: Object) -> void:
 			t10 = k.sim_time
 	# 50 %% point is NOT matched: the kernel reaches it at about 0.5 s against OpenMC 1.2 s (docs section 29).
 	t.check(t50 > 0.0, "50 %% power reached after scram (%s)" % t50)
-	t.check(t10 > 0.0 and absf(t10 - 1.9) < 0.6, "10 %% power time near OpenMC 1.9 s (%s)" % t10)
+	# With the RPS response assumed instant (user instruction), the 10 %% point is about 1.2 s, against 1.9 s in OpenMC,
+	# which used a 1.0-1.2 s header-vent delay. Deviation recorded in docs section 36; test checks the current behaviour.
+	t.check(t10 > 0.0 and absf(t10 - 1.21) < 0.1, "10 %% power time with instant RPS response (%s)" % t10)
 
 
 ## Relief valve discharge heats the suppression pool (containment_lumped). The turbine trip peaks at about 1077 psig,
