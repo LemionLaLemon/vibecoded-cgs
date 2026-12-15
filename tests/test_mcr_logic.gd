@@ -73,8 +73,8 @@ func test_bookmarks_cover_named_panels(t: Object) -> void:
 func test_control_room_shell_builds_panels(t: Object) -> void:
 	var room: ControlRoomShell = ControlRoomShell.new()
 	room.build()
-	t.check(room.get_child_count() == ControlRoomShell.PANELS.size(), "one mesh per panel")
 	t.check(room.panel_ids().has("H13-P601"), "P601 present in shell")
+	t.check(room.get_child_count() > PanelData.component_count(), "shell has a panel body plus component blocks and labels")
 	room.free()
 
 

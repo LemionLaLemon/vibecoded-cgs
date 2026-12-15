@@ -230,3 +230,8 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 ### 20. Visual check procedure (Phase 4)
 - Headless Godot cannot render. Visual checks use the virtual framebuffer: `xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-method gl_compatibility -- --screenshot=<png>`.
 - `docs/visual/mcr_p602_placeholder.png` is the first check. It shows the placeholder benchboard at the P602 bookmark, with flat geometry and no meters or labels yet.
+
+### 21. Visual inspection, populated room (2026-12-16)
+- `docs/visual/mcr_populated_p602.png`: the benchboards P601 (left), P602 (centre), P603 (right), and the P800 board behind them, with component blocks coloured by kind and tag labels.
+- Findings: the tag labels are too small to read from the default camera distance, so hover text and bookmark zoom are needed to read them. P835 is outside this view. The shell has no walls, floor, or ceiling yet, and only one directional light.
+- The geometry is placeholder: panel positions are not from FSAR, and component sizes are not from the photos.

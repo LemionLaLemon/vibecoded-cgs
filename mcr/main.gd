@@ -15,7 +15,7 @@ func _ready() -> void:
 	add_child(light)
 
 	var cam: Camera3D = Camera3D.new()
-	cam.position = PlayerLogic.bookmark("P602") + Vector3(0.0, 0.0, 3.0)
+	cam.position = PlayerLogic.bookmark("P602") + Vector3(0.0, 0.6, 4.2)
 	add_child(cam)
 	cam.look_at(PlayerLogic.bookmark("P602") + Vector3(0.0, 1.0, 0.0))
 	cam.current = true

@@ -1,16 +1,24 @@
 class_name ControlRoomShell
 extends Node3D
-## Procedural control room shell (plan Phase 4, placeholder geometry). Builds a benchboard run and
-## vertical panels at FSAR-assigned panel IDs. Geometry is simple boxes; panel IDs are placed
-## per docs/reference_index.md and docs/panel_P601.md. Dimensions are placeholders.
+## Control room shell with panel population (plan Phase 4 shell, Phase 5 panels). Boxes are placeholder
+## geometry. Components come from mcr/panels/panel_data.gd and are laid out in a grid on each panel face.
+## Panel positions are placeholders (FSAR does not give room coordinates).
 
-const PANELS: Array = [
-	{"id": "H13-P601", "kind": "bench", "pos": Vector3(-2.0, 0.0, 0.0), "size": Vector3(2.4, 1.0, 1.0)},
-	{"id": "H13-P602", "kind": "bench", "pos": Vector3(0.0, 0.0, 0.0), "size": Vector3(2.4, 1.0, 1.0)},
-	{"id": "H13-P603", "kind": "bench", "pos": Vector3(2.0, 0.0, 0.0), "size": Vector3(2.4, 1.0, 1.0)},
-	{"id": "H13-P800", "kind": "vertical", "pos": Vector3(0.0, 0.0, -4.0), "size": Vector3(4.0, 2.4, 0.5)},
-	{"id": "H13-P835", "kind": "vertical", "pos": Vector3(-5.0, 0.0, 1.5), "size": Vector3(3.0, 2.4, 0.5)},
-]
+const PANEL_LAYOUT: Dictionary = {
+	"H13-P601": {"pos": Vector3(-2.0, 0.0, 0.0), "size": Vector3(2.4, 1.0, 1.0)},
+	"H13-P602": {"pos": Vector3(0.0, 0.0, 0.0), "size": Vector3(2.4, 1.0, 1.0)},
+	"H13-P603": {"pos": Vector3(2.0, 0.0, 0.0), "size": Vector3(2.4, 1.0, 1.0)},
+	"H13-P800": {"pos": Vector3(0.0, 0.0, -4.0), "size": Vector3(4.0, 2.4, 0.5)},
+	"H13-P835": {"pos": Vector3(-5.0, 0.0, 1.5), "size": Vector3(3.0, 2.4, 0.5)},
+}
+
+const KIND_COLOUR: Dictionary = {
+	"meter": Color(0.85, 0.85, 0.85), "switch": Color(0.1, 0.1, 0.1), "lamp": Color(0.2, 0.8, 0.3),
+	"pushbutton": Color(0.9, 0.9, 0.9), "annunciator": Color(0.9, 0.7, 0.2), "recorder": Color(0.6, 0.6, 0.7),
+	"rod_matrix": Color(0.3, 0.3, 0.4), "screen": Color(0.2, 0.4, 0.9), "key_switch": Color(0.7, 0.2, 0.2),
+}
+
+const GRID_COLS: int = 8
 
 
 func _ready() -> void:
@@ -18,18 +26,58 @@ func _ready() -> void:
 
 
 func build() -> void:
-	for p: Dictionary in PANELS:
-		var body: MeshInstance3D = MeshInstance3D.new()
-		var mesh: BoxMesh = BoxMesh.new()
-		mesh.size = p["size"]
-		body.mesh = mesh
-		body.position = p["pos"] + Vector3(0.0, p["size"].y * 0.5, 0.0)
-		body.name = String(p["id"]).replace("-", "_")
-		add_child(body)
+	for child: Node in get_children():
+		child.queue_free()
+	for panel: Dictionary in PanelData.PANELS:
+		var layout: Dictionary = PANEL_LAYOUT.get(panel["id"], {})
+		if layout.is_empty():
+			continue
+		_build_panel(panel, layout)
+
+
+func _build_panel(panel: Dictionary, layout: Dictionary) -> void:
+	var size: Vector3 = layout["size"]
+	var base: Vector3 = layout["pos"]
+	var body: MeshInstance3D = MeshInstance3D.new()
+	var mesh: BoxMesh = BoxMesh.new()
+	mesh.size = size
+	body.mesh = mesh
+	body.position = base + Vector3(0.0, size.y * 0.5, 0.0)
+	body.name = String(panel["id"]).replace("-", "_")
+	add_child(body)
+
+	var comps: Array = panel["components"]
+	var rows: int = int(ceil(float(comps.size()) / float(GRID_COLS)))
+	var cell_w: float = size.x / float(GRID_COLS)
+	var cell_h: float = size.y / float(maxi(rows, 1))
+	for i: int in range(comps.size()):
+		var c: Dictionary = comps[i]
+		var col: int = i % GRID_COLS
+		var row: int = i / GRID_COLS
+		var x: float = base.x - size.x * 0.5 + cell_w * (col + 0.5)
+		var y: float = base.y + size.y - cell_h * (row + 0.5)
+		var z: float = base.z + size.z * 0.5 + 0.02
+		var block: MeshInstance3D = MeshInstance3D.new()
+		var bm: BoxMesh = BoxMesh.new()
+		bm.size = Vector3(cell_w * 0.6, cell_h * 0.6, 0.04)
+		block.mesh = bm
+		var mat: StandardMaterial3D = StandardMaterial3D.new()
+		mat.albedo_color = KIND_COLOUR.get(c["kind"], Color.WHITE)
+		block.material_override = mat
+		block.position = Vector3(x, y, z)
+		block.name = "%s_%d" % [String(c["tag"]).replace(" ", "_").replace("/", "_"), i]
+		add_child(block)
+		var label: Label3D = Label3D.new()
+		label.text = c["tag"]
+		label.font_size = 20
+		label.pixel_size = 0.0022
+		label.position = Vector3(x, y - cell_h * 0.42, z + 0.01)
+		add_child(label)
 
 
 func panel_ids() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
-	for p: Dictionary in PANELS:
-		out.append(p["id"])
+	for panel: Dictionary in PanelData.PANELS:
+		if PANEL_LAYOUT.has(panel["id"]):
+			out.append(panel["id"])
 	return out
