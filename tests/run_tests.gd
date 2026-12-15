@@ -36,7 +36,7 @@ func _run_all() -> void:
 		if not file_name.begins_with("test_") or not file_name.ends_with(".gd"):
 			continue
 		var script: GDScript = load("res://tests/" + file_name) as GDScript
-		if script == null:
+		if script == null or not script.can_instantiate():
 			_record_fail("%s failed to load (parse error?)" % file_name)
 			continue
 		# Suites extend RefCounted, so they are freed when this scope ends.
