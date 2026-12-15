@@ -170,6 +170,25 @@ class Part:
                             0.5 + 0.5 * math.sin(phase + 2 * math.pi * j / segs)) for j in range(segs)])
             _ = r_last
 
+    def cyl_axis(self, p0, p1, r, segs, m, r1=None):
+        """Capped cylinder (or cone when r1 is given) between two points in any direction."""
+        a, b = Vector(p0), Vector(p1)
+        ax = (b - a).normalized()
+        ref = Vector((0, 0, 1)) if abs(ax.z) < 0.9 else Vector((1, 0, 0))
+        u = ax.cross(ref).normalized()
+        w = ax.cross(u)
+        r1 = r if r1 is None else r1
+        ra, rb = [], []
+        for j in range(segs):
+            t = 2 * math.pi * j / segs
+            d = u * math.cos(t) + w * math.sin(t)
+            ra.append(self.v(a + d * r))
+            rb.append(self.v(b + d * r1))
+        for j in range(segs):
+            self.face([ra[j], ra[(j + 1) % segs], rb[(j + 1) % segs], rb[j]], m)
+        self.face(list(reversed(ra)), m)
+        self.face(rb, m)
+
     def cylinder_band(self, x0, x1, y0, y1, z_base, bulge, cols, m):
         """Convex face curved about a vertical axis (edgewise meter drum scale). UV u across X, v up Y."""
         rows = []

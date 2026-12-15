@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://mcr/equipment/numac_display/numac_display.blend" id="1_model"]
+[ext_resource type="Script" path="res://mcr/equipment/numac_display/numac_display.gd" id="2_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
+size = Vector3(0.36, 0.225, 0.022)
+
+[node name="numac_display" instance=ExtResource("1_model")]
+script = ExtResource("2_script")
+
+[node name="PickBody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.011)
+shape = SubResource("BoxShape3D_pick")
