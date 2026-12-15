@@ -191,3 +191,8 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - **Assumed (not FSAR):** total vessel height above datum 21.0 m, used only for the steam-dome volume. The model uses a single saturated volume, with no internal structures and no separate downcomer.
 - **Checks passed:** feedwater enthalpy at 426 °F near 940 kJ/kg; the heat-balance steam flow at 3544 MWt is within 5 % of the FSAR analysis value (15.73 Mlb/hr at 3629 MWt, scaled); the balanced rated state is stationary; a 2 % steam-flow reduction raises pressure and level.
 - **Not modelled:** the separate steam dome and downcomer, two-phase level swell detail, and the L1–L8 trip logic (that belongs with the RPS).
+
+### 12. Reactor recirculation (implemented: `sim/thermal_hydraulics/recirc_model.gd`)
+- Rated core flow 108.5 Mlb/hr (FSAR 15.0 Table 15.0-2, item 3). Jet pump ratio M = 2.36 / 2.41 / 2.39 (FSAR 15.0, item 21).
+- Drive flow ≈ 22.4 Mlb/hr at rated (derived from the core flow and M = 2.39), about 60,000 gpm on the total drive-flow meter (photo scale 0–110 x 1000 gpm).
+- Assumed (not FSAR): natural circulation at zero speed is 30 % of rated core flow; water density 740 kg/m³ at 7.1 MPa.
