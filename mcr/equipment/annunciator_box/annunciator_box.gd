@@ -2,11 +2,11 @@
 class_name AnnunciatorBox
 extends Node3D
 ## Annunciator window box (e.g. ANN PANEL P603-A8): black frame with rows x cols annunciator_tile
-## instances at 84 x 66 mm pitch, and the panel nameplate under the frame. Legends fill row by row.
+## instances at 70 x 55 mm pitch, and the panel nameplate under the frame. Legends fill row by row.
 
 const TILE: PackedScene = preload("res://mcr/equipment/annunciator_tile/annunciator_tile.tscn")
-const PITCH: Vector2 = Vector2(0.084, 0.066)
-const BORDER: float = 0.022
+const PITCH: Vector2 = Vector2(0.070, 0.055)
+const BORDER: float = 0.018
 const DEPTH: float = 0.07
 
 @export var box_name: String = "ANN PANEL P603-A8":

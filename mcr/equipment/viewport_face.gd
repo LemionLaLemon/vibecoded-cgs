@@ -44,6 +44,11 @@ static func refresh(canvas: Control) -> void:
 ## Sets pick metadata on the equipment's PickBody (read by HoverPicker).
 static func tag_pick_body(owner_node: Node3D, tag: String, kind: String) -> void:
 	var body: Node = owner_node.get_node_or_null("PickBody")
+	if body != null and tag == "":
+		# No legible tag on the photos: keep the collider for the player, but no hover tag.
+		if body.has_meta("tag"):
+			body.remove_meta("tag")
+		return
 	if body != null:
 		body.set_meta("tag", tag)
 		body.set_meta("kind", kind)

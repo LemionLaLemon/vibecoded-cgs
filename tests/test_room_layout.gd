@@ -38,12 +38,29 @@ func test_face_frames_point_at_the_operator(t: Object) -> void:
 func test_every_tagged_component_is_placed(t: Object) -> void:
 	var room: ControlRoomShell = ControlRoomShell.new()
 	room.build()
-	var found: int = 0
-	for child: Node in room.get_children():
-		if child is StaticBody3D and child.has_meta("tag"):
-			found += 1
-	t.check(found == PanelData.component_count(), "all %d tagged components have pick bodies (%d)" % [PanelData.component_count(), found])
+	var tags: Dictionary = {}
+	for n: Node in room.find_children("*", "StaticBody3D", true, false):
+		if n.has_meta("tag"):
+			tags[String(n.get_meta("tag"))] = true
+	var missing: PackedStringArray = PackedStringArray()
+	for p: Dictionary in PanelData.PANELS:
+		for c: Dictionary in p["components"]:
+			if not tags.has(String(c["tag"])):
+				missing.append(String(c["tag"]))
+	t.check(missing.is_empty(), "every PanelData tag has a pick body (missing: %s)" % ", ".join(missing))
 	room.free()
+
+
+func test_p603_is_its_own_scene_with_photo_tags(t: Object) -> void:
+	var p: Node3D = (load("res://mcr/panels/p603/p603.tscn") as PackedScene).instantiate()
+	p.build()
+	var tags: Dictionary = {}
+	for n: Node in p.find_children("*", "StaticBody3D", true, false):
+		if n.has_meta("tag"):
+			tags[String(n.get_meta("tag"))] = String(n.get_meta("panel"))
+	for tag: String in ["APRM-MON-ODA1", "RBM-MON-ODA/B", "SRM-LCRM-600A", "ROD SELECT MATRIX", "REACTOR SCRAM LOGIC B2", "IRM CHANNEL H"]:
+		t.check(tags.has(tag) and tags[tag] == "H13-P603", "P603 scene has %s" % tag)
+	p.free()
 
 
 func test_bookmarks_stand_inside_the_room(t: Object) -> void:

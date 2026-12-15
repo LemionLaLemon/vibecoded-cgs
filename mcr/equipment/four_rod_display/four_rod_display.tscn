@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://mcr/equipment/four_rod_display/four_rod_display.gd" id="2_script"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
-size = Vector3(0.168, 0.088, 0.016)
+size = Vector3(0.118, 0.062, 0.016)
 
 [node name="four_rod_display" instance=ExtResource("1_model")]
 script = ExtResource("2_script")

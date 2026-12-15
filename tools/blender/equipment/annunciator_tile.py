@@ -8,6 +8,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import eqlib as E  # noqa: E402
 
 E.reset()
+# Sized from ANN PANEL P603-A8 against the DX1000 (photo 08-34-41): 70 x 55 mm pitch.
+E.set_xy_scale(0.8333)
 black = E.material("Cell_Black", "#141414", rough=0.55)
 lens = E.material("Lens", "#EAE2C6", rough=0.35)
 p = E.Part("Cell")

@@ -21,9 +21,15 @@ from mathutils import Matrix, Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TO_BLENDER = Matrix.Rotation(math.pi / 2, 4, "X")
+XY_SCALE = [1.0]   # set_xy_scale(k): scales X and Y (not depth) of everything built afterwards
+
+
+def set_xy_scale(k):
+    XY_SCALE[0] = k
 
 
 def reset():
+    XY_SCALE[0] = 1.0
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
 
@@ -69,7 +75,8 @@ class Part:
 
     def __init__(self, name, origin=(0.0, 0.0, 0.0)):
         self.name = name
-        self.origin = Vector(origin)   # pivot in the panel frame; geometry is stored relative to it
+        k = XY_SCALE[0]
+        self.origin = Vector((origin[0] * k, origin[1] * k, origin[2]))   # pivot in the panel frame; geometry is stored relative to it
         self.bm = bmesh.new()
         self.uv = self.bm.loops.layers.uv.new("UVMap")
         self.mats = []
@@ -82,7 +89,9 @@ class Part:
         return self.mats.index(m)
 
     def v(self, co):
-        return self.bm.verts.new(Vector(co) - self.origin)
+        k = XY_SCALE[0]
+        c = Vector(co)
+        return self.bm.verts.new(Vector((c.x * k, c.y * k, c.z)) - self.origin)
 
     def face(self, verts, m, uvs=None):
         f = self.bm.faces.new(verts)

@@ -149,8 +149,8 @@ func test_components_carry_hover_metadata(t: Object) -> void:
 	var room: ControlRoomShell = ControlRoomShell.new()
 	room.build()
 	var found: int = 0
-	for child: Node in room.get_children():
-		if child is StaticBody3D and child.has_meta("tag"):
+	for child: Node in room.find_children("*", "StaticBody3D", true, false):
+		if child.has_meta("tag"):
 			found += 1
 	t.check(found >= 50, "many components are pickable (%d)" % found)
 	room.free()

@@ -1,20 +1,20 @@
 {
-  "_source": "WPPSS Hanford No. 2 Control Room Elev. 501 ft floor plan (Bechtel, 12-11-81, docket 50-397, 8202020153-02), user-supplied scan references/control_room_floor_plan_elev501.png. Coordinates are scan pixels; north is up (-Z in Godot). Scale is not printed on the scan: 14 px/ft is ASSUMED from duplex cabinet depth (~3.3 ft), double-door leaf (~3.3 ft) and P601 length (~20 ft).",
-  "m_per_px": 0.02177,
+  "_source": "WPPSS Hanford No. 2 Control Room Elev. 501 ft floor plan (Bechtel, 12-11-81, docket 50-397, 8202020153-02), user-supplied scan references/control_room_floor_plan_elev501.png. Coordinates are scan pixels; north is up (-Z in Godot). Scale is not printed on the scan: 20 px/ft (0.01524 m/px) is derived from P603, whose front (161 px) measures 2.45 m in the photos against the 144 mm DX1000 recorders; single-door arcs (~65 px) then come out at 3 ft, as expected.",
+  "m_per_px": 0.01524,
   "origin_px": [1450, 700],
-  "ceiling_m": 3.7,
+  "ceiling_m": 3.5,
   "wall_m": 0.25,
   "room_px": [[97, 68], [1930, 68], [1930, 1290], [1290, 1290], [1290, 1425], [97, 1425]],
   "columns_px": [[490, 698, 575, 783], [1035, 705, 1110, 790]],
 
   "benchboard": {
-    "_note": "Cross-section (d = metres back from the desk front edge, h = metres above floor). Depth 2.29 m from the plan (105 px). Heights and slopes ASSUMED from the photos.",
-    "depth_m": 2.29,
+    "_note": "Generic cross-section for boards not yet modelled piece by piece (d = metres back from the desk front edge, h = metres above floor). Depth 1.60 m from the plan (105 px); heights match the P603 shell (tools/blender/panels/p603_shell.py).",
+    "depth_m": 1.60,
     "profile": [
       [0.10, 0.00], [0.10, 0.10], [0.05, 0.10], [0.05, 0.84],
       [0.012, 0.865], [0.0, 0.89], [0.0, 0.915], [0.012, 0.935], [0.04, 0.945],
-      [0.08, 0.95], [1.00, 1.18], [1.03, 1.20],
-      [1.15, 2.31], [1.19, 2.36], [2.29, 2.36], [2.29, 0.00]
+      [0.07, 0.945], [0.79, 1.085], [0.81, 1.10],
+      [0.953, 2.46], [0.98, 2.49], [1.60, 2.49], [1.60, 0.00]
     ],
     "profile_mats": ["kick", "kick", "lower", "steel", "steel", "steel", "steel", "steel", "steel", "paint", "paint", "paint", "paint", "paint", "paint", "none"],
     "desk": [9, 10],
@@ -28,7 +28,7 @@
     "segments": [
       {"name": "P601", "panel": "H13-P601", "from": 0, "to": 1, "style": "eccs"},
       {"name": "P602", "panel": "H13-P602", "from": 1, "to": 2, "style": "recirc"},
-      {"name": "P603", "panel": "H13-P603", "from": 2, "to": 3, "style": "core"},
+      {"name": "P603", "panel": "H13-P603", "from": 2, "to": 3, "style": "core", "scene": "res://mcr/panels/p603/p603.tscn", "_scene_note": "modelled piece by piece from the P603 photos; replaces the generic sweep and dressing"},
       {"name": "P840", "panel": "", "from": 3, "to": 4, "style": "generic", "_note": "Board A P840 per plan; no photos identify its contents"},
       {"name": "P820", "panel": "UNASSIGNED-TURBINE-BOP", "from": 4, "to": 5, "style": "turbine", "_note": "Board B; photo 2026-05-01-08-29-57-170 shows H13-P820 BOARD B with generator/turbine aux (medium confidence)"},
       {"name": "P800", "panel": "H13-P800", "from": 5, "to": 6, "style": "electrical"}

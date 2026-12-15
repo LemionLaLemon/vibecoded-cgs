@@ -138,14 +138,15 @@ static func cabinet_frame(cab: Dictionary) -> Dictionary:
 ## Where to stand and what to look at for a named view (panel short name, H13 id, or mount id).
 static func view_pose(name: String) -> Dictionary:
 	var wide: bool = name.ends_with("_WIDE")
-	var key: String = name.trim_suffix("_WIDE")
+	var close: bool = name.ends_with("_CLOSE")
+	var key: String = name.trim_suffix("_WIDE").trim_suffix("_CLOSE")
 	var seg: Dictionary = _segment(key)
 	if seg.is_empty():
 		seg = _segment("H13-" + key)
 	if not seg.is_empty():
 		var fr: Dictionary = segment_frame(seg)
 		var mid: Vector3 = fr["a"] + fr["u"] * fr["length"] * 0.5
-		var dist: float = 3.6 if wide else 1.3
+		var dist: float = 3.6 if wide else (0.45 if close else 1.3)
 		return {"stand": mid - fr["back"] * dist, "look": mid + fr["back"] * 1.1 + UP * 1.45}
 	var mounts: Dictionary = layout()["mounts"]
 	var mkey: String = key if mounts.has(key) else "H13-" + key
@@ -202,6 +203,13 @@ func _build_room() -> void:
 	var room: Node3D = packed.instantiate()
 	room.name = "RoomModel"
 	add_child(room)
+	# Segments with their own panel scene drop the generic swept board from the room model.
+	for seg: Dictionary in layout()["horseshoe_px"]["segments"]:
+		if seg.has("scene"):
+			var generic: Node = room.find_child("HS_" + String(seg["name"]), true, false)
+			if generic != null:
+				generic.get_parent().remove_child(generic)
+				generic.free()
 	for mi: Node in room.find_children("*", "MeshInstance3D", true, false):
 		var m: MeshInstance3D = mi
 		if m.name in NO_COLLIDE:
@@ -571,6 +579,22 @@ func _sections(length: float, reserved: Array) -> Array:
 
 func _populate_segment(seg: Dictionary) -> void:
 	var fr: Dictionary = segment_frame(seg)
+	if seg.has("scene"):
+		# Panel modelled as its own scene (origin: floor under the middle of the desk front edge,
+		# X along the board, Z towards the operator).
+		var panel_scene: Node3D = (load(seg["scene"]) as PackedScene).instantiate()
+		panel_scene.name = String(seg["panel"]).replace("-", "_")
+		var mid: Vector3 = fr["a"] + fr["u"] * float(fr["length"]) * 0.5
+		panel_scene.transform = Transform3D(Basis(fr["u"], UP, -fr["back"]), mid)
+		if panel_scene.has_method("build"):
+			panel_scene.call("build")
+		add_child(panel_scene)
+		var t: Label3D = Label3D.new()
+		t.name = "Title_%s" % String(seg["panel"]).replace("-", "_")
+		t.text = seg["panel"]
+		t.visible = false   # the P603 scene carries its own plates; kept for lookups
+		add_child(t)
+		return
 	var length: float = fr["length"]
 	var panel_id: String = seg["panel"]
 	var style: String = seg["style"]

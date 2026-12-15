@@ -2,7 +2,7 @@
 class_name FullCoreDisplay
 extends Node3D
 ## Full core display on the P603 vertical (photos 2026-05-01-08-34-31-968, 09-00-20-481): a black
-## octagonal plate carrying four indicator modules per control rod on a 40 mm pitch.
+## octagonal plate carrying four indicator modules per control rod on a 36 mm pitch (octagon ~1.2 m across, photo 08-34-31).
 ## Module layout (from the close-up): each pair of rods side by side shares a 4-wide block -
 ##   rod-number/DRIFT, rod-number/DRIFT, FULL IN/FULL OUT, FULL IN/FULL OUT
 ##   ACCUM/SCRAM, ACCUM/SCRAM, blank, blank
@@ -10,8 +10,8 @@ extends Node3D
 ## Modules are rod_display_cell.blend parts drawn with MultiMeshes; legends are one overlay texture.
 
 const CELL_SCENE: String = "res://mcr/equipment/rod_display_cell/rod_display_cell.tscn"
-const PITCH: float = 0.040
-const BORDER: float = 0.035
+const PITCH: float = 0.0235
+const BORDER: float = 0.022
 const PX: int = 48   # legend texture pixels per module
 
 enum Kind { DRIFT, FULL, ACCUM, BLANK }

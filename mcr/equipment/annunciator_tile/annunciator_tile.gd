@@ -27,7 +27,7 @@ func _ready() -> void:
 
 func _apply_legend() -> void:
 	if is_inside_tree() or Engine.is_editor_hint():
-		Lens.legend(self, legend, Vector3(0.0, 0.0, 0.0125), 0.066, 34, 0.00017, Color(0.06, 0.06, 0.06), 11)
+		Lens.legend(self, legend, Vector3(0.0, 0.0, 0.0125), 0.056, 34, 0.00014, Color(0.06, 0.06, 0.06), 11)
 
 
 func _apply_state(force: bool) -> void:

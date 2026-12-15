@@ -1,5 +1,5 @@
 @tool
-class_name ModeSwitch
+class_name ReactorModeSwitch
 extends Node3D
 ## Reactor mode switch (key-lock, brass lever) on P603. Model: mode_switch.blend; Handle rotates about Z.
 ## Positions follow FSAR 7.2: SHUTDOWN, REFUEL, STARTUP/HOT STANDBY, RUN.

@@ -12,6 +12,8 @@ import eqlib as E  # noqa: E402
 
 W, H = 0.360, 0.225
 E.reset()
+# Sized against the 144 mm DX1000 beside it (photo 08-34-31): front 250 x 156 mm.
+E.set_xy_scale(0.6944)
 black = E.material("Bezel_Black", "#111214", rough=0.5)
 blue = E.material("Band_Blue", "#1F5FD0", rough=0.4)
 white = E.material("Outline_White", "#E8E8E8", rough=0.5)

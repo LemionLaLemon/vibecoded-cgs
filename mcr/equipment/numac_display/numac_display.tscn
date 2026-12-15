@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://mcr/equipment/numac_display/numac_display.gd" id="2_script"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
-size = Vector3(0.36, 0.225, 0.022)
+size = Vector3(0.25, 0.156, 0.022)
 
 [node name="numac_display" instance=ExtResource("1_model")]
 script = ExtResource("2_script")
