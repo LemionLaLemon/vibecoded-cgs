@@ -24,6 +24,14 @@ const KIND_COLOUR: Dictionary = {
 }
 
 const GRID_COLS: int = 8
+const SHORT_TAG_CHARS: int = 14
+
+
+## Label text for a tag, truncated to max_chars with an ellipsis. Full text is kept in metadata.
+static func short_tag(tag: String, max_chars: int) -> String:
+	if tag.length() <= max_chars:
+		return tag
+	return tag.substr(0, max_chars - 1) + "~"
 
 
 func _ready() -> void:
@@ -90,6 +98,12 @@ func _build_panel(panel: Dictionary, layout: Dictionary) -> void:
 		var x: float = base.x - size.x * 0.5 + cell_w * (col + 0.5)
 		var y: float = base.y + size.y - cell_h * (row + 0.5)
 		var z: float = base.z + size.z * 0.5 + 0.02
+		var pick_body: StaticBody3D = StaticBody3D.new()
+		pick_body.position = Vector3(x, y, z)
+		pick_body.name = "%s_%d" % [String(c["tag"]).replace(" ", "_").replace("/", "_"), i]
+		pick_body.set_meta("tag", c["tag"])
+		pick_body.set_meta("kind", c["kind"])
+		pick_body.set_meta("panel", panel["id"])
 		var block: MeshInstance3D = MeshInstance3D.new()
 		var bm: BoxMesh = BoxMesh.new()
 		bm.size = Vector3(cell_w * 0.6, cell_h * 0.6, 0.04)
@@ -97,11 +111,15 @@ func _build_panel(panel: Dictionary, layout: Dictionary) -> void:
 		var mat: StandardMaterial3D = StandardMaterial3D.new()
 		mat.albedo_color = KIND_COLOUR.get(c["kind"], Color.WHITE)
 		block.material_override = mat
-		block.position = Vector3(x, y, z)
-		block.name = "%s_%d" % [String(c["tag"]).replace(" ", "_").replace("/", "_"), i]
-		add_child(block)
+		pick_body.add_child(block)
+		var shape: CollisionShape3D = CollisionShape3D.new()
+		var box: BoxShape3D = BoxShape3D.new()
+		box.size = bm.size
+		shape.shape = box
+		pick_body.add_child(shape)
+		add_child(pick_body)
 		var label: Label3D = Label3D.new()
-		label.text = c["tag"]
+		label.text = short_tag(c["tag"], SHORT_TAG_CHARS)
 		label.font_size = 24
 		label.pixel_size = 0.0035
 		label.position = Vector3(x, y - cell_h * 0.42, z + 0.01)

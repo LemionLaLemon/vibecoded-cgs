@@ -137,3 +137,20 @@ func test_unassigned_groups_placed_but_not_counted_as_panels(t: Object) -> void:
 		t.check(pid.begins_with("H13-P"), "panel_ids lists only H13 panels (%s)" % pid)
 	t.check(room.find_child("UNASSIGNED_TURBINE_BOP", true, false) != null, "turbine/BOP group has a body in the shell")
 	room.free()
+
+
+func test_short_tag_truncates_long_tags(t: Object) -> void:
+	t.check(ControlRoomShell.short_tag("BUS SM-7", 14) == "BUS SM-7", "short tag unchanged")
+	var s: String = ControlRoomShell.short_tag("REACTOR BUILDING EQUIPMENT DRAIN SUMP FLOW", 14)
+	t.check(s.length() == 14 and s.ends_with("~"), "long tag truncated to 14 characters with a marker")
+
+
+func test_components_carry_hover_metadata(t: Object) -> void:
+	var room: ControlRoomShell = ControlRoomShell.new()
+	room.build()
+	var found: int = 0
+	for child: Node in room.get_children():
+		if child is StaticBody3D and child.has_meta("tag"):
+			found += 1
+	t.check(found >= 50, "many components are pickable (%d)" % found)
+	room.free()

@@ -244,3 +244,8 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 ### 23. Visual inspection, room v3 (closer bookmark view, larger tags, lower light energy)
 - `docs/visual/room_view_P602_close.png`: camera 2.2 m from the bookmark; tag labels are legible for short tags (e.g. BUS SM-7, BUS SM-8). Long tags still overlap, so they need truncation or hover text.
 - Light energy reduced to 0.5. The light fittings are still visible as bright points on the ceiling, which is expected for fittings.
+
+### 24. Long tags and hover (room v4)
+- On-panel labels are truncated to 14 characters with a "~" marker. The full tag and description appear on hover (`mcr/player/hover_picker.gd`, a physics raycast from the camera through the mouse position; text from `TagRegistry`).
+- `docs/visual/room_view_P602_truncated.png`: rendered check of the truncated labels.
+- Hover is not exercised headless; it needs an interactive run with a mouse.
