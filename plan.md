@@ -9,6 +9,7 @@
 - [x] Author `agents.md` and `plan.md` (no `README.md`)
 - [x] Create Godot 4.7.2 `project.godot` and directory skeleton (`sim/`, `mcr/`, `ui/`, `assets/`, `tests/`, `docs/`)
 - [x] Create headless test runner (`tests/run_tests.gd`) and verify `godot --headless` execution
+- **Correction (2026-12-16)**: FSAR licensed rating is **3544 MWt**; the plan's earlier 3,486 MWt is the historical pre-uprate basis (`5.1`). Phase 6 has been updated to 3544 MWt. `SRM-LCRM-600A..D` and `SM-85` as a bus are not supported by the FSAR (see `docs/cgs_design_data.md`).
 - [ ] Extract authoritative CGS design parameters from `/home/lemion/Nuclear_Docs/CGS_FSAR/` (Ch. 1, 4, 5, 6, 7, 8, 10, 15) into `docs/cgs_design_data.md` and `sim/data/cgs_constants.gd`:
   - Rated thermal/electrical power, core geometry (764 GNF2 10×10 bundles, 185 cruciform control rods, 12.0 in pitch, active fuel height), vessel pressure/levels (L1–L8), recirculation loops & 20 jet pumps
   - RPS / PCIS / ECCS trip & actuation setpoints (Ch. 7.2, 7.3)
@@ -118,7 +119,7 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
   - `IC-02`: Approach to Criticality / Startup (Mode 2, SRM range, ready for BPWS rod pull)
   - `IC-03`: Hot Standby / Heatup & Pressurization (Mode 2/3, 500–920 psig)
   - `IC-04`: Low Power (~15% rated, Turbine Rolling / Ready to Sync)
-  - `IC-05`: 100% Rated Full Power Equilibrium (Mode 1, 3,486 MWt, equilibrium Xenon)
+  - `IC-05`: 100% Rated Full Power Equilibrium (Mode 1, 3544 MWt, equilibrium Xenon)
 - [ ] **Instructor / Malfunction Panel (`ui/`)**:
   - Time acceleration (`1x`, `2x`, `5x`, `10x`, pause), IC save/load, trend plotter
   - FSAR Ch. 15 Transients: Turbine Trip (with & without bypass), MSIV Closure, Loss of Feedwater, Recirc Pump Trip / Seizure, Control Rod Drop / Continuous Withdrawal, Small/Large Break LOCA, Loss of Offsite Power (LOOP) / Station Blackout (SBO), ATWS

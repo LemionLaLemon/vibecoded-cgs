@@ -1,0 +1,100 @@
+# CGS Design Data (extracted from FSAR, Amendment 67)
+
+Source: `/home/lemion/Nuclear_Docs/CGS_FSAR/chapters/`. Every value below cites the FSAR file it came from. Items marked **UNVERIFIED** were in `plan.md` but could not be found in the FSAR text and must not be used as ground truth until confirmed.
+
+## 1. Plant Ratings
+
+| Parameter | Value | Source |
+| :--- | :--- | :--- |
+| Authorized maximum rated thermal power | **3544 MWt** | `1.1_INTRODUCTION.md`, `4.3_NUCLEAR_DESIGN.md` (Neutronic Design Values table) |
+| ECCS design-basis power | 3468 MWt | `1.3_COMPARISON_TABLES.md` (Table 1.3-2, thermal & hydraulic design) |
+| Pre-uprate basis (historical) | 3486 MWt | `5.1_Summary_Description.md` note 2 |
+| Design power limit (incl. margin, as stated in 1.1) | 3629 MWt | `1.1_INTRODUCTION.md` |
+| Turbine generator rating | 1,230,000 kVA @ 0.975 PF, 25 kV, 60 Hz, 1800 rpm | `8.2_OFFSITE_POWER_SYSTEM.md`, `10.2_TURBINE_GENERATOR.md` |
+| Gross electrical output | ~1230 MWe (from 1.1 text) | `1.1_INTRODUCTION.md` (text partly garbled in source; confirm before use) |
+| Net electrical output | ~1190 MWe | `1.1_INTRODUCTION.md` (text partly garbled in source) |
+| Rated steam flow | 10.477 × 10⁶ lb/hr | `1.3_COMPARISON_TABLES.md` |
+| Rated core coolant flow | 108.5 × 10⁶ lb/hr | `1.3_COMPARISON_TABLES.md`, `4.3_NUCLEAR_DESIGN.md` |
+| Core inlet enthalpy | 528.5 Btu/lb | `4.3_NUCLEAR_DESIGN.md` |
+| Reactor dome pressure (nominal) | 1035 psia (`4.3`), 1020 psia steam dome (`1.3`) | see both files |
+| Generator speed | 1800 rpm | `10.2_TURBINE_GENERATOR.md` |
+
+**Conflict with `plan.md`**: `plan.md` Phase 6 says 100% = **3,486 MWt** and Phase 3 says gross ~**1,207 MWe**. The FSAR states the current licensed rating is **3544 MWt**; 3486 MWt is the historical pre-uprate basis. `plan.md` has been corrected to 3544 MWt. The gross MWe figure should be confirmed against `1.1` before use (its text is garbled in the source; the generator rating of 1230 MVA is clear).
+
+## 2. Core Geometry & Fuel
+
+| Parameter | Value | Source |
+| :--- | :--- | :--- |
+| Fuel assemblies | **764** | `4.3_NUCLEAR_DESIGN.md`, `1.3_COMPARISON_TABLES.md` |
+| Fuel assembly pitch | **6.00 in.** | `4.3_NUCLEAR_DESIGN.md` |
+| Control rods (blades) | **185** | `4.6_FUNCTIONAL_DESIGN_OF_REACTIVITY_CONTROL_SYSTEMS.md` |
+| Control blade absorber | B₄C, total blade span 9.75 in., blade thickness 0.260 in. | `4.3_NUCLEAR_DESIGN.md` |
+| Recirculation loops | **2 external loops** | `1.2_GENERAL_PLANT_DESCRIPTION.md` |
+
+**UNVERIFIED (not found in FSAR text)**: `plan.md` states "12.0 in pitch" for the control cell — the FSAR gives 6.00 in as the fuel assembly pitch; confirm before use. The count of **20 jet pumps** and **43 LPRM strings** / **4 SRM / 8 IRM** could not be confirmed by search (the search hit neither a count nor a tag list) and must be checked in `4.4`, `7.6`, and `1.2` before being encoded.
+
+## 3. Reactor Vessel Water Levels
+
+Elevation datum 0.00 in. = vessel reference (`5.3_REACTOR_VESSEL.md`, Figure page 115).
+
+| Level | Elevation (in.) | Meaning | Source |
+| :--- | :--- | :--- | :--- |
+| L8 | 582.0 | High water level trip (function per `5.2`/`7.2`) | `5.3` |
+| L7 | 568.0 | High water level steam line alarm | `5.3` |
+| — | 563.55 | Normal water level | `5.3` |
+| L4 | 559.0 | Feedwater low water level alarm | `5.3` |
+| L3 | 540.5 | Low water level **scram** | `5.3`, `7.2_REACTOR_PROTECTION_TRIP_SYSTEM.md` Table 7.2-1 |
+| L2 | 477.5 | Low water level (function per `5.2`/`7.3`) | `5.3` |
+| L1 | 398.5 | Low water level, top of active fuel | `5.3` |
+| — | 366.31 | Top of the active fuel zone | `5.3` |
+| — | 216.31 | Bottom of active fuel zone | `5.3` |
+| — | 181.0 | Recirc outlet nozzle | `5.3` |
+| — | 172.5 | Recirc inlet nozzle | `5.3` |
+
+## 4. Reactor Protection System (RPS) Instrument Set
+
+Source: `7.2_REACTOR_PROTECTION_TRIP_SYSTEM.md`, Table 7.2-1. Each instrument has 4 channels (A–D).
+
+| Function | Instrument tag | Type |
+| :--- | :--- | :--- |
+| Reactor vessel high pressure scram | `MS-PS-23A-D` (B22-N023A-D) | Pressure switch |
+| Drywell high pressure scram | `RPS-PS-2A-D` (C72-N002A-D) | Pressure switch |
+| Reactor vessel low water level (level 3) scram | `MS-LIS-24A-D` (B22-N024A-D) | Level switch |
+| Scram discharge volume high water level | `CRD-LT-12A-D` / `CRD-LIS-601A-D` / `CRD-LT-13A-D` / `CRD-LS-613-A-D` | Level transmitter / switch |
+| Turbine throttle valve closure | `RPS-POS-33T/1A-4A`, `RPS-POS-33T/1B-4B` | Position switch |
+| Turbine governor valve fast closure | `RPS-PS-5A-D` (C72-N005A-D) | Pressure switch |
+| Main steam isolation valve closure | `MS-V-22 A-D`, `MS-V-28 A-D` | Position switch |
+| Neutron monitoring | IRM, APRM, OPRM | — |
+
+**Trip setpoint values** (numeric psig/in. thresholds for each tag) are **not yet extracted**; they are in Ch. 7.2 Technical Specifications/Table 7.2-1 continuation and Ch. 7.2 setpoint tables and must be transcribed from the source before the trip logic is implemented. Do not invent them.
+
+## 5. Electrical Distribution
+
+Source: `8.3_ONSITE_POWER_SYSTEMS.md`, `8.2_OFFSITE_POWER_SYSTEM.md`.
+
+| Equipment | FSAR tag | Notes |
+| :--- | :--- | :--- |
+| Class 1E 4.16 kV Division 1 bus | `SM-7` | Supplies Div 1 ESF loads and CRD pump `CRD-P-1A` |
+| Class 1E 4.16 kV Division 2 bus | `SM-8` | Div 2 ESF loads |
+| Class 1E 4.16 kV Division 3 bus | `SM-4`? | Div 3 (HPCS) — tag to be confirmed; `SM-4` is the non-1E normal switchgear bus in `8.3` |
+| Non-Class 1E 4.16 kV subbus | `SM-75`, `SM-85`, `SM-72`, `SM-82` | **Feeders/subbuses, not Class 1E buses**. `plan.md` listed `SM-85` as a bus — the FSAR shows it as a subbus/feeder breaker (`8-85/1`). |
+| Standby diesel generators | Div 1, Div 2 DGs; Div 3 DG | Tags `DG-1`, `DG-2`, `DG-3` appear in `8.3` and `17.2` |
+| Undervoltage (2nd level) | 89.4% of nominal, sustained ~8 s | `8.3` |
+| Primary UV trip | 3.5 s timer | `8.3` |
+| Turbine generator breaker rating | 1,230 MVA | `8.2` |
+
+## 6. Turbine-Generator
+
+| Parameter | Value | Source |
+| :--- | :--- | :--- |
+| Turbine layout | Tandem-compound: 1 double-flow HP + 3 double-flow LP | `10.2_TURBINE_GENERATOR.md` |
+| Speed | 1800 rpm | `10.2` |
+| Last-stage blade length | 47 in. | `10.2` |
+| Generator | 25 kV, 60 Hz, 1,230,000 kVA, 0.975 PF, water-cooled stator, H₂-cooled rotor | `10.2`, `8.2` |
+
+## 7. Sources Not Yet Extracted (open Phase 0 work)
+
+- Ch. 7.2/7.3 trip and actuation **numeric** setpoints (Table 7.2-1 continuation, Table 7.3-x)
+- Ch. 15 transient definitions (Phase 6)
+- Ch. 10.3/10.4 feedwater, condensate, condenser ratings (Phase 3)
+- Ch. 6 ECCS pump flow/head (Phase 3)
