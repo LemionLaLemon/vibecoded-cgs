@@ -17,7 +17,7 @@
 - [x] Create Godot 4.7.2 `project.godot` and directory skeleton (`sim/`, `mcr/`, `ui/`, `assets/`, `tests/`, `docs/`)
 - [x] Create headless test runner (`tests/run_tests.gd`) and verify `godot --headless` execution
 - **Correction (2026-12-16)**: FSAR licensed rating is **3544 MWt**; the plan's earlier 3,486 MWt is the historical pre-uprate basis (`5.1`). Phase 6 has been updated to 3544 MWt. `SRM-LCRM-600A..D` and `SM-85` as a bus are not supported by the FSAR (see `docs/cgs_design_data.md`).
-- [ ] Extract authoritative CGS design parameters from `/home/lemion/Nuclear_Docs/CGS_FSAR/` (Ch. 1, 4, 5, 6, 7, 8, 10, 15) into `docs/cgs_design_data.md` and `sim/data/cgs_constants.gd`:
+- [~] Extract authoritative CGS design parameters from `/home/lemion/Nuclear_Docs/CGS_FSAR/` (Ch. 1, 4, 5, 6, 7, 8, 10, 15) into `docs/cgs_design_data.md` and `sim/data/cgs_constants.gd`:
   - Rated thermal/electrical power, core geometry (764 GNF2 10×10 bundles, 185 cruciform control rods, 12.0 in pitch, active fuel height), vessel pressure/levels (L1–L8), recirculation loops & 20 jet pumps
   - RPS / PCIS / ECCS trip & actuation setpoints (Ch. 7.2, 7.3)
   - Electrical bus topology (`SM-7`, `SM-8`, `SM-85`, `DG-1`/`DG-2`/`DG-3`, DC buses) (Ch. 8.2, 8.3)
@@ -30,7 +30,7 @@
 Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusion) (C++17 multigroup finite-volume neutron diffusion) cleanly into strictly typed GDScript (`PackedFloat64Array` / `PackedInt32Array`).
 
 - [x] Audit upstream `ndiffusion` C++17 headers/sources (`types.hpp`, `solver_detail.hpp`, `solver_1d.*`, `solver_2d.*`, `docs/theory/`) — MIT, Ben Whewell; attribution kept in file headers
-- [ ] Port core data structures (`sim/neutronics/`) — `Materials` ✅ (`materials.gd`), `BoundaryCondition` ✅, `SolverResult` ✅, `KineticsData` ✅ (`kinetics_data.gd`):
+- [x] Port core data structures (`sim/neutronics/`) — `Materials` ✅ (`materials.gd`), `BoundaryCondition` ✅, `SolverResult` ✅, `KineticsData` ✅ (`kinetics_data.gd`):
   - `Materials` (`n_mat`, `n_groups`, `D`, `removal`, `scatter`, `chi`, `nusigf`, `vel`, `chi_d`)
   - `BoundaryCondition` (Robin BC: `A * phi + B * J = 0` covering vacuum, reflective, albedo)
   - `KineticsData` (6 delayed neutron precursor groups: `beta_i`, `lambda_i`, `chi_d`)
@@ -46,7 +46,7 @@ Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusio
   - 2-group cross-section parameterization as a function of local void fraction $\alpha$, fuel temperature $T_f$ (Doppler), moderator temperature $T_m$, control rod insertion notch (`00`–`48`), Xenon-135, Samarium-149, and soluble boron (SLC)
   - Coupled 2-D radial XY core map (764-bundle / 185-control-cell layout) + 1-D axial boiling-channel synthesis (or direct 3-D structured FVM extension of `ndiffusion`'s PCG solver if frame budget permits — benchmark in Godot 4.7.2!)
   - Local power distribution feeding 43 LPRM strings (4 axial levels A/B/C/D = 172 detectors), 4 SRMs, 8 IRMs, and APRMs
-- [ ] Verify against `ndiffusion` analytical & published benchmarks in `tests/test_neutronics.gd`:
+- [~] Verify against `ndiffusion` analytical & published benchmarks (open: TWIGL transient, IAEA stepped PWR, runtime budget) in `tests/test_neutronics.gd`:
   - Bare U-235 1-group sphere: **plan's `keff = 1.00000 ± 1e-5` is met at 40 cells** (analytic keff = 1 by construction; O(h²) error 3.0e-5 @20, 7.4e-6 @40). Resolved: compiled upstream `ndiffusion_driver` (scratch build) computes 1.00002959 for this case; the port gives 1.00002956 (matches to 3e-8). The driver's printed "Reference" column (1.00001244) is stale copy-paste from the slab case.
   - Upstream cross-check: all 10 driver cases (1-group slab/cylinder/sphere, 1 and 2 materials; 2-group no-scatter, downscatter, 2-material, subcritical) match the computed upstream keff to ≤3e-8 (`tests/test_neutronics.gd`).
   - 2-group 1-D/2-D benchmarks: Ringhals-4 1-D slab ✅ (keff 1.0037 ± 5e-4), TWIGL 2-D steady keff ✅ (0.9133 ± 1e-3, `tests/test_benchmarks.gd`). TWIGL transient ⬜. IAEA stepped PWR ⬜ (needs an unstructured-mesh solver, not in the current plan).
@@ -66,7 +66,7 @@ Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusio
   - 2 external loops (`RRC-P-1A`, `RRC-P-1B`), 20 internal jet pumps, Adjustable Speed Drives (ASD) / flow control, pump trip & runback logic, BWR Power-to-Flow operating map (MELLLA+ / stability exclusion region)
 - [~] **Control Rod Drive (CRD) & Reactivity Control** (scram travel ✅, table pairing open; RWM ⬜):
   - 185 cruciform rods, notches `00` (Full In) to `48` (Full Out), CRD hydraulic supply pumps, cooling water, drive water pressure, scram accumulators (`< 7 s` full insertion), Rod Worth Minimizer (RWM) / banked position withdrawal sequence (BPWS), single-rod & gang movement, rod drift & stuck-rod fault states
-- [~] **Neutron Monitoring System (NMS)** (APRM thermal trip, startup fast trip, turbine bypass, 2-of-4 voting ✅; LPRM/IRM/SRM response ⬜):
+- [~] **Neutron Monitoring System (NMS)** (APRM thermal trip, startup fast trip, turbine bypass, 2-of-4 voting ✅; LPRM downscale/upscale and APRM averaging with rod block ✅, IRM trip groups ✅, SRM high-high with shorting links ✅ (`sim/safety/nms_monitors.gd`); not yet wired into the plant kernel; OPRM ⬜; IRM/SRM trip setpoints are TS values, assumed):
   - 4 SRMs (`SRM-LCRM-600A..D` cps, `SRM-LI-601A..D` period), 8 IRMs (ranges 1–10), 43 LPRM strings, APRMs (with thermal power calibration & flow-biased trip), OPRM oscillation detection
 
 ---
@@ -116,8 +116,8 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - [~] **H13-P603** (Reactor Core; candidate content from photos, ID not seen on a plate; HPCS/RHR not part of this board): Full Core Display, CRD controls, SRM/IRM/APRM meters & status tiles, Reactor Mode Switch, Manual SCRAM pushbuttons, RPS, Recirculation flow/pump controls
 - [~] **H13-P601** (ECCS & Containment; content from confirmed photos, `mcr/panels/panel_data.gd`). Contents from user-confirmed P601 photos, see `docs/panel_P601.md` (MSIV/RHR isolation, ADS 1, SRVs, MS-V-19/RHR-V-8/MS-V-67A, CMS-LR-3, CMS-TR-5, LPCS-P-1, RHR-P-2A). HPCS, RCIC and other RHR loops not photographed; layout partly known: HPCS, LPCS, RHR A/B/C, RCIC, ADS, Containment isolation & drywell/wetwell instrumentation
 - [~] **H13-P602** (Reactor Recirc, ASD and feedwater; FSAR-assigned, `mcr/panels/panel_data.gd`): RPV Level Control (FWLC), TDRFP A/B, RWCU, SLC, Main Steam / MSIVs / SRVs
-- [ ] **H13-P835** (Board Y, feedwater heater and MS preseparator drain level control; photos 8 and 9 in `references/`)
-- [ ] **Area radiation monitors, radwaste monitor, RWCU rack, reactor building drain sump timers, leak detection** (found in photos, not in the original plan)
+- [x] **H13-P835** (Board Y, feedwater heater and MS preseparator drain level control; photos 8 and 9 in `references/`)
+- [x] **Area radiation monitors, radwaste monitor, RWCU rack, reactor building drain sump timers, leak detection** (found in photos, not in the original plan)
 - [~] **Electrical Benchboards (`P800` series)** (FSAR-assigned Board C; `mcr/panels/panel_data.gd`): `BUS SM-7`, `BUS SM-8`, `BUS SM-85`, `DG-1`/`DG-2`/`DG-3`, Backup Power, Main Generator & Synchroscope, `ANN PANEL P800-C6`
 - [~] **Turbine & BOP Benchboards** (photo content in `UNASSIGNED-TURBINE-BOP`; panel IDs not seen): Main Turbine / EHC, Condensate & Booster Pumps, Circulating Water (`CW-P-1A/B/C`), Steam Evaporators, Main Condenser
 
@@ -169,3 +169,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - **2026-12-16 (OpenMC tuning)**: Rod absorber coefficients tuned to the OpenMC reduced-core total rod worth (23,070 pcm). Critical rod insertion moves to 0.610 with the assumed Xe/Sm. Scram: 10 % point matched; 50 % point and the tail are not. 589/589 tests pass.
 - **2026-12-16 (CRD scram)**: Table 3.1.4-1 found in Columbia TS Amendment 194 (ADAMS ML052730023) and used for the scram profile. Notch 00 extrapolated. The 10 % point of the kernel scram curve moved from 2.03 s to 2.25 s, so the earlier 10 % match was coincidental. 594/594 tests pass.
 - **2026-12-16 (ongoing)**: Scram tail: rod-worth shape scanned (no single shape fits), delayed-neutron set ruled out. Containment: FSAR 6.2 volume columns settled (drywell first), lumped pool heat-up added, coupled to SRV discharge. Switch click playback node added. 601/601 tests pass.
+- **2026-12-16 (NMS monitors and panels)**: `sim/safety/nms_monitors.gd` adds LPRM downscale 2 % and upscale 100 % (FSAR Table 7.6-3), APRM averaging over unbypassed in-range LPRMs with a rod block below the minimum, IRM group trips (startup and refuel only), and SRM high-high with shorting links. IRM and SRM setpoints are TS values and are assumed. The FSAR gives 43 strings of 4 detectors (172), but one figure label reads "171 LPRMS"; the model uses 172. Panel titles added to the shell; P835 and the radiation/RWCU/PPC groups are populated from photos, with placeholder positions. 633/633 tests pass.

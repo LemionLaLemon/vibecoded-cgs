@@ -87,6 +87,14 @@ func _build_panel(panel: Dictionary, layout: Dictionary) -> void:
 	body.name = String(panel["id"]).replace("-", "_")
 	add_child(body)
 
+	var title: Label3D = Label3D.new()
+	title.text = String(panel["id"])
+	title.font_size = 32
+	title.pixel_size = 0.004
+	title.position = base + Vector3(0.0, size.y + 0.12, size.z * 0.5 + 0.02)
+	title.name = "Title_%s" % String(panel["id"]).replace("-", "_")
+	add_child(title)
+
 	var comps: Array = panel["components"]
 	var rows: int = int(ceil(float(comps.size()) / float(GRID_COLS)))
 	var cell_w: float = size.x / float(GRID_COLS)

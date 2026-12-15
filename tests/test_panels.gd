@@ -34,3 +34,17 @@ func test_unassigned_groups_are_not_placed_as_h13_panels(t: Object) -> void:
 	for p: Dictionary in PanelData.PANELS:
 		if String(p["id"]).begins_with("UNASSIGNED-"):
 			t.check(p["confidence"] == "photo-only", "%s marked photo-only" % p["id"])
+
+
+func test_every_panel_has_a_shell_position(t: Object) -> void:
+	var room: ControlRoomShell = ControlRoomShell.new()
+	room.build()
+	for panel: Dictionary in PanelData.PANELS:
+		t.check(room.find_child("Title_%s" % String(panel["id"]).replace("-", "_"), true, false) != null, "title label for %s" % panel["id"])
+	room.free()
+
+
+func test_p835_has_confirmed_level_controllers(t: Object) -> void:
+	var p: Dictionary = PanelData.find("H13-P835")
+	t.check(not p.is_empty() and p["confidence"] == "confirmed", "P835 present and confirmed")
+	t.check(p["components"].size() >= 7, "P835 lists its level controllers")
