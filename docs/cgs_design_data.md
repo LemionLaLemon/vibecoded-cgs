@@ -156,3 +156,13 @@ No numeric rod worth, xenon worth, or samarium worth could be extracted from the
 Tested: each term lowers k∞, deeper insertion lowers it further, defaults are neutral, and the 1-D solver recovers the analytic k∞ with all terms active.
 
 Still not modeled: moderator temperature, the 764-bundle radial map, and the spatial rod-pattern coupling.
+
+### 8.4 Radial core model and nominal criticality (implemented: `sim/neutronics/core_radial_xy.gd`)
+
+- **Geometry:** 764 assemblies on a 31 × 31 grid at 6.00 in (15.24 cm) pitch. Equivalent diameter 187.1 in, consistent with 764 assemblies at 6.00 in pitch (FSAR 1.3).
+- **Approximation:** the assemblies are the 764 grid points nearest the centre. The FSAR loading map was not read, so the true outline is not reproduced.
+- **Active height:** 150 in (FSAR 1.3). Axial buckling 6.8e-5 /cm² is applied to the fuel removal.
+- **Result at the synthetic nominal state with no rods, Xe, or Sm:** keff = 1.19186 (converged, ~900 outer iterations; the dominance ratio is close to 1).
+- **Calibrated critical rod insertion:** average rod-in fraction 0.10010, with ASSUMED Xe = 0.5 and Sm = 0.3. The nominal radial core is critical at that point (keff 1.000 ± 2e-3), which is the physical requirement that a BWR be critical at rated power.
+- **Rod worth scale:** all rods in gives keff = 0.43. This follows from the assumed absorber coefficients (section 8.3) and is not checked against FSAR rod worth.
+- **Not modeled:** axial dependence, the actual rod pattern (185 cells), and moderator temperature.

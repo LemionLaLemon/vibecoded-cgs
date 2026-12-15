@@ -84,3 +84,16 @@ func test_twigl_2d_keff(t: Object) -> void:
 	var res: SolverResult = solver.solve()
 	t.check(res.converged, "TWIGL k-eigen converged")
 	t.check_near(res.keff, 0.9133, 1e-3, "TWIGL 2-D keff vs published 0.9133")
+
+
+## Radial 764-assembly XY core (synthetic library): nominal state is critical at the calibrated
+## rod insertion. Xe = 0.5 and Sm = 0.3 are assumed equilibrium values (docs/cgs_design_data.md 8.4).
+func test_radial_core_critical_at_nominal(t: Object) -> void:
+	var core: CoreRadialXY = CoreRadialXY.new()
+	var n: int = 0
+	for v: int in core.mask:
+		n += v
+	t.check(n == 764, "radial core has 764 assemblies")
+	var res: SolverResult = core.solve(BWRSyntheticXS.ALPHA_NOMINAL, BWRSyntheticXS.T0_K, 0.1000977, 0.5, 0.3, 0.0)
+	t.check(res.converged, "radial core k-eigen converged")
+	t.check_near(res.keff, 1.0, 2e-3, "nominal radial core is critical at calibrated rod insertion")
