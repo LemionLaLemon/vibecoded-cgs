@@ -49,7 +49,7 @@ Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusio
 - [ ] Verify against `ndiffusion` analytical & published benchmarks in `tests/test_neutronics.gd`:
   - Bare U-235 1-group sphere: **plan's `keff = 1.00000 ± 1e-5` is met at 40 cells** (analytic keff = 1 by construction; O(h²) error 3.0e-5 @20, 7.4e-6 @40). Resolved: compiled upstream `ndiffusion_driver` (scratch build) computes 1.00002959 for this case; the port gives 1.00002956 (matches to 3e-8). The driver's printed "Reference" column (1.00001244) is stale copy-paste from the slab case.
   - Upstream cross-check: all 10 driver cases (1-group slab/cylinder/sphere, 1 and 2 materials; 2-group no-scatter, downscatter, 2-material, subcritical) match the computed upstream keff to ≤3e-8 (`tests/test_neutronics.gd`).
-  - 2-group 1-D/2-D benchmarks (TWIGL transient & IAEA/Ringhals BWR benchmark)
+  - 2-group 1-D/2-D benchmarks: Ringhals-4 1-D slab ✅ (keff 1.0037 ± 5e-4), TWIGL 2-D steady keff ✅ (0.9133 ± 1e-3, `tests/test_benchmarks.gd`). TWIGL transient ⬜. IAEA stepped PWR ⬜ (needs an unstructured-mesh solver, not in the current plan).
   - Performance benchmark: confirm real-time step budget (< 8 ms/tick) in headless Godot
 
 ---
@@ -148,3 +148,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - **2026-12-16 (Phase 1, KEigenSolver2D)**: Ported structured XY/RZ k-eigenvalue solver with CG (default) and line-GS inner solvers. Cross-checked against the compiled upstream on 4 cases (XY/RZ × 1g/2g2m), all within 1e-8. Shared helpers: `tridiagonal_solver.gd`, `sweep_floor.gd`, `linalg.gd`. 61/61 headless tests pass.
 - **2026-12-16 (Phase 1, 1-D fixed-source and time-dependent)**: Ported `FixedSourceSolver1D` and `TimeDependentSolver1D` (with delayed neutrons and the Aitken accelerator). Cross-checked against the compiled upstream: fixed source 1g slab and 2g sphere downscatter to 1e-7; kinetics critical stays at 1 and the $0.50 step gives 1.8990090 (BE) and 1.8991404 (CN). Fixed a Materials aliasing bug in `copy()`. 76/76 headless tests pass.
 - **2026-12-16 (Phase 1, 2-D fixed-source and time-dependent)**: Refactored the 2-D stencil and CG into `structured_2d_operator.gd`, then ported `FixedSourceSolver2D` and `TimeDependentSolver2D`. Cross-checked against the compiled upstream (XY/RZ, 1g/2g2m, CG and GS, kinetics BE and CN). 96/96 headless tests pass.
+- **2026-12-16 (benchmarks)**: Added Ringhals-4 1-D and TWIGL 2-D published-benchmark tests (`tests/test_benchmarks.gd`); both pass at upstream tolerances. Suite: 102/102, ~30 s.
