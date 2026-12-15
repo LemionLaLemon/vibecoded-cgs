@@ -196,3 +196,7 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - Rated core flow 108.5 Mlb/hr (FSAR 15.0 Table 15.0-2, item 3). Jet pump ratio M = 2.36 / 2.41 / 2.39 (FSAR 15.0, item 21).
 - Drive flow ≈ 22.4 Mlb/hr at rated (derived from the core flow and M = 2.39), about 60,000 gpm on the total drive-flow meter (photo scale 0–110 x 1000 gpm).
 - Assumed (not FSAR): natural circulation at zero speed is 30 % of rated core flow; water density 740 kg/m³ at 7.1 MPa.
+
+### 13. Control rod scram (implemented: `sim/control/crd_scram.gd`)
+- FSAR 4.6 Tech Spec scram insertion row: positions 45, 39, 25, 5 with times 0.528, 0.866, 1.917, 3.437 s. The pairing is not clear from the text: the times fall as the position number rises. The model does not interpolate this table. It uses constant-speed travel to full insertion in 3.437 s (the largest tabulated time), which satisfies the plan's "< 7 s" limit.
+- Open item: confirm the table pairing against the original Tech Spec before using the time profile in transients.
