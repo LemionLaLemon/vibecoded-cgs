@@ -254,3 +254,9 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - `sim/malfunctions/ic_presets.gd`: IC-01 to IC-05. Only IC-05 uses FSAR values (3544 MWt, 1020 psig). Others are plan values with assumptions noted. IC-05 is tested as critical in the radial core model.
 - `sim/malfunctions/sim_clock.gd`: pause, 1x, 2x, 5x, 10x.
 - `sim/malfunctions/transient_catalog.gd`: 13 FSAR Chapter 15 events mapped to section numbers (§15.2.3 turbine trip, §15.2.4 MSIV closure, §15.2.7 loss of feedwater, §15.2.6 loss of AC power, §15.3.1 pump trip, §15.3.3 pump seizure, §15.4.9 rod drop, §15.4.2 rod withdrawal, §15.6.5 LOCA spectrum, §15.8 ATWS). Each section heading is checked against its file in tests.
+
+### 26. Plant kernel, first coupled transient (implemented: `sim/plant_kernel.gd`)
+- Point kinetics (six delayed-neutron groups with the FSAR-free β set used in the kinetics tests), reactivity from the synthetic library relative to the calibrated IC-05 state, control rod travel from `CrdScram`, RPS trips from `RpsLogic`, and the lumped RPV from `RpvLumped`.
+- Steady state at rated holds within 1 % over 3 s. A manual scram drops neutron power to under 1 % within 0.5 s and under 0.3 % by 3 s. Decay heat (Way-Wigner 0.066 t^-0.2, assumed) keeps thermal power above 2 % at 10 s.
+- Reactivity with all rods in is about -1.35 (k ≈ 0.43). It comes from the assumed absorber coefficients (section 8.3), so the scram magnitude is a placeholder, not a calibrated value.
+- Not modelled: spatial power shape, void distribution from the channel model, feedwater control, and the level trips (L3 trip is wired but not tested in a transient).
