@@ -1,0 +1,88 @@
+@tool
+class_name AnnunciatorBox
+extends Node3D
+## Annunciator window box (e.g. ANN PANEL P603-A8): black frame with rows x cols annunciator_tile
+## instances at 84 x 66 mm pitch, and the panel nameplate under the frame. Legends fill row by row.
+
+const TILE: PackedScene = preload("res://mcr/equipment/annunciator_tile/annunciator_tile.tscn")
+const PITCH: Vector2 = Vector2(0.084, 0.066)
+const BORDER: float = 0.022
+const DEPTH: float = 0.07
+
+@export var box_name: String = "ANN PANEL P603-A8":
+	set(v):
+		box_name = v
+		_build()
+@export var rows: int = 6:
+	set(v):
+		rows = v
+		_build()
+@export var cols: int = 7:
+	set(v):
+		cols = v
+		_build()
+@export var legends: PackedStringArray = PackedStringArray():
+	set(v):
+		legends = v
+		_build()
+
+
+func _ready() -> void:
+	_build()
+
+
+func size() -> Vector2:
+	return Vector2(cols * PITCH.x + 2 * BORDER, rows * PITCH.y + 2 * BORDER)
+
+
+func tile(i: int) -> AnnunciatorTile:
+	return get_node_or_null("Tiles/Tile_%d" % i)
+
+
+func _build() -> void:
+	if not is_inside_tree():
+		return
+	for n: String in ["Frame", "Tiles", "Nameplate"]:
+		var old: Node = get_node_or_null(n)
+		if old != null:
+			remove_child(old)
+			old.free()
+	var s: Vector2 = size()
+	var frame: MeshInstance3D = MeshInstance3D.new()
+	frame.name = "Frame"
+	var bm: BoxMesh = BoxMesh.new()
+	bm.size = Vector3(s.x, s.y, DEPTH)
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_color = Color(0.06, 0.06, 0.065)
+	mat.roughness = 0.6
+	bm.material = mat
+	frame.mesh = bm
+	frame.position = Vector3(0, 0, DEPTH * 0.5 - 0.004)
+	add_child(frame)
+	var tiles: Node3D = Node3D.new()
+	tiles.name = "Tiles"
+	add_child(tiles)
+	for r: int in range(rows):
+		for c: int in range(cols):
+			var i: int = r * cols + c
+			var t: AnnunciatorTile = TILE.instantiate()
+			t.name = "Tile_%d" % i
+			t.position = Vector3(-s.x * 0.5 + BORDER + (c + 0.5) * PITCH.x, s.y * 0.5 - BORDER - (r + 0.5) * PITCH.y, DEPTH - 0.004)
+			if i < legends.size():
+				t.legend = legends[i]
+			tiles.add_child(t)
+	var plate: Node3D = Node3D.new()
+	plate.name = "Nameplate"
+	add_child(plate)
+	var pm: MeshInstance3D = MeshInstance3D.new()
+	var pb: BoxMesh = BoxMesh.new()
+	pb.size = Vector3(0.11, 0.032, 0.002)
+	var pmat: StandardMaterial3D = StandardMaterial3D.new()
+	pmat.albedo_color = Color(0.93, 0.93, 0.9)
+	pb.material = pmat
+	pm.mesh = pb
+	plate.add_child(pm)
+	plate.position = Vector3(0, -s.y * 0.5 + 0.012, DEPTH - 0.002)
+	var cut: int = box_name.rfind(" ")
+	var plate_text: String = box_name if cut < 0 else box_name.substr(0, cut) + "\n" + box_name.substr(cut + 1)
+	Lens.legend(plate, plate_text, Vector3(0, 0, 0.0012), 0.10, 28, 0.0002, Color(0.06, 0.06, 0.06), 30)
