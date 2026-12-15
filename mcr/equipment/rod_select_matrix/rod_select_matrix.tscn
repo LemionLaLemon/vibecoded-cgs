@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://mcr/equipment/rod_select_matrix/rod_select_matrix.gd" id="1_script"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
-size = Vector3(0.56, 0.52, 0.012)
+size = Vector3(0.48, 0.46, 0.012)
 
 [node name="rod_select_matrix" type="Node3D"]
 script = ExtResource("1_script")

@@ -204,6 +204,18 @@ class Part:
         self.face(list(reversed(ra)), m)
         self.face(rb, m)
 
+    def loft(self, rings, m, cap_start=True, cap_end=True):
+        """Skin a list of closed rings (each a list of 3-D points, same count) with quads."""
+        vr = [[self.v(p) for p in ring] for ring in rings]
+        n = len(rings[0])
+        for a, b in zip(vr, vr[1:]):
+            for k in range(n):
+                self.face([a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]], m)
+        if cap_start:
+            self.face(list(reversed(vr[0])), m)
+        if cap_end:
+            self.face(vr[-1], m)
+
     def cylinder_band(self, x0, x1, y0, y1, z_base, bulge, cols, m):
         """Convex face curved about a vertical axis (edgewise meter drum scale). UV u across X, v up Y."""
         rows = []

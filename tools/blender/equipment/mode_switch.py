@@ -7,6 +7,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import eqlib as E  # noqa: E402
 
 E.reset()
+# Measured 68 mm escutcheon (homography fit to photo 08-34-28).
+E.set_xy_scale(0.85)
 black = E.material("Escutcheon_Black", "#121314", rough=0.45)
 chrome = E.material("Chrome", "#D9DBDD", metal=0.6, rough=0.2)
 brass = E.material("Brass", "#C59A3A", metal=0.9, rough=0.28)

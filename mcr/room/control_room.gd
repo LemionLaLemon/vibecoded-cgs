@@ -139,13 +139,17 @@ static func cabinet_frame(cab: Dictionary) -> Dictionary:
 static func view_pose(name: String) -> Dictionary:
 	var wide: bool = name.ends_with("_WIDE")
 	var close: bool = name.ends_with("_CLOSE")
-	var key: String = name.trim_suffix("_WIDE").trim_suffix("_CLOSE")
+	var photo: bool = name.ends_with("_PHOTO")
+	var key: String = name.trim_suffix("_WIDE").trim_suffix("_CLOSE").trim_suffix("_PHOTO")
 	var seg: Dictionary = _segment(key)
 	if seg.is_empty():
 		seg = _segment("H13-" + key)
 	if not seg.is_empty():
 		var fr: Dictionary = segment_frame(seg)
 		var mid: Vector3 = fr["a"] + fr["u"] * fr["length"] * 0.5
+		if photo:
+			# roughly the camera of photo 08-34-28: at the desk edge, eye ~1.85 m, looking down at the CRT insert
+			return {"stand": mid - fr["back"] * 0.12, "look": mid + fr["back"] * 0.75 + UP * 1.30, "eye": 1.85}
 		var dist: float = 3.6 if wide else (0.45 if close else 1.3)
 		return {"stand": mid - fr["back"] * dist, "look": mid + fr["back"] * 1.1 + UP * 1.45}
 	var mounts: Dictionary = layout()["mounts"]

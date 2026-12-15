@@ -3,8 +3,10 @@
 turns at both ends). Scale from the 144 mm DX1000 recorders on the board: 639 px/m in photo 08-34-31.
 
 Panel frame: origin on the floor under the middle of the desk front edge; X to the operator's right,
-Y up, Z towards the operator. Desk front 0.92 m with a rounded stainless nosing, desk 0.72 m deep
-rising to 1.085 m, vertical section 1.36 m tall leaning back 6 deg to 2.46 m. Ends are mitred at
+Y up, Z towards the operator. Desk front 0.92 m with a rounded stainless nosing, desk 0.63 m deep
+rising 6 deg to 1.01 m, vertical section 1.45 m tall leaning back 3 deg to 2.47 m. The camera of
+photo 08-34-28 was recovered from the DX1000 homography; the desk plane then comes from the rod
+select lattice (square 30.2 mm pitch, desk-to-face angle 99 deg). See mcr/panels/p603/p603.gd. Ends are mitred at
 22.5 deg so the board meets P602 and Board A at the floor-plan corners.
 
 Also modelled here (panel-specific, positions shared with mcr/panels/p603/p603.gd): the lower-front
@@ -29,18 +31,18 @@ MITRE = math.tan(math.radians(22.5))
 PROFILE = [
     (0.10, 0.00), (0.10, 0.10), (0.045, 0.10), (0.045, 0.80),
     (0.030, 0.83), (0.012, 0.86), (0.002, 0.885), (0.0, 0.905), (0.006, 0.925), (0.022, 0.938), (0.045, 0.944),
-    (0.07, 0.946), (0.79, 1.085),            # desk surface
-    (0.81, 1.100),                           # small step at the junction
-    (0.953, 2.460),                          # vertical face (6 deg lean)
-    (0.975, 2.485), (DEPTH, 2.485), (DEPTH, 0.0),
+    (0.07, 0.946), (0.697, 1.012),           # desk surface: 0.63 m deep, 6 deg (20.8 x 30.2 mm lattice pitches)
+    (0.712, 1.020),                          # small step at the junction
+    (0.788, 2.468),                          # vertical face, 1.45 m, 3 deg lean (desk-to-face angle 99 deg)
+    (0.80, 2.49), (DEPTH, 2.49), (DEPTH, 0.0),
 ]
 MATS = ["kick", "kick", "lower", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel",
         "paint", "paint", "paint", "paint", "paint", "paint", None]
 
 DESK_FRONT = Vector((0.07, 0.946))
-DESK_BACK = Vector((0.79, 1.085))
-VERT_BASE = Vector((0.81, 1.100))
-VERT_TOP = Vector((0.953, 2.460))
+DESK_BACK = Vector((0.697, 1.012))
+VERT_BASE = Vector((0.712, 1.020))
+VERT_TOP = Vector((0.788, 2.468))
 
 E.reset()
 mats = {
@@ -120,11 +122,11 @@ p.build(bevel=0.003)
 
 # Panel inserts (same coordinates as p603.gd).
 p = E.Part("Inserts")
-plate_on(p, "vertical", -0.165, 0.17, 0.13, 0.385, 0.004, mats["insert"])          # CRT insert
-plate_on(p, "desk", -0.485, -0.335, 0.06, 0.56, 0.003, mats["strip"])            # STABILIZER VALVES strip
-plate_on(p, "desk", 0.28, 0.42, 0.06, 0.56, 0.003, mats["strip"])                # RDCS STATUS strip
-for cx in (-0.53, 0.52):
-    plate_on(p, "desk", cx - 0.10, cx + 0.10, 0.02, 0.11, 0.002, mats["pink"])  # manual scram plates
+plate_on(p, "vertical", -0.165, 0.185, 0.21, 0.50, 0.004, mats["insert"])          # CRT insert
+plate_on(p, "desk", -0.44, -0.325, 0.10, 0.57, 0.003, mats["strip"])              # STABILIZER VALVES strip
+plate_on(p, "desk", 0.322, 0.432, 0.105, 0.575, 0.003, mats["strip"])             # RDCS STATUS strip
+for cx in (-0.60, 0.60):
+    plate_on(p, "desk", cx - 0.12, cx + 0.12, 0.045, 0.135, 0.002, mats["pink"])  # manual scram plates
 p.build(bevel=0.0015)
 
 out = os.path.join(E.ROOT, "mcr", "panels", "p603")

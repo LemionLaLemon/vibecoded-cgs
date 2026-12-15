@@ -2,11 +2,22 @@
 class_name PanelP603
 extends Node3D
 ## H13-P603 reactor control benchboard, built piece by piece from the photos:
-##   2026-05-01-08-34-31-968 (whole board; scale 639 px/m on the vertical from the 144 mm DX1000 fronts,
-##   cross-checked by the 162 mm SRM edgewise meters),
+##   2026-05-01-08-34-31-968 (whole board),
 ##   2026-05-01-08-34-28-786 (centre: CRT insert, APRM/RBM, rod select matrix),
 ##   2026-05-01-08-34-41-856 (right end: SBLC, RPV monitors, SDV, RFW control, ANN PANEL P603-A8),
 ##   2026-05-01-08-56-44-150 (SRM level/period edgewise meters), 2026-05-01-09-00-20-481 (full core display).
+## Positions are measured, not estimated by eye:
+##   * vertical face: a plane homography fitted to the two 144 mm DX1000 squares in photo 08-34-28
+##     (1.6 px rms) gives the CRT, APRM/RBM, DX1000, insert, mode switch and four-rod positions; those
+##     then serve as control points (3-10 mm residual) for a homography in photo 08-34-31 that gives
+##     the full core display, SRM, SBLC, RPV monitors and annunciators.
+##   * camera: the vertical-face homography of photo 08-34-28 was decomposed into focal length (1706 px
+##     on the 1600 px copy) and pose; main.gd --p603cam renders from it for photo overlays.
+##   * desk: with that camera, the rod select lattice was back-projected onto a desk plane; the plane
+##     angle (99 deg to the face) and position (outline line at the junction) that make the lattice
+##     square give a 30.2 mm pitch (6 mm residual). Desk depth 0.63 m = 20.8 pitches (photo 08-34-31).
+##   Items seen only in the wide photo 08-34-31 (SDV box edge, scram resets, CRD and RFW ends) carry
+##   its lens distortion and are good to about +-3 cm.
 ## Vertical positions are (x from the board centre, height h measured up the vertical face from the
 ## desk junction). Desk positions are (x, d measured from the desk junction towards the operator).
 ## Shell: p603_shell.blend from tools/blender/panels/p603_shell.py (same profile numbers as below).
@@ -18,9 +29,9 @@ const PANEL_ID: String = "H13-P603"
 
 # Profile points shared with tools/blender/panels/p603_shell.py (d back from the desk front, height y)
 const DESK_FRONT: Vector2 = Vector2(0.07, 0.946)
-const DESK_BACK: Vector2 = Vector2(0.79, 1.085)
-const VERT_BASE: Vector2 = Vector2(0.81, 1.100)
-const VERT_TOP: Vector2 = Vector2(0.953, 2.460)
+const DESK_BACK: Vector2 = Vector2(0.697, 1.012)
+const VERT_BASE: Vector2 = Vector2(0.712, 1.020)
+const VERT_TOP: Vector2 = Vector2(0.788, 2.468)
 
 const KIND_OF: Dictionary = {
 	"edgewise_meter": "meter", "dx1000": "screen", "numac_display": "screen", "crt_monitor": "screen",
@@ -161,226 +172,216 @@ func legend_strip(x: float, d0: float, d1: float, w: float, titles: Array) -> vo
 
 
 # ---------------------------------------------------------------- vertical section
-# Positions: x = (px - 744) / 639, h = (770 - py) / 639 in photo 08-34-31 (1600 px wide copy).
 
 func _vertical() -> void:
 	var v: Callable = vert_xf
-	# Full core display above the CRT insert (octagon bottom at h 0.39, ~0.82 m across).
-	put("full_core_display", vert_xf(0.0, 0.80), {"tag": "FULL CORE DISPLAY"}, "FullCoreDisplay")
-	plate("APRM CHANNELS 1 & 3\nAPRM-MON-ODA1", vert_xf(-0.36, 0.42), 0.085, 0.024)
-	plate("APRM CHANNELS 2 & 4\nAPRM-MON-ODA2", vert_xf(0.36, 0.42), 0.085, 0.024)
+	# Full core display: about 0.88 m across, bottom edge at h 0.51 (centre h 0.925).
+	put("full_core_display", vert_xf(0.0, 0.925), {"tag": "FULL CORE DISPLAY"}, "FullCoreDisplay")
+	plate("APRM CHANNELS 1 & 3\nAPRM-MON-ODA1", vert_xf(-0.32, 0.525), 0.085, 0.024)
+	plate("APRM CHANNELS 2 & 4\nAPRM-MON-ODA2", vert_xf(0.33, 0.52), 0.085, 0.024)
 
-	# CRT insert: lighter raised plate with the RWM CRT, bypass key switch and four rod display.
-	# insert plate is part of p603_shell.blend (Inserts)
-	put("crt_monitor", vert_xf(0.0, 0.29, 0.005), {"tag": "PPC-CRT-RWM"})
-	plate("PPC-CRT-RWM\nRMW OPERATORS CONSOLE", vert_xf(0.0, 0.18, 0.005), 0.10, 0.024)
-	put("key_lock_switch", vert_xf(-0.044, 0.145, 0.005), {"tag": "RWM BYPASS SWITCH", "positions": PackedStringArray(["NORMAL", "BYPASS"])})
-	plate("NORMAL BYPASS", vert_xf(-0.044, 0.172, 0.005), 0.05, 0.012)
-	plate("RWM\nBYPASS SWITCH", vert_xf(-0.044, 0.118, 0.005), 0.05, 0.018)
-	put("four_rod_display", vert_xf(0.061, 0.162, 0.005), {"tag": "FOUR ROD DISPLAY"})
-	plate("FOUR ROD DISPLAY", vert_xf(0.061, 0.115, 0.005), 0.06, 0.013)
-	put("mode_switch", vert_xf(-0.04, 0.055), {"tag": "REACTOR MODE", "position_index": 3})
-	plate("REACTOR MODE", vert_xf(-0.04, 0.105), 0.055, 0.013)
+	# CRT insert (raised plate in p603_shell.blend): RWM CRT, bypass key switch, four rod display.
+	put("crt_monitor", vert_xf(0.0, 0.396, 0.004), {"tag": "PPC-CRT-RWM"})
+	plate("PPC-CRT-RWM\nRMW OPERATORS CONSOLE", vert_xf(0.0, 0.275, 0.004), 0.10, 0.024)
+	put("key_lock_switch", vert_xf(-0.072, 0.249, 0.004), {"tag": "RWM BYPASS SWITCH", "positions": PackedStringArray(["NORMAL", "BYPASS"])})
+	plate("NORMAL BYPASS", vert_xf(-0.072, 0.278, 0.004), 0.05, 0.011)
+	plate("RWM\nBYPASS SWITCH", vert_xf(-0.072, 0.222, 0.004), 0.05, 0.017)
+	put("four_rod_display", vert_xf(0.066, 0.254, 0.004), {"tag": "FOUR ROD DISPLAY"})
+	plate("FOUR ROD DISPLAY", vert_xf(0.066, 0.218, 0.004), 0.06, 0.012)
+	put("mode_switch", vert_xf(-0.031, 0.129), {"tag": "REACTOR MODE", "position_index": 3})
+	plate("REACTOR MODE", vert_xf(-0.031, 0.18), 0.055, 0.012)
 
 	# NUMAC displays either side of the insert.
-	put("numac_display", vert_xf(-0.30, 0.29), {"tag": "APRM-MON-ODA1", "title": "AVERAGE POWER RANGE MONITOR", "channel_name": "APRM 1", "value": 101.3})
-	put("numac_display", vert_xf(0.30, 0.29), {"tag": "APRM-MON-ODA2", "title": "AVERAGE POWER RANGE MONITOR", "channel_name": "APRM 2", "value": 98.7})
-	put("numac_display", vert_xf(-0.28, 0.083), {"tag": "RBM-MON-ODA/A", "title": "ROD BLOCK MONITOR", "mode": "rbm", "channel_name": "RBM A", "value": 0.0})
-	put("numac_display", vert_xf(0.29, 0.083), {"tag": "RBM-MON-ODA/B", "title": "ROD BLOCK MONITOR", "mode": "rbm", "channel_name": "RBM B", "value": 0.0})
-	plate("RBM CHANNEL A\nRBM-MON-ODA/A", vert_xf(-0.38, 0.188), 0.07, 0.02)
-	plate("RBM CHANNEL B\nRBM-MON-ODA/B", vert_xf(0.40, 0.188), 0.07, 0.02)
+	put("numac_display", vert_xf(-0.318, 0.398), {"tag": "APRM-MON-ODA1", "title": "AVERAGE POWER RANGE MONITOR", "channel_name": "APRM 1", "value": 101.3})
+	put("numac_display", vert_xf(0.331, 0.394), {"tag": "APRM-MON-ODA2", "title": "AVERAGE POWER RANGE MONITOR", "channel_name": "APRM 2", "value": 98.7})
+	put("numac_display", vert_xf(-0.314, 0.147), {"tag": "RBM-MON-ODA/A", "title": "ROD BLOCK MONITOR", "mode": "rbm", "channel_name": "RBM A", "value": 0.0})
+	put("numac_display", vert_xf(0.326, 0.139), {"tag": "RBM-MON-ODA/B", "title": "ROD BLOCK MONITOR", "mode": "rbm", "channel_name": "RBM B", "value": 0.0})
+	plate("RBM CHANNEL A\nRBM-MON-ODA/A", vert_xf(-0.41, 0.257), 0.07, 0.02)
+	plate("RBM CHANNEL B\nRBM-MON-ODA/B", vert_xf(0.42, 0.25), 0.07, 0.02)
 
-	# DX1000 readouts (IRM/APRM/RBM monitors row and the SRM recorders above).
-	put("dx1000", vert_xf(-0.76, 0.21), {"channels": PackedStringArray(["APRM 1"]), "units": PackedStringArray(["%"]), "values": PackedFloat32Array([101.4]), "card_lines": PackedStringArray(["IRM A", "IRM E", "APRM 1", ""])})
-	put("dx1000", vert_xf(-0.55, 0.21), {"tag": "IRM-LR-603C", "channels": PackedStringArray(["APRM 3", "RBM A"]), "values": PackedFloat32Array([105.8, 0.0]), "card_lines": PackedStringArray(["IRM C", "IRM G", "APRM 3", "RBM A"])})
-	put("dx1000", vert_xf(0.56, 0.22), {"channels": PackedStringArray(["APRM 4", "RBM B"]), "values": PackedFloat32Array([101.6, 0.0]), "card_lines": PackedStringArray(["IRM B", "IRM F", "APRM 4", "RBM B"])})
-	put("dx1000", vert_xf(0.76, 0.22), {"channels": PackedStringArray(["APRM 2"]), "units": PackedStringArray(["%"]), "values": PackedFloat32Array([99.1]), "card_lines": PackedStringArray(["IRM D", "IRM H", "APRM 2", ""])})
-	plate("IRM/APRM/RBM MONITORS", vert_xf(-0.65, 0.025), 0.11, 0.015)
-	plate("IRM/APRM/RBM MONITORS", vert_xf(0.66, 0.025), 0.11, 0.015)
-	put("dx1000", vert_xf(-0.76, 0.57), {"channels": PackedStringArray(["SRM A", "SRM B"]), "units": PackedStringArray(["CPS", "CPS"]), "values": PackedFloat32Array([0.0, 0.0])})
-	put("dx1000", vert_xf(0.73, 0.56), {"channels": PackedStringArray(["SRM C", "SRM D"]), "units": PackedStringArray(["CPS", "CPS"]), "values": PackedFloat32Array([0.0, 0.0])})
+	# DX1000 readouts: IRM/APRM/RBM row (h 0.30) and the SRM recorders above.
+	put("dx1000", vert_xf(-0.827, 0.307), {"channels": PackedStringArray(["APRM 1"]), "units": PackedStringArray(["%"]), "values": PackedFloat32Array([101.4]), "card_lines": PackedStringArray(["IRM A", "IRM E", "APRM 1", ""])})
+	put("dx1000", vert_xf(-0.598, 0.301), {"tag": "IRM-LR-603C", "channels": PackedStringArray(["APRM 3", "RBM A"]), "values": PackedFloat32Array([104.9, 0.0]), "card_lines": PackedStringArray(["IRM C", "IRM G", "APRM 3", "RBM A"])})
+	put("dx1000", vert_xf(0.615, 0.299), {"channels": PackedStringArray(["APRM 4", "RBM B"]), "values": PackedFloat32Array([103.3, 0.0]), "card_lines": PackedStringArray(["IRM B", "IRM F", "APRM 4", "RBM B"])})
+	put("dx1000", vert_xf(0.819, 0.298), {"channels": PackedStringArray(["APRM 2"]), "units": PackedStringArray(["%"]), "values": PackedFloat32Array([98.2]), "card_lines": PackedStringArray(["IRM D", "IRM H", "APRM 2", ""])})
+	plate("IRM/APRM/RBM MONITORS", vert_xf(-0.72, 0.085), 0.11, 0.014)
+	plate("IRM/APRM/RBM MONITORS", vert_xf(0.72, 0.08), 0.11, 0.014)
+	put("dx1000", vert_xf(-0.776, 0.712), {"channels": PackedStringArray(["SRM A", "SRM B"]), "units": PackedStringArray(["CPS", "CPS"]), "values": PackedFloat32Array([0.0, 0.0])})
+	put("dx1000", vert_xf(0.740, 0.683), {"channels": PackedStringArray(["SRM C", "SRM D"]), "units": PackedStringArray(["CPS", "CPS"]), "values": PackedFloat32Array([0.0, 0.0])})
 
-	# SRM level (log CPS) and period edgewise pairs, A/B left and C/D right (photo 08-56-44).
+	# SRM level (log CPS) and period edgewise pairs (photo 08-56-44 for the faces).
 	var level: Dictionary = {"log_scale": true, "min_value": -1.0, "max_value": 6.0, "unit_text": "COUNTS PER SECOND", "value": 0.5}
 	var period: Dictionary = {"min_value": 0.0, "max_value": 100.0, "major_step": 20.0, "unit_text": "PERIOD SECONDS", "value": 100.0,
 		"bands": [Vector3(0, 15, 0), Vector3(15, 30, 1), Vector3(30, 60, 2)] as Array[Vector3]}
-	edgewise_pair(-0.56, 0.82, ["SRM-LCRM-600A", "SRM-LCRM-600B"], level, "A    B\nLEVEL")
-	edgewise_pair(-0.52, 0.58, ["SRM-LI-601A", "SRM-LI-601B"], period, "A    B\nPERIOD")
-	edgewise_pair(0.54, 0.81, ["SRM-LCRM-600C", "SRM-LCRM-600D"], level, "C    D\nLEVEL")
-	edgewise_pair(0.53, 0.58, ["SRM-LI-601C", "SRM-LI-601D"], period, "C    D\nPERIOD")
+	edgewise_pair(-0.549, 0.955, ["SRM-LCRM-600A", "SRM-LCRM-600B"], level, "A    B\nLEVEL")
+	edgewise_pair(-0.528, 0.720, ["SRM-LI-601A", "SRM-LI-601B"], period, "A    B\nPERIOD")
+	edgewise_pair(0.524, 0.933, ["SRM-LCRM-600C", "SRM-LCRM-600D"], level, "C    D\nLEVEL")
+	edgewise_pair(0.535, 0.702, ["SRM-LI-601C", "SRM-LI-601D"], period, "C    D\nPERIOD")
 	var srm_status: Array = ["UPSC TRIP", "UPSC TRIP", "PERIOD", "PERIOD", "DNSC BYPASS", "DNSC BYPASS"]
-	indicator_block(vert_xf(-0.71, 0.82), 2, 3, srm_status, "white")
-	plate("A   B\nSRM STATUS", vert_xf(-0.71, 0.745), 0.055, 0.02)
-	indicator_block(vert_xf(0.76, 0.81), 2, 3, srm_status, "white")
-	plate("C   D\nSRM STATUS", vert_xf(0.76, 0.735), 0.055, 0.02)
-	plate("SRM A/B MONITORS", vert_xf(-0.64, 0.945), 0.09, 0.014)
-	plate("SRM C/D MONITORS", vert_xf(0.62, 0.935), 0.09, 0.014)
+	indicator_block(vert_xf(-0.693, 0.961), 2, 3, srm_status, "white")
+	plate("A   B\nSRM STATUS", vert_xf(-0.693, 0.895), 0.055, 0.02)
+	indicator_block(vert_xf(0.742, 0.926), 2, 3, srm_status, "white")
+	plate("C   D\nSRM STATUS", vert_xf(0.742, 0.86), 0.055, 0.02)
+	plate("SRM A/B MONITORS", vert_xf(-0.63, 1.085), 0.09, 0.013)
+	plate("SRM C/D MONITORS", vert_xf(0.62, 1.055), 0.09, 0.013)
 
-	# Scram group / backup scram indicators at the top corners (4 white + 2 amber, photo 08-34-31).
-	for side: float in [-1.0, 1.0]:
-		var cx: float = -0.74 if side < 0 else 0.71
+	# Scram group solenoid lamps (4 white) and backup scram lamps (2 amber), top corners.
+	for c: Vector2 in [Vector2(-0.696, 1.213), Vector2(0.663, 1.185)]:
 		for k: int in range(4):
-			put("square_pilot_light", vert_xf(cx + (k - 1.5) * 0.032, 1.10), {"colour": "white", "lit": true})
-		put("square_pilot_light", vert_xf(cx - 0.017, 1.035), {"colour": "amber", "lit": false})
-		put("square_pilot_light", vert_xf(cx + 0.017, 1.035), {"colour": "amber", "lit": false})
-		plate("SCRAM GROUP SOLENOIDS", vert_xf(cx, 1.069), 0.10, 0.012)
-		plate("BACKUP SCRAM SYSTEM", vert_xf(cx, 1.005), 0.09, 0.012)
+			put("square_pilot_light", vert_xf(c.x + (k - 1.5) * 0.032, c.y), {"colour": "white", "lit": true})
+		put("square_pilot_light", vert_xf(c.x - 0.017, c.y - 0.065), {"colour": "amber", "lit": false})
+		put("square_pilot_light", vert_xf(c.x + 0.017, c.y - 0.065), {"colour": "amber", "lit": false})
+		plate("SCRAM GROUP SOLENOIDS", vert_xf(c.x, c.y - 0.031), 0.10, 0.011)
+		plate("BACKUP SCRAM SYSTEM", vert_xf(c.x, c.y - 0.095), 0.09, 0.011)
 
-	# Standby liquid control section (right).
-	outline(v, 0.80, 0.48, 1.15, 0.95)
-	plate("STANDBY LIQUID CONTROL", vert_xf(0.975, 0.91), 0.17, 0.022)
-	put("edgewise_meter", vert_xf(0.90, 0.73), {"unit_text": "PERCENT"})
+	# Standby liquid control section.
+	outline(v, 0.766, 0.586, 1.17, 1.057)
+	plate("STANDBY LIQUID CONTROL", vert_xf(0.968, 1.02), 0.16, 0.02)
+	put("edgewise_meter", vert_xf(0.888, 0.847), {"unit_text": "PERCENT"})
 	for k: int in range(2):
-		put("edgewise_meter", vert_xf(1.08 + (k - 0.5) * 0.047, 0.73), {"unit_text": "PSIG", "max_value": 1500.0, "major_step": 300.0})
+		put("edgewise_meter", vert_xf(1.072 + (k - 0.5) * 0.047, 0.845), {"unit_text": "PSIG", "max_value": 1500.0, "major_step": 300.0})
 	for k: int in range(3):
-		put("pilot_light", vert_xf(0.97, 0.78 - k * 0.05), {"colour": "green", "lit": true})
-		put("pilot_light", vert_xf(1.01, 0.78 - k * 0.05), {"colour": "red", "lit": false})
-	put("pilot_light", vert_xf(0.94, 0.58), {"colour": "green", "lit": true})
-	put("pilot_light", vert_xf(0.98, 0.58), {"colour": "red", "lit": false})
-	put("pilot_light", vert_xf(1.03, 0.58), {"colour": "green", "lit": true})
-	put("pilot_light", vert_xf(1.07, 0.58), {"colour": "red", "lit": false})
-	put("key_lock_switch", vert_xf(0.96, 0.52), {"positions": PackedStringArray(["OFF", "START"])})
-	put("key_lock_switch", vert_xf(1.06, 0.52), {"positions": PackedStringArray(["OFF", "START"])})
+		put("pilot_light", vert_xf(0.951, 0.90 - k * 0.05), {"colour": "green", "lit": true})
+		put("pilot_light", vert_xf(0.991, 0.90 - k * 0.05), {"colour": "red", "lit": false})
+	for k: int in range(2):
+		put("pilot_light", vert_xf(0.99 + k * 0.10, 0.695), {"colour": "green", "lit": true})
+		put("pilot_light", vert_xf(1.03 + k * 0.10, 0.695), {"colour": "red", "lit": false})
+		put("key_lock_switch", vert_xf(1.008 + k * 0.10, 0.630), {"positions": PackedStringArray(["OFF", "START"])})
 
-	# RPV monitors (red-outlined box, right end).
-	rect(v, 1.09, 0.36, 1.29, 0.83, Color(0.6, 0.12, 0.1), 0.0008)
-	rect(v, 1.10, 0.37, 1.28, 0.82, PAINT, 0.0012)
-	plate("RPV MONITORS", vert_xf(1.19, 0.80), 0.08, 0.013)
+	# RPV monitors (red-outlined box).
+	rect(v, 1.19, 0.455, 1.36, 0.932, Color(0.6, 0.12, 0.1), 0.0008)
+	rect(v, 1.20, 0.465, 1.35, 0.922, PAINT, 0.0012)
+	plate("RPV MONITORS", vert_xf(1.275, 0.90), 0.07, 0.012)
 	for k: int in range(3):
-		put("edgewise_meter", vert_xf(1.19 + (k - 1) * 0.047, 0.69), {"unit_text": "INCHES", "max_value": 60.0, "major_step": 10.0})
-	put("edgewise_meter", vert_xf(1.15, 0.46), {"unit_text": "PSIG", "max_value": 1200.0, "major_step": 200.0})
-	put("edgewise_meter", vert_xf(1.22, 0.46), {"unit_text": "PSIG", "max_value": 1200.0, "major_step": 200.0})
+		put("edgewise_meter", vert_xf(1.275 + (k - 1) * 0.047, 0.78), {"unit_text": "INCHES", "max_value": 60.0, "major_step": 10.0})
+	put("edgewise_meter", vert_xf(1.245, 0.565), {"unit_text": "PSIG", "max_value": 1200.0, "major_step": 200.0})
+	put("edgewise_meter", vert_xf(1.305, 0.565), {"unit_text": "PSIG", "max_value": 1200.0, "major_step": 200.0})
 
-	# RFW control system readouts (right of the IRM/APRM row).
-	put("dx1000", vert_xf(0.99, 0.22), {"channels": PackedStringArray(["TOTAL STEAM FLOW", "TOTAL FEED FLOW"]), "units": PackedStringArray(["MLB/HR", "MLB/HR"]), "values": PackedFloat32Array([14.73, 15.44]), "decimals": 2})
-	put("dx1000", vert_xf(1.18, 0.22), {"channels": PackedStringArray(["SPEED", "SPEED"]), "units": PackedStringArray(["RPM", "RPM"]), "values": PackedFloat32Array([39.61, 36.39]), "decimals": 2})
+	# RFW control system readouts.
+	put("dx1000", vert_xf(1.077, 0.300), {"channels": PackedStringArray(["TOTAL STEAM FLOW", "TOTAL FEED FLOW"]), "units": PackedStringArray(["MLB/HR", "MLB/HR"]), "values": PackedFloat32Array([14.73, 15.44]), "decimals": 2})
+	put("dx1000", vert_xf(1.282, 0.298), {"channels": PackedStringArray(["SPEED", "SPEED"]), "units": PackedStringArray(["RPM", "RPM"]), "values": PackedFloat32Array([39.61, 36.39]), "decimals": 2})
 
-	# Left end: bypass blocks and the APRM/IRM joystick switches.
-	indicator_block(vert_xf(-1.10, 0.88), 3, 2, [], "yellow")
-	indicator_block(vert_xf(-0.94, 0.88), 3, 2, [], "white")
-	for x: float in [-1.0, -0.80, 0.97]:
-		put("j_handle_switch", vert_xf(x, 0.39), {"scale": Vector3(0.6, 0.6, 0.6)})
-	put("pilot_light", vert_xf(-1.14, 0.13), {"colour": "green", "lit": true})
-	put("pilot_light", vert_xf(-1.10, 0.13), {"colour": "red", "lit": false})
-	put("pilot_light", vert_xf(-1.14, 0.09), {"colour": "green", "lit": true})
-	put("pilot_light", vert_xf(-1.10, 0.09), {"colour": "red", "lit": true})
-	plate("CRD SYSTEM", vert_xf(-1.12, 0.025), 0.08, 0.016)
-	plate("RFW CONTROL SYSTEM", vert_xf(1.15, 0.025), 0.10, 0.016)
+	# Left end: bypass blocks, APRM/IRM joystick switches, CRD lamps.
+	indicator_block(vert_xf(-1.20, 1.00), 3, 2, [], "yellow")
+	indicator_block(vert_xf(-1.03, 1.00), 3, 2, [], "white")
+	for c: Vector2 in [Vector2(-1.057, 0.521), Vector2(-0.847, 0.518), Vector2(1.021, 0.494)]:
+		put("j_handle_switch", vert_xf(c.x, c.y), {"scale": Vector3(0.6, 0.6, 0.6)})
+	put("pilot_light", vert_xf(-1.234, 0.21), {"colour": "green", "lit": true})
+	put("pilot_light", vert_xf(-1.194, 0.21), {"colour": "red", "lit": false})
+	put("pilot_light", vert_xf(-1.234, 0.17), {"colour": "green", "lit": true})
+	put("pilot_light", vert_xf(-1.194, 0.17), {"colour": "red", "lit": true})
+	plate("CRD SYSTEM", vert_xf(-1.21, 0.08), 0.08, 0.014)
+	plate("RFW CONTROL SYSTEM", vert_xf(1.22, 0.08), 0.10, 0.014)
 
-	# Annunciator boxes at the top corners, tilted forward (ANN PANEL P603-A8 right, photo 08-34-41).
-	var tilt: Basis = Basis(Vector3.RIGHT, deg_to_rad(-12.0))
-	var a8: Node3D = put("annunciator_box", vert_xf(1.27, 1.15), {"box_name": "ANN PANEL P603-A8", "rows": 6, "cols": 8, "legends": A8_LEGENDS})
-	a8.transform.basis = a8.transform.basis * tilt
-	var al: Node3D = put("annunciator_box", vert_xf(-1.27, 1.15), {"box_name": "ANN PANEL", "rows": 6, "cols": 8})
-	al.transform.basis = al.transform.basis * tilt
+	# Annunciator boxes, flat on the vertical face (nameplates centred under them, photo 08-34-31/41).
+	put("annunciator_box", vert_xf(1.13, 1.205), {"box_name": "ANN PANEL P603-A8", "rows": 6, "cols": 8, "legends": A8_LEGENDS})
+	put("annunciator_box", vert_xf(-1.03, 1.245), {"box_name": "ANN PANEL", "rows": 6, "cols": 8})
 
-	# Demarcation lines (photo 08-34-31).
-	outline(v, -0.44, 0.39, 0.43, 1.25)          # full core display area
-	outline(v, -0.84, 0.47, -0.44, 0.97)         # SRM A/B monitors
-	outline(v, 0.44, 0.48, 0.79, 0.96)           # SRM C/D monitors
-	outline(v, -1.05, 0.02, -0.44, 0.44)         # IRM/APRM/RBM monitors left
-	outline(v, 0.45, 0.02, 0.89, 0.44)           # IRM/APRM/RBM monitors right
+	# Demarcation lines.
+	outline(v, -0.46, 0.47, 0.46, 1.43)          # full core display area
+	outline(v, -0.807, 0.599, -0.452, 1.102)     # SRM A/B monitors
+	outline(v, 0.418, 0.591, 0.820, 1.072)       # SRM C/D monitors
+	outline(v, -1.093, 0.064, -0.489, 0.582)     # IRM/APRM/RBM monitors left
+	outline(v, 0.468, 0.047, 1.002, 0.561)       # IRM/APRM/RBM monitors right
 
 
 # ---------------------------------------------------------------- desk
-# Positions: x from the photo at the local desk scale (650 px/m at the junction, ~800 at the front),
-# d = depth from the junction (0 at y 785, 0.70 at the steel edge, y 1170) in photo 08-34-31.
+# (x, d) from the camera-matched desk plane of photo 08-34-28; ends from the wide photo (+-3 cm).
 
 func _desk() -> void:
 	var dk: Callable = desk_xf
-	# Rod select matrix and its outlined centre section.
-	put("rod_select_matrix", desk_xf(0.0, 0.30), {"tag": "ROD SELECT MATRIX", "selected": 92})
-	outline(dk, -0.56, 0.02, 0.56, 0.68)
-	plate("ROD SELECT", desk_xf(0.0, 0.66), 0.06, 0.016)
+	put("rod_select_matrix", desk_xf(0.0, 0.346), {"tag": "ROD SELECT MATRIX", "selected": 92})
+	outline(dk, -0.44, 0.012, 0.44, 0.615)
+	plate("ROD SELECT", desk_xf(0.0, 0.60), 0.06, 0.014)
+	put("pushbutton", desk_xf(-0.223, 0.538), {"colour": "grey"})
 
-	# Left strip: stabilizer valves, accumulator / rod selection, rod drift, rod motion overrides.
-	legend_strip(-0.41, 0.06, 0.56, 0.15, [["STABILIZER VALVES", 0.075], ["ROD DRIFT", 0.30], ["ROD MOTION OVERRIDES", 0.385]])
-	put("square_pushbutton", desk_xf(-0.45, 0.11), {"legend": "A VALVES SELECTED", "colour": "grey"})
-	put("square_pushbutton", desk_xf(-0.37, 0.11), {"legend": "B VALVES SELECTED", "colour": "white", "lit": true})
-	put("square_pushbutton", desk_xf(-0.45, 0.18), {"legend": "VALVE", "colour": "grey"})
-	put("square_pushbutton", desk_xf(-0.45, 0.25), {"legend": "ACCUMULATOR TROUBLE", "colour": "yellow"})
-	put("square_pushbutton", desk_xf(-0.37, 0.25), {"legend": "SELECT BLOCK", "colour": "yellow"})
-	put("guarded_pushbutton", desk_xf(-0.45, 0.34), {"legend": "", "colour": "yellow"})
-	put("square_pushbutton", desk_xf(-0.37, 0.34), {"legend": "", "colour": "yellow"})
-	put("square_pushbutton", desk_xf(-0.41, 0.43), {"legend": "CONTINUOUS WITHDRAW", "colour": "grey"})
-	put("square_pushbutton", desk_xf(-0.45, 0.51, -0.004), {"legend": "", "colour": "red", "scale": Vector3(1.4, 1.4, 1.2)})
-	put("guarded_pushbutton", desk_xf(-0.37, 0.51), {"legend": "CONTINUOUS", "colour": "yellow"})
-	plate("CONTINUOUS\nINSERT    WITHDRAW", desk_xf(-0.41, 0.585), 0.11, 0.026)
+	# Left strip (x -0.44..-0.325, d 0.10..0.57): stabilizer valves, accumulator/select, drift, overrides.
+	var lx: float = -0.383
+	legend_strip(lx, 0.10, 0.57, 0.115, [["STABILIZER VALVES", 0.118], ["ROD DRIFT", 0.32], ["ROD MOTION OVERRIDES", 0.405]])
+	put("square_pushbutton", desk_xf(lx - 0.028, 0.155), {"legend": "A VALVES SELECTED", "colour": "grey"})
+	put("square_pushbutton", desk_xf(lx + 0.028, 0.155), {"legend": "B VALVES SELECTED", "colour": "white", "lit": true})
+	put("square_pushbutton", desk_xf(lx - 0.028, 0.21), {"legend": "VALVE", "colour": "grey"})
+	put("square_pushbutton", desk_xf(lx - 0.028, 0.27), {"legend": "ACCUMULATOR TROUBLE", "colour": "yellow"})
+	put("square_pushbutton", desk_xf(lx + 0.028, 0.27), {"legend": "SELECT BLOCK", "colour": "yellow"})
+	put("guarded_pushbutton", desk_xf(lx - 0.026, 0.365), {"legend": "", "colour": "yellow"})
+	put("square_pushbutton", desk_xf(lx + 0.030, 0.365), {"legend": "", "colour": "yellow"})
+	put("square_pushbutton", desk_xf(lx, 0.45), {"legend": "CONTINUOUS WITHDRAW", "colour": "grey"})
+	put("square_pushbutton", desk_xf(lx - 0.028, 0.525, -0.003), {"legend": "", "colour": "red", "scale": Vector3(1.4, 1.4, 1.1)})
+	put("guarded_pushbutton", desk_xf(lx + 0.030, 0.525), {"legend": "CONTINUOUS", "colour": "yellow"})
+	plate("CONTINUOUS\nINSERT    WITHDRAW", desk_xf(lx, 0.595), 0.11, 0.026)
 
-	# Right strip: RDCS status, RPIS status, rod motion blocks, rod motion controls.
-	legend_strip(0.35, 0.06, 0.56, 0.14, [["RDCS STATUS", 0.075], ["RPIS STATUS", 0.15], ["ROD MOTION BLOCKS", 0.22], ["ROD MOTION CONTROLS", 0.295]])
-	put("square_pushbutton", desk_xf(0.315, 0.105), {"legend": "RDCS INOP", "colour": "yellow"})
-	put("square_pushbutton", desk_xf(0.385, 0.105), {"legend": "RDCS ACTIVITY CONTROL", "colour": "yellow"})
-	put("square_pushbutton", desk_xf(0.385, 0.18), {"legend": "RPIS INOP", "colour": "yellow"})
-	put("square_pushbutton", desk_xf(0.315, 0.255), {"legend": "INSERT BLOCK", "colour": "yellow"})
-	put("square_pushbutton", desk_xf(0.385, 0.255), {"legend": "WITHDRAW BLOCK", "colour": "yellow"})
-	put("square_pushbutton", desk_xf(0.385, 0.33), {"legend": "SETTLE", "colour": "grey"})
-	put("square_pushbutton", desk_xf(0.315, 0.42), {"legend": "INSERT", "colour": "grey"})
-	put("square_pushbutton", desk_xf(0.385, 0.42), {"legend": "WITHDRAW", "colour": "grey"})
-	put("guarded_pushbutton", desk_xf(0.315, 0.51), {"legend": "", "colour": "yellow"})
-	put("guarded_pushbutton", desk_xf(0.385, 0.51), {"legend": "", "colour": "yellow"})
-	plate("INSERT    WITHDRAW", desk_xf(0.35, 0.585), 0.10, 0.016)
+	# Right strip (x 0.322..0.432): RDCS status, RPIS status, rod motion blocks, rod motion controls.
+	var rx: float = 0.377
+	legend_strip(rx, 0.105, 0.575, 0.11, [["RDCS STATUS", 0.12], ["RPIS STATUS", 0.20], ["ROD MOTION BLOCKS", 0.275], ["ROD MOTION CONTROLS", 0.355]])
+	put("square_pushbutton", desk_xf(rx - 0.027, 0.155), {"legend": "RDCS INOP", "colour": "yellow"})
+	put("square_pushbutton", desk_xf(rx + 0.027, 0.155), {"legend": "RDCS ACTIVITY CONTROL", "colour": "yellow"})
+	put("square_pushbutton", desk_xf(rx + 0.027, 0.235), {"legend": "RPIS INOP", "colour": "yellow"})
+	put("square_pushbutton", desk_xf(rx - 0.027, 0.31), {"legend": "INSERT BLOCK", "colour": "yellow"})
+	put("square_pushbutton", desk_xf(rx + 0.027, 0.31), {"legend": "WITHDRAW BLOCK", "colour": "yellow"})
+	put("square_pushbutton", desk_xf(rx + 0.027, 0.395), {"legend": "SETTLE", "colour": "grey"})
+	put("square_pushbutton", desk_xf(rx - 0.027, 0.455), {"legend": "INSERT", "colour": "grey"})
+	put("square_pushbutton", desk_xf(rx + 0.027, 0.455), {"legend": "WITHDRAW", "colour": "grey"})
+	put("guarded_pushbutton", desk_xf(rx - 0.027, 0.525), {"legend": "", "colour": "yellow"})
+	put("guarded_pushbutton", desk_xf(rx + 0.027, 0.525), {"legend": "", "colour": "yellow"})
+	plate("INSERT   WITHDRAW", desk_xf(rx, 0.597), 0.11, 0.014)
 
-	# Manual scram: collared pushbuttons on pink plates (A1/B1 left, A2/B2 right).
+	# Manual scram: collared pushbuttons on the pink plates (in p603_shell.blend), bypass strips behind.
 	for side: float in [-1.0, 1.0]:
-		var cx: float = -0.53 if side < 0 else 0.52
-		# pink plate is part of p603_shell.blend (Inserts)
+		var cx: float = 0.60 * side
 		var names: Array = ["A1", "B1"] if side < 0 else ["A2", "B2"]
 		for k: int in range(2):
-			put("collared_pushbutton", desk_xf(cx + (k - 0.5) * 0.085, 0.065, 0.002), {"tag": "REACTOR SCRAM LOGIC " + names[k]})
-			plate("REACTOR SCRAM\nLOGIC " + names[k], desk_xf(cx + (k - 0.5) * 0.085, 0.03, 0.002), 0.07, 0.02)
-		plate("PUSH BOTH %s/%s TO SCRAM" % names, desk_xf(cx, 0.099, 0.002), 0.12, 0.014)
-		indicator_block(desk_xf(cx - 0.16 * side, 0.015), 6, 1, ["APRM 1", "APRM 3", "IRM", "", "", ""], "yellow")
+			put("collared_pushbutton", desk_xf(cx + (k - 0.5) * 0.10, 0.092, 0.002), {"tag": "REACTOR SCRAM LOGIC " + names[k]})
+			plate("REACTOR SCRAM\nLOGIC " + names[k], desk_xf(cx + (k - 0.5) * 0.10, 0.058, 0.002), 0.075, 0.02)
+		plate("PUSH BOTH %s/%s TO SCRAM" % names, desk_xf(cx, 0.127, 0.002), 0.13, 0.012)
+		indicator_block(desk_xf(0.57 * side, 0.02), 6, 1, ["APRM 1", "APRM 3", "IRM", "", "", ""], "yellow")
 
-	# IRM range select: upper pair red knobs, lower pair black knobs (photo 08-34-31).
+	# IRM range select: upper pairs red knobs (d 0.28), lower pairs black knobs (d 0.553).
 	var irm: Array = [
-		[-0.64, 0.26, "IRM CHANNEL A", "red"], [-0.52, 0.26, "IRM CHANNEL C", "red"],
-		[-0.73, 0.57, "IRM CHANNEL E", "black"], [-0.59, 0.57, "IRM CHANNEL G", "black"],
-		[0.50, 0.26, "IRM CHANNEL B", "red"], [0.63, 0.26, "IRM CHANNEL D", "red"],
-		[0.55, 0.57, "IRM CHANNEL F", "black"], [0.68, 0.57, "IRM CHANNEL H", "black"],
+		[-0.667, 0.28, "IRM CHANNEL A", "red"], [-0.548, 0.28, "IRM CHANNEL C", "red"],
+		[-0.685, 0.553, "IRM CHANNEL E", "black"], [-0.558, 0.553, "IRM CHANNEL G", "black"],
+		[0.544, 0.28, "IRM CHANNEL B", "red"], [0.667, 0.28, "IRM CHANNEL D", "red"],
+		[0.558, 0.553, "IRM CHANNEL F", "black"], [0.685, 0.553, "IRM CHANNEL H", "black"],
 	]
 	for it: Array in irm:
-		put("irm_range_switch", desk_xf(it[0], it[1], 0.0), {"tag": it[2], "knob_colour": it[3], "range_position": 6, "scale": Vector3(0.8, 0.8, 1.0)})
-		plate(it[2], desk_xf(it[0], it[1] - 0.085), 0.065, 0.015)
-		indicator_block(desk_xf(it[0], it[1] - 0.12), 1, 2, ["", "BYPASS"], "white")
-	outline(dk, -0.70, 0.13, -0.46, 0.36)
-	outline(dk, 0.44, 0.13, 0.69, 0.36)
-	plate("IRM RANGE SELECT", desk_xf(-0.58, 0.14), 0.10, 0.015)
-	plate("IRM RANGE SELECT", desk_xf(0.565, 0.14), 0.10, 0.015)
+		put("irm_range_switch", desk_xf(it[0], it[1]), {"tag": it[2], "knob_colour": it[3], "range_position": 6})
+		plate(it[2], desk_xf(it[0], it[1] - 0.10), 0.075, 0.015)
+		indicator_block(desk_xf(it[0], it[1] - 0.135), 1, 2, ["", "BYPASS"], "white")
+	outline(dk, -0.735, 0.16, -0.48, 0.39)
+	outline(dk, 0.48, 0.16, 0.735, 0.39)
+	plate("IRM RANGE SELECT", desk_xf(-0.607, 0.168), 0.10, 0.014)
+	plate("IRM RANGE SELECT", desk_xf(0.607, 0.168), 0.10, 0.014)
 
-	# SDV system section (right).
-	outline(dk, 0.62, 0.02, 0.97, 0.36)
-	plate("SDV SYSTEM", desk_xf(0.78, 0.045), 0.09, 0.02)
-	put("pushbutton", desk_xf(0.69, 0.10), {})
-	put("pushbutton", desk_xf(0.82, 0.10), {})
-	put("pilot_light", desk_xf(0.69, 0.16), {"colour": "green", "lit": true})
-	put("pilot_light", desk_xf(0.73, 0.155), {"colour": "red", "lit": false})
-	put("pilot_light", desk_xf(0.69, 0.205), {"colour": "green", "lit": true})
-	put("pilot_light", desk_xf(0.73, 0.20), {"colour": "red", "lit": false})
-	put("key_lock_switch", desk_xf(0.86, 0.18), {})
-	put("guarded_pushbutton", desk_xf(0.74, 0.29), {"colour": "amber"})
-	put("guarded_pushbutton", desk_xf(0.87, 0.29), {"colour": "amber"})
+	# SDV system (top-left corner measured; the rest from the wide photo, +-3 cm).
+	outline(dk, 0.70, 0.005, 1.00, 0.33)
+	plate("SDV SYSTEM", desk_xf(0.85, 0.03), 0.09, 0.018)
+	put("pushbutton", desk_xf(0.76, 0.085), {})
+	put("pushbutton", desk_xf(0.92, 0.085), {})
+	put("pilot_light", desk_xf(0.75, 0.15), {"colour": "green", "lit": true})
+	put("pilot_light", desk_xf(0.795, 0.145), {"colour": "red", "lit": false})
+	put("pilot_light", desk_xf(0.75, 0.19), {"colour": "green", "lit": true})
+	put("pilot_light", desk_xf(0.795, 0.185), {"colour": "red", "lit": false})
+	put("key_lock_switch", desk_xf(0.92, 0.17), {})
+	put("guarded_pushbutton", desk_xf(0.80, 0.275), {"colour": "amber"})
+	put("guarded_pushbutton", desk_xf(0.92, 0.275), {"colour": "amber"})
 
-	# Scram reset pushbuttons (right, front).
+	# Scram reset pushbuttons (right of the lower IRM pair).
 	for k: int in range(2):
-		var x: float = 0.84 + k * 0.10
+		var x: float = 0.82 + k * 0.08
 		var logic: String = ["LOGIC A1/B1", "LOGIC A2/B2"][k]
-		put("pushbutton", desk_xf(x, 0.56), {"tag": "REACTOR SCRAM RESET " + logic})
-		plate("RESET", desk_xf(x, 0.51), 0.06, 0.017)
-		plate("REACTOR SCRAM\n" + logic, desk_xf(x, 0.475), 0.065, 0.02)
+		put("pushbutton", desk_xf(x, 0.52), {"tag": "REACTOR SCRAM RESET " + logic})
+		plate("RESET", desk_xf(x, 0.48), 0.06, 0.016)
+		plate("REACTOR SCRAM\n" + logic, desk_xf(x, 0.45), 0.065, 0.019)
 
-	# CRD system (left end).
-	put("j_handle_switch", desk_xf(-0.87, 0.05), {})
-	indicator_block(desk_xf(-0.80, 0.19), 4, 6, [], "yellow")
-	put("j_handle_switch", desk_xf(-0.91, 0.33), {})
-	outline(dk, -1.20, 0.02, -0.76, 0.68)
-
-	# RFW control system (right end): level control J-handles, high-level seal-in resets.
-	outline(dk, 1.00, 0.02, 1.45, 0.68)
-	put("j_handle_switch", desk_xf(1.08, 0.52), {"tag": "REACTOR VESSEL LEVEL CONTROL"})
-	put("j_handle_switch", desk_xf(1.19, 0.52), {"tag": "REACTOR VESSEL LEVEL CONTROL"})
+	# CRD system (left end) and RFW control (right end), wide photo only.
+	outline(dk, -1.30, 0.005, -0.77, 0.615)
+	put("j_handle_switch", desk_xf(-0.88, 0.05), {})
+	indicator_block(desk_xf(-0.95, 0.17), 4, 6, [], "yellow")
+	put("j_handle_switch", desk_xf(-1.05, 0.33), {})
+	outline(dk, 1.04, 0.005, 1.40, 0.615)
+	put("j_handle_switch", desk_xf(1.11, 0.52), {"tag": "REACTOR VESSEL LEVEL CONTROL"})
+	put("j_handle_switch", desk_xf(1.22, 0.52), {"tag": "REACTOR VESSEL LEVEL CONTROL"})
 	for k: int in range(2):
-		var x: float = 1.28 + k * 0.09
+		var x: float = 1.29 + k * 0.07
 		put("square_pilot_light", desk_xf(x, 0.40), {"colour": "amber", "lit": false})
-		put("pushbutton", desk_xf(x, 0.50), {})
-		plate("RESET", desk_xf(x, 0.455), 0.05, 0.015)
+		put("pushbutton", desk_xf(x, 0.52), {})
+		plate("RESET", desk_xf(x, 0.48), 0.05, 0.014)

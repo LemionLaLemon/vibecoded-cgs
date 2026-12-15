@@ -8,8 +8,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import eqlib as E  # noqa: E402
 
 E.reset()
-# Sized against the DX1000 (photo 08-34-31): octagon ~0.82 m, modules on 23.5 mm pitch.
-E.set_xy_scale(0.6471)
+# Sized against the DX1000 (photo 08-34-31): octagon ~0.88 m (chord 0.87 m in the 08-34-28 fit), modules on 26.2 mm pitch.
+E.set_xy_scale(0.7215)
 black = E.material("Housing_Black", "#0D0D0F", rough=0.45)
 lens = E.material("Lens", "#DDDDDD", rough=0.25)
 p = E.Part("Housing")

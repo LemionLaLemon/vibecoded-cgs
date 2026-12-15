@@ -2,12 +2,12 @@
 class_name RodSelectMatrix
 extends Node3D
 ## Rod select pushbutton matrix on the P603 desk (photo 2026-05-01-08-34-28-786): one button per
-## control rod on the core lattice (34 x 32 mm pitch) plus NO ROD SEL at the lower left. Buttons are
+## control rod on the core lattice (30.2 mm pitch, camera-matched desk plane of photo 08-34-28) plus NO ROD SEL at the lower left. Buttons are
 ## rod_select_button.blend parts drawn with MultiMeshes; rod numbers are one overlay texture.
 ## The selected rod's lens is lit.
 
 const BUTTON_SCENE: String = "res://mcr/equipment/rod_select_button/rod_select_button.tscn"
-const PITCH: Vector2 = Vector2(0.034, 0.032)
+const PITCH: Vector2 = Vector2(0.0302, 0.0302)
 const PX: int = 64
 
 @export var tag: String = "ROD SELECT MATRIX"
@@ -42,7 +42,7 @@ func button_position(ij: Vector2i) -> Vector3:
 
 
 func no_rod_sel_position() -> Vector3:
-	return Vector3(-7.6 * PITCH.x, -5.2 * PITCH.y, 0.0)
+	return Vector3(-7.3 * PITCH.x, -4.2 * PITCH.y, 0.0)   # measured (-0.221, -0.127) m from the matrix centre
 
 
 func _colours() -> Array[Color]:
@@ -109,7 +109,7 @@ func _draw_legends(canvas: Control, cols: int, rows: int) -> void:
 		var cy: float = (rows * 0.5 - p.y / PITCH.y) * PX
 		var lines: Array = it[1]
 		for h: int in range(lines.size()):
-			var fs: int = 14 if lines.size() == 1 else 11
+			var fs: int = 15 if lines.size() == 1 else 11
 			var w: float = f.get_string_size(lines[h], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			var y: float = cy + 6 + (h - (lines.size() - 1) * 0.5) * 14
 			canvas.draw_string(f, Vector2(cx - w * 0.5, y), lines[h], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.04, 0.04, 0.04))

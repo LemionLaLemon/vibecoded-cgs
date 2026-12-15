@@ -30,7 +30,7 @@ func _apply() -> void:
 	if b == null:
 		return
 	Lens.apply(b.get_node_or_null(".") as MeshInstance3D, colour, lit, 0.8)
-	Lens.legend(b, legend, Vector3(0, 0, 0.0105), 0.032, 24, 0.00014, Color(0.06, 0.06, 0.06), 10)
+	Lens.legend(b, legend, Vector3(0, 0, 0.0105), 0.027, 24, 0.00014, Color(0.06, 0.06, 0.06), 10)
 
 
 func press() -> void:

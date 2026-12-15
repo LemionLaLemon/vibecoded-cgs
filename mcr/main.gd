@@ -26,9 +26,29 @@ func _ready() -> void:
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--screenshot="):
 			headless_shot = true
-	if headless_shot:
+	var panel_cam: PackedFloat64Array = PackedFloat64Array()
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--p603cam="):
+			# photo-match camera in P603 vertical-face coordinates (origin CRT centre):
+			# x, h, out, fwd x/y/z, up x/y/z, vertical fov (see docs/cgs_design_data.md section 40)
+			panel_cam = a.trim_prefix("--p603cam=").split_floats(",")
+	if headless_shot and panel_cam.size() == 10:
+		var p603: Node3D = room.find_child("H13_P603", true, false)
+		var crt_h: float = 0.396
+		var o: Transform3D = PanelP603.vert_xf(panel_cam[0], crt_h + panel_cam[1])
+		var pos_l: Vector3 = o.origin + o.basis.z * panel_cam[2]
+		var fwd_l: Vector3 = o.basis * Vector3(panel_cam[3], panel_cam[4], panel_cam[5])
+		var up_l: Vector3 = o.basis * Vector3(panel_cam[6], panel_cam[7], panel_cam[8])
+		var g: Transform3D = p603.global_transform if p603.is_inside_tree() else p603.transform
 		var cam: Camera3D = Camera3D.new()
-		cam.position = stand + Vector3(0.0, 1.6, 0.0)
+		cam.fov = panel_cam[9]
+		add_child(cam)
+		cam.look_at_from_position(g * pos_l, g * (pos_l + fwd_l), g.basis * up_l)
+		cam.current = true
+		_cam = cam
+	elif headless_shot:
+		var cam: Camera3D = Camera3D.new()
+		cam.position = stand + Vector3(0.0, float(pose.get("eye", 1.6)), 0.0)
 		add_child(cam)
 		cam.look_at(look)
 		cam.current = true
@@ -70,8 +90,21 @@ func _process(_delta: float) -> void:
 
 
 func _capture(path: String) -> void:
-	await RenderingServer.frame_post_draw
-	var img: Image = get_viewport().get_texture().get_image()
+	# Render the shot through a fixed 1600 x 1200 offscreen viewport so the image size and aspect do
+	# not depend on the window (needed for photo-match overlays).
+	var vp: SubViewport = SubViewport.new()
+	vp.size = Vector2i(1600, 1200)
+	vp.world_3d = get_viewport().world_3d
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(vp)
+	var cam: Camera3D = Camera3D.new()
+	cam.fov = _cam.fov
+	vp.add_child(cam)
+	cam.global_transform = _cam.global_transform
+	cam.current = true
+	for i: int in range(3):
+		await RenderingServer.frame_post_draw
+	var img: Image = vp.get_texture().get_image()
 	img.save_png(path)
 	print("SCREENSHOT saved: ", path)
 	get_tree().quit()

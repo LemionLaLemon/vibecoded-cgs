@@ -7,6 +7,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import eqlib as E  # noqa: E402
 
 E.reset()
+# Guarded buttons ~51 mm across the guard (fits the 110 mm legend strip).
+E.set_xy_scale(0.82)
 clear = E.material("Guard_Clear", "#D8E4E8", rough=0.05, alpha=0.35)
 base = E.material("Guard_Base", "#B9C3C6", rough=0.3, alpha=0.6)
 lens = E.material("Lens", "#E8C24A", rough=0.3)

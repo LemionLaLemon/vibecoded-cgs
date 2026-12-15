@@ -12,8 +12,8 @@ import eqlib as E  # noqa: E402
 
 W, H, D = 0.400, 0.270, 0.045
 E.reset()
-# Sized against the 144 mm DX1000 (photo 08-34-31): bezel 280 x 189 mm.
-E.set_xy_scale(0.7)
+# Measured 0.30 x 0.21 m bezel (homography fit to photo 08-34-28).
+E.set_xy_scale(0.75)
 beige = E.material("Bezel_Beige", "#CFC2A1", rough=0.6)
 inner = E.material("Bezel_Inner", "#8E8574", rough=0.6)
 screen = E.material("Screen", "#120A08", rough=0.08, emit=0.9)

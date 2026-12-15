@@ -7,6 +7,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import eqlib as E  # noqa: E402
 
 E.reset()
+# Rod select lattice pitch 30.2 mm (camera-matched desk plane, photo 08-34-28).
+E.set_xy_scale(1.0)
 black = E.material("Housing_Black", "#111214", rough=0.45)
 lens = E.material("Lens", "#EDEDE8", rough=0.3)
 p = E.Part("Housing")

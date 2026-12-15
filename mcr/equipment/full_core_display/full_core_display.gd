@@ -10,7 +10,7 @@ extends Node3D
 ## Modules are rod_display_cell.blend parts drawn with MultiMeshes; legends are one overlay texture.
 
 const CELL_SCENE: String = "res://mcr/equipment/rod_display_cell/rod_display_cell.tscn"
-const PITCH: float = 0.0235
+const PITCH: float = 0.0262
 const BORDER: float = 0.022
 const PX: int = 48   # legend texture pixels per module
 

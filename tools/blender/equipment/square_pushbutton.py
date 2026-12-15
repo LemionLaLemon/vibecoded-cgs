@@ -7,6 +7,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import eqlib as E  # noqa: E402
 
 E.reset()
+# Legend-strip buttons ~36 mm (strips 110 mm wide carry two columns).
+E.set_xy_scale(1.0)
 chrome = E.material("Bezel_Chrome", "#CBCED1", metal=0.85, rough=0.25)
 dark = E.material("Bezel_Inner", "#1A1A1A", rough=0.5)
 lens = E.material("Lens", "#E8C24A", rough=0.3)
