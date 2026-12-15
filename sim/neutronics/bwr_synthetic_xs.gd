@@ -86,3 +86,32 @@ static func k_inf(alpha: float, t_fuel_k: float) -> float:
 	var sa2: float = A2_REF * sqrt(t_fuel_k / T0_K)
 	var n2: float = n2_ref() * (1.0 - c_f() * alpha)
 	return (n1() + n2 * S12 / sa2) / sigma_r1()
+
+
+## ASSUMPTIONS for absorber/poison terms (no numeric values found in the FSAR text).
+## Each is a homogenized absorption added per unit of its state variable.
+const ROD_A1: float = 0.05         # per unit rod-in fraction, fast group (assumed)
+const ROD_A2: float = 0.40         # per unit rod-in fraction, thermal group (assumed)
+const XE_A2: float = 0.02          # per unit normalized Xe-135 (assumed)
+const SM_A2: float = 0.005         # per unit normalized Sm-149 (assumed)
+const BORON_A2: float = 0.001      # per unit normalized soluble boron (assumed)
+
+
+## Full state: rod_in in [0, 1] (0 = fully withdrawn), xe, sm, boron are normalized
+## concentrations (0 = absent). Defaults reproduce materials(alpha, T) exactly.
+static func materials_full(alpha: float, t_fuel_k: float, rod_in: float = 0.0,
+		xe: float = 0.0, sm: float = 0.0, boron: float = 0.0) -> Materials:
+	var m: Materials = materials(alpha, t_fuel_k)
+	m.removal[0] += ROD_A1 * rod_in
+	m.removal[1] += ROD_A2 * rod_in + (XE_A2 * xe + SM_A2 * sm + BORON_A2 * boron)
+	return m
+
+
+## Infinite-medium k for the full state, matching materials_full.
+static func k_inf_full(alpha: float, t_fuel_k: float, rod_in: float = 0.0,
+		xe: float = 0.0, sm: float = 0.0, boron: float = 0.0) -> float:
+	var sa2: float = A2_REF * sqrt(t_fuel_k / T0_K) + ROD_A2 * rod_in \
+		+ XE_A2 * xe + SM_A2 * sm + BORON_A2 * boron
+	var sr1: float = sigma_r1() + ROD_A1 * rod_in
+	var n2: float = n2_ref() * (1.0 - c_f() * alpha)
+	return (n1() + n2 * S12 / sa2) / sr1

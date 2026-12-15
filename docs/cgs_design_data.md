@@ -144,3 +144,15 @@ The §15.8 ATWS values (void −12.937 ¢/%, Doppler −0.31087 %/°F, Table 15.
 **Consequence of the targets with these structures:** fast fission N1 dominates k∞ (about 1.13 of 1.20), while the thermal share is about 0.067. The Doppler target fixes that split, so it is a feature of the calibration, not evidence about the real core.
 
 **Not yet modeled:** control rods (notch), Xe-135, Sm-149, soluble boron, moderator temperature, and the 764-bundle radial map. These are the next steps in Phase 1.
+
+### 8.3 Absorber and poison terms (assumed, implemented in `bwr_synthetic_xs.gd`)
+
+No numeric rod worth, xenon worth, or samarium worth could be extracted from the FSAR text, so these are assumptions:
+- Control rod: ROD_A1 = 0.05, ROD_A2 = 0.40 per unit rod-in fraction
+- Xenon-135: XE_A2 = 0.02 per unit normalized concentration
+- Samarium-149: SM_A2 = 0.005 per unit normalized concentration
+- Soluble boron: BORON_A2 = 0.001 per unit normalized concentration
+
+Tested: each term lowers k∞, deeper insertion lowers it further, defaults are neutral, and the 1-D solver recovers the analytic k∞ with all terms active.
+
+Still not modeled: moderator temperature, the 764-bundle radial map, and the spatial rod-pattern coupling.

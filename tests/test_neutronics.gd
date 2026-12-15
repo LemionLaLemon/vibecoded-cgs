@@ -396,3 +396,23 @@ func test_synthetic_bwr_xs_calibration(t: Object) -> void:
 	var res: SolverResult = solver.solve()
 	t.check(res.converged, "reflective slab k-eigen converged")
 	t.check_near(res.keff, k0, 1e-7, "reflective slab solver recovers analytic k_inf")
+
+
+## Absorber/poison terms: defaults are neutral, and each term reduces k_inf as expected.
+func test_synthetic_absorbers_monotone(t: Object) -> void:
+	var a: float = BWRSyntheticXS.ALPHA_NOMINAL
+	var T: float = BWRSyntheticXS.T0_K
+	var k0: float = BWRSyntheticXS.k_inf_full(a, T)
+	t.check_near(k0, BWRSyntheticXS.k_inf(a, T), 1e-12, "full-state k equals base k with no absorbers")
+	t.check(BWRSyntheticXS.k_inf_full(a, T, 0.5) < k0, "control rod insertion reduces k")
+	t.check(BWRSyntheticXS.k_inf_full(a, T, 1.0) < BWRSyntheticXS.k_inf_full(a, T, 0.5), "deeper insertion reduces k further")
+	t.check(BWRSyntheticXS.k_inf_full(a, T, 0.0, 1.0) < k0, "xenon reduces k")
+	t.check(BWRSyntheticXS.k_inf_full(a, T, 0.0, 0.0, 1.0) < k0, "samarium reduces k")
+	t.check(BWRSyntheticXS.k_inf_full(a, T, 0.0, 0.0, 0.0, 100.0) < k0, "soluble boron reduces k")
+	# The solver must agree with the analytic full-state value.
+	var m: Materials = BWRSyntheticXS.materials_full(a, T, 0.5, 1.0, 0.5, 10.0)
+	var n: int = 40
+	var solver: KEigenSolver1D = KEigenSolver1D.new(m, _zero(n), _linspace(0.0, 100.0, n + 1),
+		KEigenSolver1D.Geometry.SLAB, _bcs(BoundaryCondition.new(0.0, 1.0), 2), 1e-10, 2000, 1000)
+	var res: SolverResult = solver.solve()
+	t.check_near(res.keff, BWRSyntheticXS.k_inf_full(a, T, 0.5, 1.0, 0.5, 10.0), 1e-7, "full-state reflective slab recovers analytic k_inf")
