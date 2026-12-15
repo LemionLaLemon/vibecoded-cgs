@@ -4,7 +4,7 @@ extends RefCounted
 
 func test_every_panel_has_id_and_source(t: Object) -> void:
 	for p: Dictionary in PanelData.PANELS:
-		t.check(String(p["id"]).begins_with("H13-P"), "panel id format for %s" % p["id"])
+		t.check(String(p["id"]).begins_with("H13-P") or String(p["id"]).begins_with("UNASSIGNED-"), "panel id format for %s" % p["id"])
 		t.check(String(p["source"]).length() > 0, "panel %s has a source" % p["id"])
 
 
@@ -28,3 +28,9 @@ func test_p601_matches_user_confirmed_inventory(t: Object) -> void:
 	t.check(p601["confidence"] == "confirmed", "P601 confirmed by user")
 	t.check(p601["components"].size() >= 15, "P601 has its photographed components")
 	t.check(PanelData.find("NOT-A-PANEL").is_empty(), "unknown panel not invented")
+
+
+func test_unassigned_groups_are_not_placed_as_h13_panels(t: Object) -> void:
+	for p: Dictionary in PanelData.PANELS:
+		if String(p["id"]).begins_with("UNASSIGNED-"):
+			t.check(p["confidence"] == "photo-only", "%s marked photo-only" % p["id"])

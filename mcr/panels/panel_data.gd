@@ -114,6 +114,58 @@ const PANELS: Array = [
 			{"tag": "HD-LIC-2A", "kind": "screen", "label": "Level controller"},
 		],
 	},
+	{
+		"id": "UNASSIGNED-TURBINE-BOP", "title": "Turbine, condenser and BOP (panel ID not seen)", "confidence": "photo-only",
+		"source": "photos 08-29-44, 08-30-27, 08-57-37, 09-09-45, 09-10-34, 09-10-36, 09-19-08/11/29/48/56, 09-21-24 (DEH-MON-2, DEH-MON-3, TURBINE STATUS DISPLAY)",
+		"components": [
+			{"tag": "CONDENSER VACUUM CONTROL", "kind": "screen", "label": "Condenser vacuum control mimic"},
+			{"tag": "AR-EX-1A", "kind": "switch", "label": "Gland steam condenser exhauster A"},
+			{"tag": "AR-EX-1B", "kind": "switch", "label": "Gland steam condenser exhauster B"},
+			{"tag": "AR-V-12A", "kind": "switch", "label": "Mechanical vacuum pump A discharge"},
+			{"tag": "AR-V-12B", "kind": "switch", "label": "Mechanical vacuum pump B discharge"},
+			{"tag": "DEH-MON-2", "kind": "screen", "label": "Turbine digital EH control display"},
+			{"tag": "DEH-MON-3", "kind": "screen", "label": "Turbine valve status display"},
+			{"tag": "TURBINE STATUS DISPLAY", "kind": "screen", "label": "Plant HMI screen"},
+			{"tag": "SEAL STEAM EVAP", "kind": "switch", "label": "Seal steam evaporator"},
+			{"tag": "STEAM EVAPORATORS", "kind": "switch", "label": "Steam evaporators"},
+			{"tag": "OFF GAS SYSTEM", "kind": "screen", "label": "Off gas mimic (yellow piping)"},
+			{"tag": "GENERATOR MONITOR", "kind": "recorder", "label": "Generator monitor recorders"},
+			{"tag": "CMS-TR-5", "kind": "recorder", "label": "Recorder photographed on turbine side (also on P601)"},
+		],
+	},
+	{
+		"id": "UNASSIGNED-RADIATION-MONITORS", "title": "Area and process radiation monitors (panel ID not seen)", "confidence": "photo-only",
+		"source": "photos 09-28-30, 09-29-21, 09-29-42, 09-29-47, 10-01-03, 10-01-06, 10-01-15, 10-01-18",
+		"components": [
+			{"tag": "ARM-E/S-603A", "kind": "screen", "label": "Area radiation monitor modules, channels 1-10"},
+			{"tag": "ARM-E/S-603B", "kind": "screen", "label": "Area radiation monitor modules, channels 11-20"},
+			{"tag": "ARM-E/S-603C", "kind": "screen", "label": "Area radiation monitor modules, channels 21-30"},
+			{"tag": "ARM-RIS-9", "kind": "screen", "label": "RHR pump A room, reactor building 422 ft"},
+			{"tag": "ARM-RIS-10", "kind": "screen", "label": "RHR pump B room, reactor building 422 ft"},
+			{"tag": "ARM-RIS-11", "kind": "screen", "label": "RHR pump C room, reactor building 422 ft"},
+			{"tag": "ARM-RIS-12", "kind": "screen", "label": "RCIC pump room, reactor building 422 ft"},
+			{"tag": "ARM-RIS-13", "kind": "screen", "label": "HPCS pump room, reactor building 422 ft"},
+			{"tag": "FDR-RIS-606", "kind": "meter", "label": "Radwaste effluent radiation monitor"},
+			{"tag": "D21-S004", "kind": "screen", "label": "Area radiation monitor, DIV-A, channel CH-19"},
+		],
+	},
+	{
+		"id": "UNASSIGNED-RWCU-DRAIN-LEAKAGE", "title": "RWCU, reactor building drain sump and leakage monitoring (panel ID not seen)", "confidence": "photo-only",
+		"source": "photos 10-01-03, 10-01-06, 10-01-15, 10-01-18",
+		"components": [
+			{"tag": "RWCU", "kind": "screen", "label": "Bailey module rack, RWCU plate"},
+			{"tag": "REACTOR BUILDING EQUIPMENT DRAIN SUMP FLOW", "kind": "screen", "label": "Timers (Eagle Signal, Cycl-Flex)"},
+			{"tag": "LEAK DETECTION MONITOR", "kind": "screen", "label": "Leak detection monitor (photo 10-01-03)"},
+		],
+	},
+	{
+		"id": "UNASSIGNED-PPC-OPS", "title": "Operator workstations and process computer screens (panel ID not seen)", "confidence": "photo-only",
+		"source": "photos 08-45-09, 08-45-13, 08-57-37, 09-00-20",
+		"components": [
+			{"tag": "TDASV.rdox", "kind": "screen", "label": "Rod worth workstation screen"},
+			{"tag": "PPC SOFT OVERLAY", "kind": "screen", "label": "Plant overview (partial read)"},
+		],
+	},
 ]
 
 

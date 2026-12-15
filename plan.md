@@ -113,13 +113,13 @@ Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusio
 
 ## Phase 5: Panel-by-Panel Control Room Population (`mcr/panels/`)
 Build each panel directly from `docs/reference_index.md` + `references/` photos + FSAR Ch. 7/8/10:
-- [ ] **H13-P603** (Reactor Core): Full Core Display, CRD controls, SRM/IRM/APRM meters & status tiles, Reactor Mode Switch, Manual SCRAM pushbuttons, RPS, Recirculation flow/pump controls
-- [ ] **H13-P601** (ECCS & Containment). Contents from user-confirmed P601 photos, see `docs/panel_P601.md` (MSIV/RHR isolation, ADS 1, SRVs, MS-V-19/RHR-V-8/MS-V-67A, CMS-LR-3, CMS-TR-5, LPCS-P-1, RHR-P-2A). HPCS, RCIC and other RHR loops not photographed; layout partly known: HPCS, LPCS, RHR A/B/C, RCIC, ADS, Containment isolation & drywell/wetwell instrumentation
-- [ ] **H13-P602** (Reactor Aux & Feedwater): RPV Level Control (FWLC), TDRFP A/B, RWCU, SLC, Main Steam / MSIVs / SRVs
+- [~] **H13-P603** (Reactor Core; candidate content from photos, ID not seen on a plate; HPCS/RHR not part of this board): Full Core Display, CRD controls, SRM/IRM/APRM meters & status tiles, Reactor Mode Switch, Manual SCRAM pushbuttons, RPS, Recirculation flow/pump controls
+- [~] **H13-P601** (ECCS & Containment; content from confirmed photos, `mcr/panels/panel_data.gd`). Contents from user-confirmed P601 photos, see `docs/panel_P601.md` (MSIV/RHR isolation, ADS 1, SRVs, MS-V-19/RHR-V-8/MS-V-67A, CMS-LR-3, CMS-TR-5, LPCS-P-1, RHR-P-2A). HPCS, RCIC and other RHR loops not photographed; layout partly known: HPCS, LPCS, RHR A/B/C, RCIC, ADS, Containment isolation & drywell/wetwell instrumentation
+- [~] **H13-P602** (Reactor Recirc, ASD and feedwater; FSAR-assigned, `mcr/panels/panel_data.gd`): RPV Level Control (FWLC), TDRFP A/B, RWCU, SLC, Main Steam / MSIVs / SRVs
 - [ ] **H13-P835** (Board Y, feedwater heater and MS preseparator drain level control; photos 8 and 9 in `references/`)
 - [ ] **Area radiation monitors, radwaste monitor, RWCU rack, reactor building drain sump timers, leak detection** (found in photos, not in the original plan)
-- [ ] **Electrical Benchboards (`P800` series)**: `BUS SM-7`, `BUS SM-8`, `BUS SM-85`, `DG-1`/`DG-2`/`DG-3`, Backup Power, Main Generator & Synchroscope, `ANN PANEL P800-C6`
-- [ ] **Turbine & BOP Benchboards**: Main Turbine / EHC, Condensate & Booster Pumps, Circulating Water (`CW-P-1A/B/C`), Steam Evaporators, Main Condenser
+- [~] **Electrical Benchboards (`P800` series)** (FSAR-assigned Board C; `mcr/panels/panel_data.gd`): `BUS SM-7`, `BUS SM-8`, `BUS SM-85`, `DG-1`/`DG-2`/`DG-3`, Backup Power, Main Generator & Synchroscope, `ANN PANEL P800-C6`
+- [~] **Turbine & BOP Benchboards** (photo content in `UNASSIGNED-TURBINE-BOP`; panel IDs not seen): Main Turbine / EHC, Condensate & Booster Pumps, Circulating Water (`CW-P-1A/B/C`), Steam Evaporators, Main Condenser
 
 ---
 
@@ -162,3 +162,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - **2026-12-16 (Phase 4 M4 report)**: Phase 4 logic built and tested headless (player, components, FCD rod matrix, tag registry, shell, click audio). 204/204 tests pass. Visual geometry, lighting, and in-engine playback are not verified; headless Godot cannot render.
 - **2026-12-16 (Phase 2 and 3 completed in order)**: Phase 2 items modelled (fuel, boiling channel, RPV, recirc, CRD scram, NMS); Phase 3 items modelled (RPS, ECCS initiation, mode switch, bus undervoltage, BOP basics, annunciator logic). Containment and several setpoints remain open. Phase 4 items coded: tile, meter, switch, lamp, FCD, tag tooltip, player, camera focus, recorder, shell, click sound. Visual checks not possible headless. 263/263 tests pass.
 - **2026-12-16 (Phase 4 visual + Phase 5 start)**: main scene is the project entry point. Xvfb render check done: `docs/visual/mcr_populated_p602.png`. Phase 5 panel data written (`mcr/panels/panel_data.gd`) for P601 (user-confirmed), P602 and P800 (FSAR-assigned), P603 (candidate), P835 (plate seen). Turbine/BOP boards and radiation monitors not yet placed. 432 headless checks pass.
+- **2026-12-16 (Phase 5 populated)**: Panel data covers P601, P602, P800, P603 (candidate), P835, and photo-only groups for turbine/BOP, radiation monitors, RWCU/drain, and workstations. Placement in the shell is done for H13 panels. 500/500 checks pass.
