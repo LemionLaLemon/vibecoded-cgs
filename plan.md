@@ -114,7 +114,7 @@ Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusio
 ## Phase 5: Panel-by-Panel Control Room Population (`mcr/panels/`)
 Build each panel directly from `docs/reference_index.md` + `references/` photos + FSAR Ch. 7/8/10:
 - [ ] **H13-P603** (Reactor Core): Full Core Display, CRD controls, SRM/IRM/APRM meters & status tiles, Reactor Mode Switch, Manual SCRAM pushbuttons, RPS, Recirculation flow/pump controls
-- [ ] **H13-P601** (ECCS & Containment; BLOCKED on layout: no photo, and the FSAR text only calls it a 4,000 lb benchboard in §3.10; figure labels don't name it. Needs photos or a layout source before modelling): HPCS, LPCS, RHR A/B/C, RCIC, ADS, Containment isolation & drywell/wetwell instrumentation
+- [ ] **H13-P601** (ECCS & Containment). Contents from user-confirmed P601 photos, see `docs/panel_P601.md` (MSIV/RHR isolation, ADS 1, SRVs, MS-V-19/RHR-V-8/MS-V-67A, CMS-LR-3, CMS-TR-5, LPCS-P-1, RHR-P-2A). HPCS, RCIC and other RHR loops not photographed; layout partly known: HPCS, LPCS, RHR A/B/C, RCIC, ADS, Containment isolation & drywell/wetwell instrumentation
 - [ ] **H13-P602** (Reactor Aux & Feedwater): RPV Level Control (FWLC), TDRFP A/B, RWCU, SLC, Main Steam / MSIVs / SRVs
 - [ ] **H13-P835** (Board Y, feedwater heater and MS preseparator drain level control; photos 8 and 9 in `references/`)
 - [ ] **Area radiation monitors, radwaste monitor, RWCU rack, reactor building drain sump timers, leak detection** (found in photos, not in the original plan)
@@ -157,3 +157,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - **2026-12-16 (fuel)**: Fuel rod radial conduction (UO2 pellet, gap, Zircaloy clad, coolant film) with legacy 8x8 dimensions, since GNF2 rod data is not in the FSAR. Energy balance and plausibility tests only. 160/160 tests pass.
 - **2026-12-16 (Phase 4 input)**: 40 reference photos catalogued by five subagents into `docs/reference_index.md` (raw in `docs/reference_catalog/`). Found panels and systems not in the plan (radiation monitors, RWCU, drain sump, leak detection, DEH, Moore controllers); recorded for Phase 5. P601 photo missing.
 - **2026-12-16 (P601 check)**: FSAR text and figure labels give no P601 layout. Only a 4,000 lb benchboard weight in §3.10. Gap recorded; the P601 panel stays blocked until photos or a layout source arrive. Added H13-P835 and the newly found monitor panels to Phase 5.
+- **2026-12-16 (P601)**: User confirmed the ECCS/ADS/containment photos are P601. Inventory in `docs/panel_P601.md`. Web search for a public P601 layout found nothing usable, so none was used.
