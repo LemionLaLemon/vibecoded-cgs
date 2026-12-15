@@ -22,7 +22,7 @@
   - RPS / PCIS / ECCS trip & actuation setpoints (Ch. 7.2, 7.3)
   - Electrical bus topology (`SM-7`, `SM-8`, `SM-85`, `DG-1`/`DG-2`/`DG-3`, DC buses) (Ch. 8.2, 8.3)
   - Turbine-generator, feedwater, condensate, and circulating water ratings (Ch. 10)
-- [ ] Catalog `/home/lemion/Documents/egs/references/` into `docs/reference_index.md` (mapping all 40 images to CGS panel IDs, systems, and visible component tags)
+- [x] Catalog `/home/lemion/Documents/egs/references/` into `docs/reference_index.md` (all 40 images, subagent-catalogued; tags are medium/low confidence and need closer photos to verify)
 
 ---
 
@@ -153,3 +153,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - **2026-12-16 (steam)**: Ported IF97 saturation, region 1 (subcooled liquid) and region 2 (superheated vapour) to `sim/thermal_hydraulics/steam_tables.gd`, with coefficients generated from the installed `iapws` package (`steam_tables_data.gd`). Verified to 1e-7 relative against `iapws` at 6 region-1 and 4 region-2 states, and psat(500 K). Region 3 not implemented. 149/149 tests pass.
 - **2026-12-16 (boiling channel)**: Drift-flux (Zuber-Findlay) axial channel on IF97 saturation. Standard C0 = 1.13 gives core average void 35.6 %; the FSAR target 41.32 % needs C0 = 0.966, outside the usual BWR range. Gap recorded in `docs/cgs_design_data.md` §9, not tuned away. 155/155 tests pass.
 - **2026-12-16 (fuel)**: Fuel rod radial conduction (UO2 pellet, gap, Zircaloy clad, coolant film) with legacy 8x8 dimensions, since GNF2 rod data is not in the FSAR. Energy balance and plausibility tests only. 160/160 tests pass.
+- **2026-12-16 (Phase 4 input)**: 40 reference photos catalogued by five subagents into `docs/reference_index.md` (raw in `docs/reference_catalog/`). Found panels and systems not in the plan (radiation monitors, RWCU, drain sump, leak detection, DEH, Moore controllers); recorded for Phase 5. P601 photo missing.
