@@ -253,4 +253,4 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 ### 25. Initial conditions and transient catalogue (Phase 6 start)
 - `sim/malfunctions/ic_presets.gd`: IC-01 to IC-05. Only IC-05 uses FSAR values (3544 MWt, 1020 psig). Others are plan values with assumptions noted. IC-05 is tested as critical in the radial core model.
 - `sim/malfunctions/sim_clock.gd`: pause, 1x, 2x, 5x, 10x.
-- `sim/malfunctions/transient_catalog.gd`: 13 FSAR Chapter 15 events with section files. The event-to-section mapping is unchecked and must be verified.
+- `sim/malfunctions/transient_catalog.gd`: 13 FSAR Chapter 15 events mapped to section numbers (§15.2.3 turbine trip, §15.2.4 MSIV closure, §15.2.7 loss of feedwater, §15.2.6 loss of AC power, §15.3.1 pump trip, §15.3.3 pump seizure, §15.4.9 rod drop, §15.4.2 rod withdrawal, §15.6.5 LOCA spectrum, §15.8 ATWS). Each section heading is checked against its file in tests.
