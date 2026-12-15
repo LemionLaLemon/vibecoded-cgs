@@ -205,3 +205,8 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - FSAR 7.2: APRM fast trip 15 % power in STARTUP; turbine trip / load-rejection bypass below 29.5 % power; 2-out-of-4 voting for APRM upscale and inoperative trips.
 - FSAR 15.0 Table 15.0-2 item 30: APRM thermal trip analysis setpoint (117 × 1.041) = 121.8 % NBR at 100 % core flow.
 - Assumed: flow-bias slope 0.66 %/% flow, with the intercept chosen to give 121.8 % at 100 % flow. Technical Specification allowable values are not in the FSAR text.
+
+### 15. RPS and ECCS initiation (implemented: `sim/safety/rps_logic.gd`, `sim/safety/eccs_logic.gd`)
+- RPS: RPV low water level 3 scram at 540.5 in (FSAR 5.3, 7.2); RPV high pressure scram at 1086 psig (FSAR 15.0, Table 15.0-2 item 28, CGS column).
+- ECCS: HPCS starts at L2 (477.5 in) and stops at L8 (582.0 in) (FSAR 5.3 levels). ADS: seven relief valves (FSAR 7.3).
+- Not extracted from the FSAR text (inputs only): drywell high pressure scram, scram discharge volume level setpoint, ADS timer, RCIC and LPCS/LPCI initiation pressure. The FSAR 5.4 RCIC text gives level 1 and drywell pressure 2.0 psig, but the level reference is ambiguous.
