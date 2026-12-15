@@ -77,3 +77,15 @@ Source: `references/` (40 photos, not in git). Catalogued by five subagents, eig
 | 45 | references/9.jpg | Same wall, lower section | "H13-P835 BOARD Y" (vertical plate); "FEEDWATER HEATER / MS PRESEPARATOR DRAIN TANK LEVEL CONTROL"; HD-LIC-5A2, 5B2, 7A2, etc. | Feedwater heater and MSR drain controls | High (panel ID), medium (individual tags) |
 
 **New panel from these photos:** H13-P835 (Board Y): feedwater heater and MS preseparator drain tank level control. Add it to Phase 5. The recirc panels (1-3) confirm the plan's RRC-P-1A/1B, ASD, and ASD-loop items.
+
+## P601 candidate photos (ECCS, ADS and containment, read directly 2026-12-16)
+
+These match the plan's H13-P601 content (ECCS and containment), but **no photo was found with the plate "H13-P601" in view**. Please confirm the panel ID.
+
+| File | Visible tags and labels (as printed) |
+|---|---|
+| 2026-05-01-08-40-31-658 | "PUSH BOTH LOGIC A/B FOR ISOL / PUSH LOGIC B FOR OUTBD ISOL"; "MSIV ISOLATION LOGIC A" and "LOGIC B" (DISARMED / ARMED); "RHR-RMS-V/75A DEACTIVATED", "RHR-RMS-V/75B DEACTIVATED" (RESET / CLOSE / OPEN switches); ADS valves "4C 5C MS-RV-4C/5C", "4D 4B MS-RV-4D/4B", "4A 5B 3D MS-RV-4A/5B/3D"; "ADS 1" plate |
+| 2026-05-01-08-44-41-880 | Same MSIV and RHR-RMS-V/75A/B blocks; "SUPPRESSION POOL LEVEL CMS-LR-3"; "MAIN STEAM LINE DRAIN OUTBOARD ISOLATION MS-V-19"; "RHR SHUTDOWN COOLING SUCTION OUTBD ISOL RHR-V-8"; "MAIN STEAM LINE A DRAIN MS-V-67A"; "MSIV A OUTBOARD MS-V-28A"; "OPEN PERM"; "ADS DIVISION 1 MANUAL INITIATION MS-RMS-ADS 30A" ("PUSH BOTH MANUAL CONTROLS FOR ADS INITIATION"); "SAFETY RELIEF MS-RV-2A", "MS-RV-1B", "MS-RV-1A", "MS-RV-5B" (OFF / AUTO / OPEN) |
+| 2026-05-01-08-38-43-926 | Recorder "CMS-TR-5" with channels "A01 AVG DRYWELL TEMP (NORMAL OPERATION) °F", "220 AVG SUPP POOL TEMP (UPPER LEVEL)", "109 WETWELL AIR TEMP", "110 AVG DRYWELL TEMP (POST ACCIDENT)"; plate "IF SP LEVEL DECREASES TO LO... MONITOR PT-102 FOR SP TAV"; above the recorder: "LPCS-P-1", "RHR-P-2A", "CONDUCT" (cut off) |
+
+Plant-system tags the photos show that the plan's P601 list covers: LPCS, RHR (A, B and shutdown cooling), ADS, MSIVs, containment and suppression pool monitoring. HPCS, RCIC and drywell pressure were not seen in these three photos.
