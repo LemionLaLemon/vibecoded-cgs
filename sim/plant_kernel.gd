@@ -124,7 +124,7 @@ func reactivity(p: float, rod: float) -> float:
 func _rod_now() -> float:
 	if scram_time < 0.0:
 		return rod_in
-	var frac: float = clampf((sim_time - scram_time) / CrdScram.FULL_INSERTION_TIME_S, 0.0, 1.0)
+	var frac: float = clampf((sim_time - scram_time) / CrdScram.time_to_full_in(48.0), 0.0, 1.0)
 	return rod_in + (1.0 - rod_in) * frac
 
 

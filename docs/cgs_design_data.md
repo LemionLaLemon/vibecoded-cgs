@@ -291,3 +291,10 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - Model: valve closes linearly over 0.1 s; stop-valve scram at 90 % open; relief flow ramps from 1156 psig to 1241 psig and is ASSUMED to reach rated steam flow at full capacity.
 - Results: scram at 0.010 s. Peak dome 1042 psig (bypass) and 1060 psig (no bypass). Peak neutron power 1.00 in both cases. Suite 589/589.
 - Still unmatched against FSAR 15.2.3 (308 % flux and about 1244 psig dome for bypass failure). The model is missing the RPS response delay and the rod insertion delay before the scram starts moving the rods (FSAR 15.0 Table 15.0-2 item 26 gives the RPS response delay as "see LCS", value not extracted). Without those delays the power has no chance to rise.
+
+### 32. Control rod scram times: Technical Specification Table 3.1.4-1 (resolved)
+- Source: Columbia TS pages for Amendment 194 (NRC ADAMS ML052730023, page 3.1.4-3; cover letter ML051600123). Downloaded through the headed browser, text extracted with pdftotext.
+- Table 3.1.4-1, maximum scram time from fully withdrawn (reactor steam dome > 800 psig): notch 45 = 0.430 s, notch 39 = 0.868 s, notch 25 = 1.936 s, notch 5 = 3.497 s. The notch position is the rod position, which resolves the pairing question from section 13.
+- Notch 00 is not tabulated. Extrapolated with the 25-to-5 slope: about 3.89 s. Linear between points (`sim/control/crd_scram.gd`).
+- These are limits. Rods may be faster, so the model is conservative. The FSAR 4.6 table (0.528 / 0.866 / 1.917 / 3.437 s) is an earlier table and disagrees; the TS values are used.
+- Effect on the kernel scram curve: 50 % at 0.59 s, 10 % at 2.25 s (OpenMC 1.2 s and 1.9 s). The 10 % point moved away from OpenMC, so the earlier match was a coincidence of the old placeholder. Tail still mismatched (1 % at 29 s vs 3.1 s).
