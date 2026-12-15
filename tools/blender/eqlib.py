@@ -21,15 +21,21 @@ from mathutils import Matrix, Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TO_BLENDER = Matrix.Rotation(math.pi / 2, 4, "X")
-XY_SCALE = [1.0]   # set_xy_scale(k): scales X and Y (not depth) of everything built afterwards
+XY_SCALE = [1.0]
+DEFAULT_BEVEL = [0.0006]   # metres; set_default_bevel() per generator   # set_xy_scale(k): scales X and Y (not depth) of everything built afterwards
 
 
 def set_xy_scale(k):
     XY_SCALE[0] = k
 
 
+def set_default_bevel(w):
+    DEFAULT_BEVEL[0] = w
+
+
 def reset():
     XY_SCALE[0] = 1.0
+    DEFAULT_BEVEL[0] = 0.0006
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
 
@@ -214,7 +220,10 @@ class Part:
                       uvs=[(k / cols, 0), ((k + 1) / cols, 0), ((k + 1) / cols, 1), (k / cols, 1)])
 
     # -- finish
-    def build(self, smooth_deg=30.0):
+    def build(self, smooth_deg=30.0, bevel=None, segments=2):
+        """bevel: edge bevel width in metres (Bevel modifier limited by angle, hardened normals, plus a
+        Weighted Normal modifier), applied by Godot's .blend importer. None picks DEFAULT_BEVEL;
+        0 disables it (flat faces such as screens and labels)."""
         bmesh.ops.transform(self.bm, matrix=TO_BLENDER, verts=self.bm.verts)
         self.bm.normal_update()
         for f in self.bm.faces:
@@ -231,10 +240,23 @@ class Part:
         for m in self.mats:
             me.materials.append(m)
         me.shade_smooth()
-        me.set_sharp_from_angle(angle=math.radians(smooth_deg))
+        width = DEFAULT_BEVEL[0] if bevel is None else bevel
+        if width <= 0.0:
+            me.set_sharp_from_angle(angle=math.radians(smooth_deg))
         ob = bpy.data.objects.new(self.name, me)
         ob.location = TO_BLENDER @ self.origin
         bpy.context.scene.collection.objects.link(ob)
+        if width > 0.0:
+            bv = ob.modifiers.new("Bevel", "BEVEL")
+            bv.width = width
+            bv.segments = segments
+            bv.limit_method = "ANGLE"
+            bv.angle_limit = math.radians(smooth_deg)
+            bv.harden_normals = True
+            bv.miter_outer = "MITER_ARC"
+            wn = ob.modifiers.new("WeightedNormal", "WEIGHTED_NORMAL")
+            wn.keep_sharp = True
+            wn.weight = 100
         return ob
 
 

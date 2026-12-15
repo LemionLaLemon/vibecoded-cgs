@@ -48,16 +48,19 @@ func _build() -> void:
 			remove_child(old)
 			old.free()
 	var s: Vector2 = size()
-	var frame: MeshInstance3D = MeshInstance3D.new()
+	var frame_path: String = "res://mcr/equipment/annunciator_frame/annunciator_frame_%dx%d.blend" % [rows, cols]
+	var frame: Node3D
+	if ResourceLoader.exists(frame_path):
+		frame = (load(frame_path) as PackedScene).instantiate()
+	else:
+		push_warning("no modelled annunciator frame %dx%d; add the size to tools/blender/equipment/annunciator_frame.py" % [rows, cols])
+		var mi: MeshInstance3D = MeshInstance3D.new()
+		var bm: BoxMesh = BoxMesh.new()
+		bm.size = Vector3(s.x, s.y, DEPTH)
+		mi.mesh = bm
+		mi.position = Vector3(0, 0, DEPTH * 0.5)
+		frame = mi
 	frame.name = "Frame"
-	var bm: BoxMesh = BoxMesh.new()
-	bm.size = Vector3(s.x, s.y, DEPTH)
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = Color(0.06, 0.06, 0.065)
-	mat.roughness = 0.6
-	bm.material = mat
-	frame.mesh = bm
-	frame.position = Vector3(0, 0, DEPTH * 0.5 - 0.004)
 	add_child(frame)
 	var tiles: Node3D = Node3D.new()
 	tiles.name = "Tiles"
@@ -67,7 +70,7 @@ func _build() -> void:
 			var i: int = r * cols + c
 			var t: AnnunciatorTile = TILE.instantiate()
 			t.name = "Tile_%d" % i
-			t.position = Vector3(-s.x * 0.5 + BORDER + (c + 0.5) * PITCH.x, s.y * 0.5 - BORDER - (r + 0.5) * PITCH.y, DEPTH - 0.004)
+			t.position = Vector3(-s.x * 0.5 + BORDER + (c + 0.5) * PITCH.x, s.y * 0.5 - BORDER - (r + 0.5) * PITCH.y, DEPTH - 0.0125)
 			if i < legends.size():
 				t.legend = legends[i]
 			tiles.add_child(t)
@@ -82,7 +85,7 @@ func _build() -> void:
 	pb.material = pmat
 	pm.mesh = pb
 	plate.add_child(pm)
-	plate.position = Vector3(0, -s.y * 0.5 + 0.012, DEPTH - 0.002)
+	plate.position = Vector3(0, -s.y * 0.5 - 0.02, 0.002)
 	var cut: int = box_name.rfind(" ")
 	var plate_text: String = box_name if cut < 0 else box_name.substr(0, cut) + "\n" + box_name.substr(cut + 1)
 	Lens.legend(plate, plate_text, Vector3(0, 0, 0.0012), 0.10, 28, 0.0002, Color(0.06, 0.06, 0.06), 30)

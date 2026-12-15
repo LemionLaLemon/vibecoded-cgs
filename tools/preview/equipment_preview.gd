@@ -47,12 +47,19 @@ func _initialize() -> void:
 	env.ambient_light_color = Color(1, 1, 1)
 	env.ambient_light_energy = 0.5
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_BG
+	env.ssao_enabled = true
+	env.ssao_radius = 0.05
+	env.ssao_intensity = 1.5
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	var we: WorldEnvironment = WorldEnvironment.new()
 	we.environment = env
 	world.add_child(we)
 	var l: DirectionalLight3D = DirectionalLight3D.new()
 	l.rotation_degrees = Vector3(-35, 20, 0)
-	l.light_energy = 0.9
+	l.light_energy = 1.1
+	l.shadow_enabled = true
+	l.directional_shadow_max_distance = 3.0
+	l.shadow_blur = 1.5
 	world.add_child(l)
 	var cam: Camera3D = Camera3D.new()
 	cam.fov = 35

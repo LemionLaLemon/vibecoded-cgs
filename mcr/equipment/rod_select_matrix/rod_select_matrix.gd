@@ -29,10 +29,10 @@ func _ready() -> void:
 	for ij: Vector2i in _rods:
 		xf.append(Transform3D(Basis(), button_position(ij)))
 	xf.append(Transform3D(Basis(), no_rod_sel_position()))
-	var mat: ShaderMaterial = ShaderMaterial.new()
-	mat.shader = load("res://mcr/equipment/instance_lens.gdshader")
 	MultiMeshUtil.make(self, "Housings", housing, xf)
-	MultiMeshUtil.make(self, "Lenses", lens, xf, _colours(), mat)
+	_lens_mesh = lens
+	_xf = xf
+	_recolour()
 	_build_legends()
 	ViewportFace.tag_pick_body(self, tag, "rod_matrix")
 
@@ -49,17 +49,19 @@ func _colours() -> Array[Color]:
 	var out: Array[Color] = []
 	for k: int in range(_rods.size() + 1):
 		var lit: bool = k == selected or (k == _rods.size() and selected < 0)
-		out.append(Color(1.0, 0.45, 0.4, 1.0) if lit else Color(0.98, 0.98, 0.95, 0.35))
+		# unlit rod select lenses are white plastic (photo 08-34-28); the selected one lights
+		out.append(Color(1.0, 0.45, 0.4, 1.0) if lit else Color(0.92, 0.92, 0.88, 0.0))
 	return out
 
 
+var _lens_mesh: Mesh
+var _xf: Array[Transform3D] = []
+
+
 func _recolour() -> void:
-	var m: MultiMeshInstance3D = get_node_or_null("Lenses")
-	if m == null:
+	if _lens_mesh == null:
 		return
-	var cs: Array[Color] = _colours()
-	for i: int in range(cs.size()):
-		m.multimesh.set_instance_color(i, cs[i])
+	MultiMeshUtil.make_lens_groups(self, "Lens", _lens_mesh, _xf, _colours(), 0.95)
 
 
 func _build_legends() -> void:

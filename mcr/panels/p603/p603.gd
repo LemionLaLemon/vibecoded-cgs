@@ -17,7 +17,7 @@ const EQ: String = "res://mcr/equipment/%s/%s.tscn"
 const PANEL_ID: String = "H13-P603"
 
 # Profile points shared with tools/blender/panels/p603_shell.py (d back from the desk front, height y)
-const DESK_FRONT: Vector2 = Vector2(0.07, 0.945)
+const DESK_FRONT: Vector2 = Vector2(0.07, 0.946)
 const DESK_BACK: Vector2 = Vector2(0.79, 1.085)
 const VERT_BASE: Vector2 = Vector2(0.81, 1.100)
 const VERT_TOP: Vector2 = Vector2(0.953, 2.460)
@@ -121,7 +121,7 @@ func rect(xf_of: Callable, x0: float, y0: float, x1: float, y1: float, colour: C
 
 ## Black demarcation line from (x0,y0) to (x1,y1) on a face (horizontal or vertical runs).
 func line(xf_of: Callable, x0: float, y0: float, x1: float, y1: float) -> void:
-	var w: float = 0.006
+	var w: float = 0.0035
 	rect(xf_of, minf(x0, x1) - w * 0.5, minf(y0, y1) - w * 0.5, maxf(x0, x1) + w * 0.5, maxf(y0, y1) + w * 0.5, LINE_BLACK, 0.0012)
 
 
@@ -141,29 +141,14 @@ func edgewise_pair(x: float, h: float, tags: Array, props: Dictionary, caption: 
 	plate(caption, vert_xf(x, h - 0.097), 0.094, 0.024)
 
 
-## Small black block of square backlit indicators (SRM STATUS, CRD bypass blocks).
+## Small black block of square backlit indicators (indicator_block scene, modelled per size).
 func indicator_block(xf: Transform3D, cols: int, rows: int, legends: Array, colour: String) -> void:
-	var pitch: float = 0.022
-	var frame: MeshInstance3D = MeshInstance3D.new()
-	var bm: BoxMesh = BoxMesh.new()
-	bm.size = Vector3(cols * pitch + 0.012, rows * pitch + 0.012, 0.012)
-	var m: StandardMaterial3D = StandardMaterial3D.new()
-	m.albedo_color = Color(0.07, 0.07, 0.075)
-	bm.material = m
-	frame.mesh = bm
-	frame.transform = xf * Transform3D(Basis(), Vector3(0, 0, 0.006))
-	add_child(frame)
-	for r: int in range(rows):
-		for c: int in range(cols):
-			var i: int = r * cols + c
-			var local: Transform3D = Transform3D(Basis().scaled(Vector3(0.55, 0.55, 0.55)),
-				Vector3((c - (cols - 1) * 0.5) * pitch, ((rows - 1) * 0.5 - r) * pitch, 0.008))
-			put("square_pushbutton", xf * local, {"legend": legends[i] if i < legends.size() else "", "colour": colour})
+	put("indicator_block", xf, {"cols": cols, "rows": rows, "legends": PackedStringArray(legends), "colour": colour})
 
 
 ## Black legend strip on the desk (STABILIZER VALVES / RDCS STATUS columns) with white section titles.
 func legend_strip(x: float, d0: float, d1: float, w: float, titles: Array) -> void:
-	rect(desk_xf, x - w * 0.5, d0, x + w * 0.5, d1, Color(0.09, 0.09, 0.1), 0.002)
+	# the black strip itself is part of p603_shell.blend (Inserts)
 	for t: Array in titles:
 		var l: Label3D = Label3D.new()
 		l.text = t[0]
@@ -171,7 +156,7 @@ func legend_strip(x: float, d0: float, d1: float, w: float, titles: Array) -> vo
 		l.pixel_size = 0.00022
 		l.modulate = Color(0.92, 0.92, 0.92)
 		l.outline_size = 0
-		l.transform = desk_xf(x, t[1], 0.0045)
+		l.transform = desk_xf(x, t[1], 0.0034)
 		add_child(l)
 
 
@@ -186,7 +171,7 @@ func _vertical() -> void:
 	plate("APRM CHANNELS 2 & 4\nAPRM-MON-ODA2", vert_xf(0.36, 0.42), 0.085, 0.024)
 
 	# CRT insert: lighter raised plate with the RWM CRT, bypass key switch and four rod display.
-	rect(v, -0.165, 0.13, 0.17, 0.385, INSERT_PAINT, 0.004)
+	# insert plate is part of p603_shell.blend (Inserts)
 	put("crt_monitor", vert_xf(0.0, 0.29, 0.005), {"tag": "PPC-CRT-RWM"})
 	plate("PPC-CRT-RWM\nRMW OPERATORS CONSOLE", vert_xf(0.0, 0.18, 0.005), 0.10, 0.024)
 	put("key_lock_switch", vert_xf(-0.044, 0.145, 0.005), {"tag": "RWM BYPASS SWITCH", "positions": PackedStringArray(["NORMAL", "BYPASS"])})
@@ -339,7 +324,7 @@ func _desk() -> void:
 	# Manual scram: collared pushbuttons on pink plates (A1/B1 left, A2/B2 right).
 	for side: float in [-1.0, 1.0]:
 		var cx: float = -0.53 if side < 0 else 0.52
-		rect(dk, cx - 0.10, 0.02, cx + 0.10, 0.11, SCRAM_PINK, 0.001)
+		# pink plate is part of p603_shell.blend (Inserts)
 		var names: Array = ["A1", "B1"] if side < 0 else ["A2", "B2"]
 		for k: int in range(2):
 			put("collared_pushbutton", desk_xf(cx + (k - 0.5) * 0.085, 0.065, 0.002), {"tag": "REACTOR SCRAM LOGIC " + names[k]})

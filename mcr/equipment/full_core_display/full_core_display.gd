@@ -94,11 +94,11 @@ func _build() -> void:
 	var xf: Array[Transform3D] = []
 	for c: Array in _cells:
 		xf.append(Transform3D(Basis(), cell_position(c[0], c[1])))
-	var lens_mat: ShaderMaterial = ShaderMaterial.new()
-	lens_mat.shader = load("res://mcr/equipment/instance_lens.gdshader")
 	MultiMeshUtil.make(self, "Housings", housing, xf)
-	MultiMeshUtil.make(self, "LensTops", top, xf, _colours(true), lens_mat)
-	MultiMeshUtil.make(self, "LensBottoms", bottom, xf, _colours(false), lens_mat)
+	_top_mesh = top
+	_bottom_mesh = bottom
+	_xf = xf
+	_recolour()
 	_build_legends()
 	ViewportFace.tag_pick_body(self, tag, "rod_matrix")
 
@@ -121,17 +121,19 @@ func _colours(top: bool) -> Array[Color]:
 		match c[3]:
 			Kind.DRIFT:
 				col = C_WHITE if top else (C_RED if _flag(drift, k) else C_WHITE)
-				lit = 0.15 if top else (1.0 if _flag(drift, k) else 0.15)
+				lit = 0.05 if top else (1.0 if _flag(drift, k) else 0.05)
 			Kind.FULL:
 				if top:
 					col = C_GREEN
-					lit = 1.0 if _notch(k) == 0 else 0.1
+					lit = 1.0 if _notch(k) == 0 else 0.0
 				else:
-					col = C_WHITE
-					lit = 1.0 if _notch(k) == 48 else 0.1
+					# FULL OUT lights red: at power almost every rod is full out, which gives the red
+					# pattern in photo 08-34-31 (APRMs reading ~101 %).
+					col = C_RED
+					lit = 1.0 if _notch(k) == 48 else 0.0
 			Kind.ACCUM:
 				col = C_ORANGE if top else C_BLUE
-				lit = (1.0 if _flag(accum_trouble, k) else 0.1) if top else (1.0 if scrammed else 0.1)
+				lit = (1.0 if _flag(accum_trouble, k) else 0.0) if top else (1.0 if scrammed else 0.0)
 			Kind.BLANK:
 				col = C_DARK
 				lit = 0.0
@@ -139,16 +141,16 @@ func _colours(top: bool) -> Array[Color]:
 	return out
 
 
+var _top_mesh: Mesh
+var _bottom_mesh: Mesh
+var _xf: Array[Transform3D] = []
+
+
 func _recolour() -> void:
-	var t: MultiMeshInstance3D = get_node_or_null("LensTops")
-	var b: MultiMeshInstance3D = get_node_or_null("LensBottoms")
-	if t == null or b == null:
+	if _top_mesh == null:
 		return
-	var ct: Array[Color] = _colours(true)
-	var cb: Array[Color] = _colours(false)
-	for i: int in range(ct.size()):
-		t.multimesh.set_instance_color(i, ct[i])
-		b.multimesh.set_instance_color(i, cb[i])
+	MultiMeshUtil.make_lens_groups(self, "LensTop", _top_mesh, _xf, _colours(true))
+	MultiMeshUtil.make_lens_groups(self, "LensBottom", _bottom_mesh, _xf, _colours(false))
 
 
 func _build_plate() -> void:
@@ -224,5 +226,8 @@ func _draw_legends(canvas: Control) -> void:
 			var txt: String = lines[h]
 			var fs: int = 10
 			var w: float = f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			while w > PX * 0.82 and fs > 6:
+				fs -= 1
+				w = f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			canvas.draw_string(f, Vector2(x0 + (PX - w) * 0.5, y0 + PX * (0.36 + 0.36 * h)), txt,
 				HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.05, 0.05, 0.05))

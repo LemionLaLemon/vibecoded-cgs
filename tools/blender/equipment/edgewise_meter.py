@@ -24,7 +24,7 @@ chrome = E.material("Screw_Chrome", "#D8DADC", metal=0.9, rough=0.25)
 white = E.material("Pointer_White", "#F4F4F0", rough=0.4)
 scale = E.material("Scale", "#F2F2EC", rough=0.45)
 unit = E.material("UnitStrip", "#F2F2EC", rough=0.45)
-glass = E.material("Glass", "#DDE6EA", rough=0.05, alpha=0.12)
+glass = E.material("Glass", "#9FB4BC", rough=0.03, alpha=0.05)
 
 p = E.Part("Case")
 p.box(-W / 2, -H / 2, 0.0, W / 2, H / 2, 0.012, case)

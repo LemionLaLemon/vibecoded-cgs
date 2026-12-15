@@ -244,30 +244,45 @@ func _build_environment() -> void:
 	env.background_color = Color(0.72, 0.74, 0.74)   # only seen in metal reflections (room is closed)
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_BG
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.93, 0.95, 0.92)
-	env.ambient_light_energy = 0.55
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.ambient_light_color = Color(0.95, 0.96, 0.94)
+	env.ambient_light_energy = 0.28
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 0.95
+	# Forward+ only (ignored by the compatibility renderer): contact shading that the flat ambient lacks.
+	env.ssao_enabled = true
+	env.ssao_radius = 0.6
+	env.ssao_intensity = 1.6
+	env.ssao_detail = 0.6
+	env.ssil_enabled = true
+	env.ssil_radius = 1.5
 	env.glow_enabled = true
-	env.glow_intensity = 0.35
-	env.glow_hdr_threshold = 1.2
+	env.glow_intensity = 0.25
+	env.glow_hdr_threshold = 1.3
 	var we: WorldEnvironment = WorldEnvironment.new()
 	we.name = "Environment"
 	we.environment = env
 	add_child(we)
-	# Fluorescent troffer lighting approximated by a grid of shadowless omni lights.
+	# Fluorescent troffers: a grid of omni lights just under the ceiling; the ones over the horseshoe
+	# cast soft shadows.
 	var lay: Dictionary = layout()
 	var ceil_y: float = lay["ceiling_m"]
 	var lo: Vector3 = to_world([150, 120])
 	var hi: Vector3 = to_world([1880, 1380])
-	var nx: int = 6
-	var nz: int = 4
+	var hs_lo: Vector3 = to_world([1100, 330])
+	var hs_hi: Vector3 = to_world([1800, 1250])
+	var nx: int = 7
+	var nz: int = 5
 	for i: int in range(nx):
 		for k: int in range(nz):
 			var l: OmniLight3D = OmniLight3D.new()
-			l.position = Vector3(lerpf(lo.x, hi.x, (i + 0.5) / nx), ceil_y - 0.3, lerpf(lo.z, hi.z, (k + 0.5) / nz))
-			l.omni_range = 9.0
-			l.light_energy = 0.55
-			l.light_color = Color(1.0, 0.98, 0.93)
+			l.position = Vector3(lerpf(lo.x, hi.x, (i + 0.5) / nx), ceil_y - 0.15, lerpf(lo.z, hi.z, (k + 0.5) / nz))
+			l.omni_range = 8.0
+			l.omni_attenuation = 1.2
+			l.light_energy = 0.65
+			l.light_color = Color(1.0, 0.98, 0.94)
+			var over_hs: bool = l.position.x > hs_lo.x and l.position.x < hs_hi.x and l.position.z > hs_lo.z and l.position.z < hs_hi.z
+			l.shadow_enabled = over_hs
+			l.shadow_blur = 2.0
 			l.name = "RoomLight_%d_%d" % [i, k]
 			add_child(l)
 

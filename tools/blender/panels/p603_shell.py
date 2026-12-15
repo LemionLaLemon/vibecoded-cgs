@@ -4,14 +4,20 @@ turns at both ends). Scale from the 144 mm DX1000 recorders on the board: 639 px
 
 Panel frame: origin on the floor under the middle of the desk front edge; X to the operator's right,
 Y up, Z towards the operator. Desk front 0.92 m with a rounded stainless nosing, desk 0.72 m deep
-rising to 1.085 m, vertical section 1.36 m tall leaning back 6 deg to 2.46 m. Ends are mitred at 22.5 deg so the board meets P602 and
-Board A at the floor-plan corners. Saves mcr/panels/p603/p603_shell.blend.
+rising to 1.085 m, vertical section 1.36 m tall leaning back 6 deg to 2.46 m. Ends are mitred at
+22.5 deg so the board meets P602 and Board A at the floor-plan corners.
+
+Also modelled here (panel-specific, positions shared with mcr/panels/p603/p603.gd): the lower-front
+door leaves and handles, the stainless pull-out shelf under the nosing (photo 08-34-41), the CRT
+insert plate on the vertical, the black legend strips and the pink manual-scram plates on the desk.
+Saves mcr/panels/p603/p603_shell.blend.
 """
 import math
 import os
 import sys
 
 import bpy
+from mathutils import Vector
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import eqlib as E  # noqa: E402
@@ -20,25 +26,59 @@ L = 2.45
 DEPTH = 1.60
 MITRE = math.tan(math.radians(22.5))
 
-# (back distance d from the desk front, height y): kick, lower front, nosing, desk, vertical, top, back
 PROFILE = [
-    (0.10, 0.00), (0.10, 0.10), (0.045, 0.10), (0.045, 0.85),
-    (0.020, 0.865), (0.004, 0.880), (0.0, 0.900), (0.004, 0.920), (0.020, 0.935), (0.045, 0.942),
-    (0.07, 0.945), (0.79, 1.085),            # desk surface
+    (0.10, 0.00), (0.10, 0.10), (0.045, 0.10), (0.045, 0.80),
+    (0.030, 0.83), (0.012, 0.86), (0.002, 0.885), (0.0, 0.905), (0.006, 0.925), (0.022, 0.938), (0.045, 0.944),
+    (0.07, 0.946), (0.79, 1.085),            # desk surface
     (0.81, 1.100),                           # small step at the junction
     (0.953, 2.460),                          # vertical face (6 deg lean)
-    (0.98, 2.490), (DEPTH, 2.490), (DEPTH, 0.0),
+    (0.975, 2.485), (DEPTH, 2.485), (DEPTH, 0.0),
 ]
-MATS = ["kick", "kick", "lower", "steel", "steel", "steel", "steel", "steel", "steel", "steel",
+MATS = ["kick", "kick", "lower", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel",
         "paint", "paint", "paint", "paint", "paint", "paint", None]
+
+DESK_FRONT = Vector((0.07, 0.946))
+DESK_BACK = Vector((0.79, 1.085))
+VERT_BASE = Vector((0.81, 1.100))
+VERT_TOP = Vector((0.953, 2.460))
 
 E.reset()
 mats = {
     "paint": E.material("Panel_Paint", "#8CC6CB", rough=0.55),
-    "lower": E.material("Panel_Lower", "#7EB7BC", rough=0.6),
+    "lower": E.material("Panel_Lower", "#83BDC2", rough=0.6),
     "kick": E.material("Kick_Dark", "#2B3034", rough=0.7),
-    "steel": E.material("Nosing_Steel", "#C7CBCE", metal=0.6, rough=0.25),
+    "steel": E.material("Nosing_Steel", "#C9CDD0", metal=0.65, rough=0.22),
+    "insert": E.material("Insert_Paint", "#9FD3D6", rough=0.5),
+    "strip": E.material("Strip_Black", "#151517", rough=0.45),
+    "pink": E.material("Scram_Pink", "#D4566A", rough=0.45),
 }
+
+
+def face_point(face, x, a, lift=0.0):
+    """Point on the desk (a = d from the junction towards the operator) or the vertical (a = h up the face)."""
+    if face == "desk":
+        up = (DESK_BACK - DESK_FRONT).normalized()
+        base = DESK_BACK - up * a
+    else:
+        up = (VERT_TOP - VERT_BASE).normalized()
+        base = VERT_BASE + up * a
+    n = Vector((-up.y, up.x)) * -1.0    # outward normal in (d, y): towards the operator and up
+    n = Vector((-up.y, up.x)) if n.x > 0 else Vector((up.y, -up.x))
+    p = base + n * lift
+    return Vector((x, p.y, -p.x))
+
+
+def plate_on(part, face, x0, x1, a0, a1, t, mat):
+    """Raised plate of thickness t on a face, spanning x0..x1 and a0..a1 (face coordinates)."""
+    c = []
+    for lift in (0.0, t):
+        for x, a in ((x0, a0), (x1, a0), (x1, a1), (x0, a1)):
+            c.append(face_point(face, x, a, lift))
+    # ensure counter-clockwise seen from the outward side: for the desk a grows towards the operator
+    if face == "desk":
+        c = [c[3], c[2], c[1], c[0], c[7], c[6], c[5], c[4]]
+    part.hexa(c, mat)
+
 
 p = E.Part("Shell")
 half = L / 2
@@ -53,14 +93,39 @@ for k in range(n):
     p.face([left[k], right[k], right[k2], left[k2]], mats[m])
 p.face(list(reversed(left)), mats["paint"])
 p.face(right, mats["paint"])
-p.build(smooth_deg=30.0)
+p.build(smooth_deg=25.0, bevel=0.006, segments=3)
 
-# Lower-front door panels: shallow seams every ~0.88 m
-p = E.Part("LowerSeams")
-for k in range(1, 3):
-    x = -half + k * L / 3
-    p.box(x - 0.003, 0.14, -0.045, x + 0.003, 0.82, -0.043, mats["kick"])
-p.build()
+# Lower front: three door leaves standing 4 mm proud with recessed-look gaps, a chrome handle each,
+# and the stainless pull-out shelf across the middle just under the nosing.
+p = E.Part("LowerDoors")
+gap = 0.006
+for k in range(3):
+    x0 = -half + 0.03 + k * (L - 0.06) / 3 + gap / 2
+    x1 = -half + 0.03 + (k + 1) * (L - 0.06) / 3 - gap / 2
+    if k == 1:
+        p.box(x0, 0.14, -0.045, x1, 0.66, -0.041, mats["lower"])
+    else:
+        p.box(x0, 0.14, -0.045, x1, 0.76, -0.041, mats["lower"])
+p.build(bevel=0.003)
+p = E.Part("DoorHandles")
+for k in (0, 2):
+    x = -half + 0.03 + (k + 0.5) * (L - 0.06) / 3 + (0.30 if k == 0 else -0.30)
+    p.box(x - 0.006, 0.58, -0.041, x + 0.006, 0.70, -0.025, mats["steel"])
+p.build(bevel=0.002)
+p = E.Part("PullOutShelf")
+sx0, sx1 = -half + 0.03 + (L - 0.06) / 3 + 0.003, -half + 0.03 + 2 * (L - 0.06) / 3 - 0.003
+p.box(sx0, 0.68, -0.045, sx1, 0.785, -0.030, mats["steel"])
+p.box(-0.12, 0.70, -0.030, 0.12, 0.72, -0.022, mats["kick"])      # recessed pull
+p.build(bevel=0.003)
+
+# Panel inserts (same coordinates as p603.gd).
+p = E.Part("Inserts")
+plate_on(p, "vertical", -0.165, 0.17, 0.13, 0.385, 0.004, mats["insert"])          # CRT insert
+plate_on(p, "desk", -0.485, -0.335, 0.06, 0.56, 0.003, mats["strip"])            # STABILIZER VALVES strip
+plate_on(p, "desk", 0.28, 0.42, 0.06, 0.56, 0.003, mats["strip"])                # RDCS STATUS strip
+for cx in (-0.53, 0.52):
+    plate_on(p, "desk", cx - 0.10, cx + 0.10, 0.02, 0.11, 0.002, mats["pink"])  # manual scram plates
+p.build(bevel=0.0015)
 
 out = os.path.join(E.ROOT, "mcr", "panels", "p603")
 os.makedirs(out, exist_ok=True)
