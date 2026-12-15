@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://mcr/equipment/full_core_display/full_core_display.gd" id="1_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
+size = Vector3(1.3, 1.3, 0.02)
+
+[node name="full_core_display" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="PickBody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickBody"]
+shape = SubResource("BoxShape3D_pick")
