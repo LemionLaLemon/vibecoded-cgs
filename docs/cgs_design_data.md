@@ -116,3 +116,12 @@ No lattice-physics 2-group library for CGS or any BWR/5 was found (web search 20
 | Core flow (rated) | 108.5 × 10⁶ lb/hr | `15.0_GENERAL.md` item 3 |
 
 **Conflicts to resolve before calibrating:** the void coefficient differs in sign and magnitude between §15.0 (+7.48 ¢/%) and §15.8 (−12.937 ¢/%), and the Doppler units differ (¢/°F vs %/°F). These come from different analysis cases and must not be averaged. The calibration will pick one case explicitly, and that choice will be written here.
+
+### 8.1 Calibration case selected (user decision, 2026-12-16)
+
+The synthetic core library is calibrated to the **FSAR §15.0 nominal case** (Table 15.0-2, `15.0_GENERAL.md`):
+- Doppler coefficient: 0.311 ¢/°F (nominal)
+- Void reactivity coefficient: 7.48 ¢/% (rated value as shown in the table)
+- Core average void fraction: 41.32 % (nominal), 41.24 % (rated)
+
+The §15.8 ATWS values (void −12.937 ¢/%, Doppler −0.31087 %/°F, Table 15.8-1) are **not** used for calibration: they belong to the ATWS analysis, which is outside the normal-operation target.
