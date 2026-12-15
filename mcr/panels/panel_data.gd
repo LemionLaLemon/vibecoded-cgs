@@ -81,8 +81,8 @@ const PANELS: Array = [
 		],
 	},
 	{
-		"id": "H13-P603", "title": "Reactor core (RMW, APRM, RBM, SRM, IRM, SBLC, scram)", "confidence": "candidate",
-		"source": "photos 2026-05-01-08-34-28-786, 08-34-31-968, 08-34-41-856, 08-56-44-150, 09-00-20-481; panel ID not seen on a plate",
+		"id": "H13-P603", "title": "Reactor core (RMW, APRM, RBM, SRM, IRM, SBLC, scram)", "confidence": "confirmed",
+		"source": "user-confirmed panel ID 2026-12-16; photos 2026-05-01-08-34-28-786, 08-34-31-968, 08-34-41-856, 08-56-44-150, 09-00-20-481",
 		"components": [
 			{"tag": "PPC-CRT-RWM", "kind": "screen", "label": "RMW operators console CRT"},
 			{"tag": "APRM-MON-ODA1", "kind": "screen", "label": "APRM channels 1 and 3"},
