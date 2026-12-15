@@ -54,3 +54,25 @@ func test_lamp_colour_logic(t: Object) -> void:
 	t.check(IndicatorSwitchLogic.lamp_colour(true, false) == "green", "normal on is green")
 	t.check(IndicatorSwitchLogic.lamp_colour(true, true) == "red_flash", "alarm on is red flash")
 	t.check(IndicatorSwitchLogic.lamp_colour(false, true) == "red_off", "alarm off is red off")
+
+
+func test_player_move_and_look(t: Object) -> void:
+	var v: Vector3 = PlayerLogic.move_vector(1.0, 0.0, 0.0)
+	t.check_near(v.z, -PlayerLogic.WALK_SPEED, 1e-9, "forward at zero yaw moves -Z")
+	var diag: Vector3 = PlayerLogic.move_vector(1.0, 1.0, 0.0)
+	t.check_near(diag.length(), PlayerLogic.WALK_SPEED, 1e-6, "diagonal move is normalized")
+	var lk: Vector2 = PlayerLogic.look(0.0, 0.0, 0.0, 1e6, 0.002)
+	t.check_near(lk.y, deg_to_rad(-PlayerLogic.MAX_PITCH_DEG), 1e-6, "pitch clamped at limit")
+
+
+func test_bookmarks_cover_named_panels(t: Object) -> void:
+	for name: String in ["P601", "P602", "P603", "P800", "P835"]:
+		t.check(PlayerLogic.BOOKMARKS.has(name), "bookmark for %s" % name)
+
+
+func test_control_room_shell_builds_panels(t: Object) -> void:
+	var room: ControlRoomShell = ControlRoomShell.new()
+	room.build()
+	t.check(room.get_child_count() == ControlRoomShell.PANELS.size(), "one mesh per panel")
+	t.check(room.panel_ids().has("H13-P601"), "P601 present in shell")
+	room.free()
