@@ -279,3 +279,9 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - **Consequence:** the critical rod insertion for the radial core moved from 0.100 to **0.610** (about 61 % average insertion at rated, with the assumed Xe 0.5 and Sm 0.3). This is a real consequence of the reference's excess reactivity, not a physical result. Xenon and samarium are still assumed.
 - **Scram comparison** (kernel vs OpenMC): 10 % power at 2.03 s vs 1.9 s (matched, tested). **50 % power is not matched**: 0.53 s vs 1.2 s, so the kernel's prompt drop is too fast. 1 % at 29 s vs 3.1 s; 10 s power 2.3 % vs 0.4 %. The **tail is not matched**. The kernel's void feedback (power falls, void falls, reactivity rises) and the assumed Λ are candidate causes; not yet tested.
 - Not tuned: β (kernel uses the set in the kinetics tests, 0.0065; OpenMC gives 0.006582), the void and Doppler coefficients (FSAR-calibrated), and the single central rod (6,215 pcm in OpenMC; homogeneous model has no single-rod value).
+
+### 30. Pressure-dependent void (added) and turbine trip against FSAR 15.2.3
+- The void table now has a pressure dimension (6.0, 7.13, 8.0 MPa) as well as power and flow. The kernel uses dome pressure. Suite: 589/589.
+- Turbine trip, kernel peaks: with bypass 1043 psig, no flux rise (peak power 1.00). Without bypass 1061 psig, no flux rise. FSAR 15.2.3: bypass-failure case reaches 308 % flux and about 1244 psig dome pressure.
+- The gap is still there. The dominant remaining cause is the instantaneous stop-valve scram: the FSAR's flux spike needs the valve closing time, the 90 %-open scram threshold, and the stop-valve scram delay. Relief valves are still not modelled, which matters for the 1244 psig case.
+- Not tuned to the FSAR.

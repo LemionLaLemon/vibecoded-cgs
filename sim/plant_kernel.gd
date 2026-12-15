@@ -42,9 +42,11 @@ func _init() -> void:
 		precursors[i] = BETA_GROUPS[i] / (LAMBDA_GROUPS[i] * LAMBDA_GEN) * power
 
 
-## Void table: average core void from the drift-flux channel model over power and core flow (precomputed).
+## Void table: average core void from the drift-flux channel model over power, core flow and pressure
+## (precomputed). Pressure grid in MPa absolute. Dome pressure drives the void collapse seen in FSAR 15.2.
 const VOID_P_GRID: Array = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2]
 const VOID_F_GRID: Array = [0.4, 0.6, 0.8, 1.0]
+const VOID_PRESS_GRID: Array = [6.0, 7.13, 8.0]
 var _void: Array = []
 var core_flow_frac: float = 1.0       # recirculation core flow as a fraction of rated (1 = 108.5 Mlb/hr)
 const CORE_FLOW_RATED_MLBHR: float = 108.5
@@ -54,39 +56,46 @@ func _build_void_table() -> void:
 	_void = []
 	var de: float = 187.1 * 0.0254
 	var area: float = PI / 4.0 * de * de
-	var p_mpa: float = (1020.0 + 14.696) * 6.894757e-3
 	for pf: float in VOID_P_GRID:
-		var row: Array = []
+		var by_flow: Array = []
 		for ff: float in VOID_F_GRID:
-			var mflow: float = ff * CORE_FLOW_RATED_MLBHR * 1.0e6 * 0.45359237 / 3600.0
-			if pf <= 0.0:
-				row.append(0.0)
-				continue
-			var r: Dictionary = BoilingChannel1D.solve(p_mpa, pf * RATED_MWT * 1.0e6, mflow, 528.5 * 2.326e3,
-				150.0 * 0.0254, area, 1.13, 400)
-			row.append(r["avg_void"])
-		_void.append(row)
+			var by_press: Array = []
+			for pm: float in VOID_PRESS_GRID:
+				if pf <= 0.0:
+					by_press.append(0.0)
+					continue
+				var mflow: float = ff * CORE_FLOW_RATED_MLBHR * 1.0e6 * 0.45359237 / 3600.0
+				var r: Dictionary = BoilingChannel1D.solve(pm, pf * RATED_MWT * 1.0e6, mflow, 528.5 * 2.326e3,
+					150.0 * 0.0254, area, 1.13, 400)
+				by_press.append(r["avg_void"])
+			by_flow.append(by_press)
+		_void.append(by_flow)
 
 
-## Bilinear interpolation in (power, flow) on the precomputed void table.
-func void_fraction(p: float, f: float) -> float:
+static func _bracket(grid: Array, x: float) -> Array:
 	var i: int = 0
-	while i < VOID_P_GRID.size() - 2 and p > VOID_P_GRID[i + 1]:
+	while i < grid.size() - 2 and x > grid[i + 1]:
 		i += 1
-	var j: int = 0
-	while j < VOID_F_GRID.size() - 2 and f > VOID_F_GRID[j + 1]:
-		j += 1
-	var tp: float = clampf((p - VOID_P_GRID[i]) / (VOID_P_GRID[i + 1] - VOID_P_GRID[i]), 0.0, 1.0)
-	var tf: float = clampf((f - VOID_F_GRID[j]) / (VOID_F_GRID[j + 1] - VOID_F_GRID[j]), 0.0, 1.0)
-	var v00: float = _void[i][j]
-	var v01: float = _void[i][j + 1]
-	var v10: float = _void[i + 1][j]
-	var v11: float = _void[i + 1][j + 1]
-	return (1.0 - tp) * ((1.0 - tf) * v00 + tf * v01) + tp * ((1.0 - tf) * v10 + tf * v11)
+	var t: float = clampf((x - grid[i]) / (grid[i + 1] - grid[i]), 0.0, 1.0)
+	return [i, t]
+
+
+## Trilinear interpolation in (power, flow, pressure) on the precomputed void table.
+func void_fraction(p: float, f: float, press_mpa: float = (1020.0 + 14.696) * 6.894757e-3) -> float:
+	var bp: Array = _bracket(VOID_P_GRID, p)
+	var bf: Array = _bracket(VOID_F_GRID, f)
+	var bm: Array = _bracket(VOID_PRESS_GRID, press_mpa)
+	var out: float = 0.0
+	for dp: int in range(2):
+		for df: int in range(2):
+			for dm: int in range(2):
+				var w: float = (bp[1] if dp == 1 else 1.0 - bp[1]) * (bf[1] if df == 1 else 1.0 - bf[1]) * (bm[1] if dm == 1 else 1.0 - bm[1])
+				out += w * _void[bp[0] + dp][bf[0] + df][bm[0] + dm]
+	return out
 
 
 func _alpha(p: float) -> float:
-	return void_fraction(p, core_flow_frac)
+	return void_fraction(p, core_flow_frac, rpv.pressure * 1.0)
 
 
 func _tf(p: float) -> float:
