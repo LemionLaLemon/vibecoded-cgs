@@ -1,0 +1,72 @@
+extends SceneTree
+## Renders one equipment scene on a panel-coloured backdrop for comparison with the reference photos.
+## xvfb-run -a godot --path . --rendering-method gl_compatibility -s tools/preview/equipment_preview.gd \
+##     -- --scene=res://mcr/equipment/<name>/<name>.tscn --out=/path/shot.png [--dist=0.35] [--set=prop:value,...]
+
+var _out: String = ""
+var _frames: int = 0
+
+
+func _initialize() -> void:
+	var scene_path: String = ""
+	var dist: float = 0.35
+	var sets: PackedStringArray = PackedStringArray()
+	var yaw: float = 0.0
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--scene="):
+			scene_path = a.trim_prefix("--scene=")
+		elif a.begins_with("--out="):
+			_out = a.trim_prefix("--out=")
+		elif a.begins_with("--dist="):
+			dist = float(a.trim_prefix("--dist="))
+		elif a.begins_with("--yaw="):
+			yaw = float(a.trim_prefix("--yaw="))
+		elif a.begins_with("--set="):
+			sets = a.trim_prefix("--set=").split(";")
+	var world: Node3D = Node3D.new()
+	root.add_child.call_deferred(world)
+	var panel: MeshInstance3D = MeshInstance3D.new()
+	var pm: BoxMesh = BoxMesh.new()
+	pm.size = Vector3(2.0, 2.0, 0.02)
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_color = Color("8cc6cb")
+	pm.material = mat
+	panel.mesh = pm
+	panel.position = Vector3(0, 0, -0.01)
+	world.add_child(panel)
+	var eq: Node3D = (load(scene_path) as PackedScene).instantiate()
+	for s: String in sets:
+		var kv: PackedStringArray = s.split(":", true, 1)
+		if kv.size() == 2:
+			eq.set(kv[0], str_to_var(kv[1]))
+	world.add_child(eq)
+	var env: Environment = Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.7, 0.72, 0.72)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(1, 1, 1)
+	env.ambient_light_energy = 0.5
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_BG
+	var we: WorldEnvironment = WorldEnvironment.new()
+	we.environment = env
+	world.add_child(we)
+	var l: DirectionalLight3D = DirectionalLight3D.new()
+	l.rotation_degrees = Vector3(-35, 20, 0)
+	l.light_energy = 0.9
+	world.add_child(l)
+	var cam: Camera3D = Camera3D.new()
+	cam.fov = 35
+	cam.position = Vector3(sin(deg_to_rad(yaw)) * dist, 0.0, cos(deg_to_rad(yaw)) * dist)
+	cam.look_at_from_position(cam.position, Vector3.ZERO)
+	world.add_child(cam)
+	cam.current = true
+
+
+func _process(_d: float) -> bool:
+	_frames += 1
+	if _frames == 8:
+		var img: Image = root.get_viewport().get_texture().get_image()
+		img.save_png(_out)
+		print("PREVIEW saved ", _out)
+		return true
+	return false
