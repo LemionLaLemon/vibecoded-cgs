@@ -1,0 +1,134 @@
+# Columbia Generating Station (CGS) — 3D Control Room Simulator Master Plan
+
+**Target**: 100% accurate singleplayer Godot 4 (`4.7.2`) 3D Main Control Room simulator of **Columbia Generating Station (GE BWR/5-251, Mark II Containment)** with a GDScript port of [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusion) coupled to full BWR/5 plant thermal-hydraulics, electrical, and safety systems.
+
+---
+
+## Phase 0: Repository, Project Skeleton & Ground-Truth Data Extraction
+- [x] Initialize git repository in `/home/lemion/Documents/egs/`, configure `.gitignore` (excluding `references/` and `.godot/`), set `origin` to `https://github.com/LemionLaLemon/vibecoded-cgs.git`
+- [x] Author `agents.md` and `plan.md` (no `README.md`)
+- [ ] Create Godot 4.7.2 `project.godot` and directory skeleton (`sim/`, `mcr/`, `ui/`, `assets/`, `tests/`, `docs/`)
+- [ ] Create headless test runner (`tests/run_tests.gd`) and verify `godot --headless` execution
+- [ ] Extract authoritative CGS design parameters from `/home/lemion/Nuclear_Docs/CGS_FSAR/` (Ch. 1, 4, 5, 6, 7, 8, 10, 15) into `docs/cgs_design_data.md` and `sim/data/cgs_constants.gd`:
+  - Rated thermal/electrical power, core geometry (764 GNF2 10×10 bundles, 185 cruciform control rods, 12.0 in pitch, active fuel height), vessel pressure/levels (L1–L8), recirculation loops & 20 jet pumps
+  - RPS / PCIS / ECCS trip & actuation setpoints (Ch. 7.2, 7.3)
+  - Electrical bus topology (`SM-7`, `SM-8`, `SM-85`, `DG-1`/`DG-2`/`DG-3`, DC buses) (Ch. 8.2, 8.3)
+  - Turbine-generator, feedwater, condensate, and circulating water ratings (Ch. 10)
+- [ ] Catalog `/home/lemion/Documents/egs/references/` into `docs/reference_index.md` (mapping all 40 images to CGS panel IDs, systems, and visible component tags)
+
+---
+
+## Phase 1: GDScript Port of `ndiffusion` (`sim/neutronics/`)
+Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusion) (C++17 multigroup finite-volume neutron diffusion) cleanly into strictly typed GDScript (`PackedFloat64Array` / `PackedInt32Array`).
+
+- [ ] Audit upstream `ndiffusion` C++17 headers/sources (`types.hpp`, `solver_detail.hpp`, `solver_1d.*`, `solver_2d.*`, `docs/theory/`)
+- [ ] Port core data structures (`sim/neutronics/types.gd`):
+  - `Materials` (`n_mat`, `n_groups`, `D`, `removal`, `scatter`, `chi`, `nusigf`, `vel`, `chi_d`)
+  - `BoundaryCondition` (Robin BC: `A * phi + B * J = 0` covering vacuum, reflective, albedo)
+  - `KineticsData` (6 delayed neutron precursor groups: `beta_i`, `lambda_i`, `chi_d`)
+  - `SolverResult` (`keff`, `flux`, `precursors`, `iterations`, `residual`, `converged`)
+- [ ] Port 1-D finite-volume multigroup solver (`sim/neutronics/solver_1d.gd`):
+  - Slab, Cylinder, and Sphere geometries
+  - Matrix-free Gauss-Seidel group sweep + Thomas tridiagonal inner solve
+  - `KEigenSolver1D`, `FixedSourceSolver1D`, `TimeDependentSolver1D` (theta-weighted / Crank-Nicolson + delayed precursors + time-dependent external source for SRM startup)
+- [ ] Port 2-D structured XY / RZ finite-volume multigroup solver (`sim/neutronics/solver_2d.gd`):
+  - Matrix-free Gauss-Seidel group sweep + Jacobi-preconditioned Conjugate Gradient (PCG) inner solve
+  - `KEigenSolver2D`, `FixedSourceSolver2D`, `TimeDependentSolver2D`
+- [ ] Build BWR/5 coupled 3-D core neutronics model (`sim/neutronics/bwr_core_neutronics.gd`):
+  - 2-group cross-section parameterization as a function of local void fraction $\alpha$, fuel temperature $T_f$ (Doppler), moderator temperature $T_m$, control rod insertion notch (`00`–`48`), Xenon-135, Samarium-149, and soluble boron (SLC)
+  - Coupled 2-D radial XY core map (764-bundle / 185-control-cell layout) + 1-D axial boiling-channel synthesis (or direct 3-D structured FVM extension of `ndiffusion`'s PCG solver if frame budget permits — benchmark in Godot 4.7.2!)
+  - Local power distribution feeding 43 LPRM strings (4 axial levels A/B/C/D = 172 detectors), 4 SRMs, 8 IRMs, and APRMs
+- [ ] Verify against `ndiffusion` analytical & published benchmarks in `tests/test_neutronics.gd`:
+  - Bare U-235 1-group sphere (`keff = 1.00000` ± `1e-5`)
+  - 2-group 1-D/2-D benchmarks (TWIGL transient & IAEA/Ringhals BWR benchmark)
+  - Performance benchmark: confirm real-time step budget (< 8 ms/tick) in headless Godot
+
+---
+
+## Phase 2: CGS BWR/5 Thermal-Hydraulics, Core Internals & CRD (`sim/thermal_hydraulics/`, `sim/control/`)
+- [ ] **Fuel & Clad Thermal Model**: Radial UO2 pellet → gap → Zircaloy-2 clad heat conduction, decay heat (ANS-5.1 11-group or 6-group fission product decay heat), LHGR / MCPR / APLHGR thermal limits
+- [ ] **Axial Two-Phase Boiling Channel**: Subcooled & bulk boiling, drift-flux void fraction correlation, core pressure drop, natural circulation vs. forced recirculation flow
+- [ ] **Reactor Pressure Vessel (RPV)**:
+  - Saturated steam dome & downcomer mass/energy balance
+  - Vessel pressure, saturation temperature, narrow-range / wide-range / fuel-zone / upset water level transmitters (corrected for vessel pressure & reference leg temperature)
+  - Steam separators & dryers (carryover/carryunder)
+  - Main Steam Lines (4 lines), inboard/outboard MSIVs, 18 Main Steam SRVs (spring safety, relief, LLS, ADS)
+- [ ] **Reactor Recirculation System (RRC)**:
+  - 2 external loops (`RRC-P-1A`, `RRC-P-1B`), 20 internal jet pumps, Adjustable Speed Drives (ASD) / flow control, pump trip & runback logic, BWR Power-to-Flow operating map (MELLLA+ / stability exclusion region)
+- [ ] **Control Rod Drive (CRD) & Reactivity Control**:
+  - 185 cruciform rods, notches `00` (Full In) to `48` (Full Out), CRD hydraulic supply pumps, cooling water, drive water pressure, scram accumulators (`< 7 s` full insertion), Rod Worth Minimizer (RWM) / banked position withdrawal sequence (BPWS), single-rod & gang movement, rod drift & stuck-rod fault states
+- [ ] **Neutron Monitoring System (NMS)**:
+  - 4 SRMs (`SRM-LCRM-600A..D` cps, `SRM-LI-601A..D` period), 8 IRMs (ranges 1–10), 43 LPRM strings, APRMs (with thermal power calibration & flow-biased trip), OPRM oscillation detection
+
+---
+
+## Phase 3: Balance of Plant, Electrical & Engineered Safety Features (`sim/`)
+- [ ] **Steam & Power Conversion (FSAR Ch. 10)**:
+  - Main Turbine (1800 rpm, HP + 3 LP, stop/control/combined intermediate valves), EHC pressure & load regulator, Turbine Bypass Valves (steam dump to condenser)
+  - Main Condenser (vacuum, hotwell level, SJAE/offgas), Circulating Water (3 CW pumps, cooling towers)
+  - Condensate & Feedwater: 3 Condensate Pumps, 3 Condensate Booster Pumps, feedwater heaters, 2 Turbine-Driven Reactor Feedwater Pumps (TDRFPs), digital 1-element / 3-element Feedwater Level Control (FWLC)
+- [ ] **Electrical Distribution (FSAR Ch. 8)**:
+  - 500 kV / 230 kV / 115 kV offsite grid, Main Generator (~1,207 MWe gross, exciter, synchroscope, breaker sync logic)
+  - Unit Auxiliary & Startup Transformers, 4.16 kV Safety Buses (`SM-7`, `SM-8`, `SM-85`), 480 V MCCs, 125 V / 250 V DC battery & charger buses
+  - Emergency Diesel Generators (`DG-1`, `DG-2`, `DG-3` HPCS DG) with auto-start on LOOP/LOCA, load sequencer, and manual paralleling
+- [ ] **RPS & PCIS (FSAR Ch. 7.2, 7.3)**:
+  - Authentic 2-channel / 4-division 1-out-of-2-taken-twice scram logic, Reactor Mode Switch (`SHUTDOWN`, `REFUEL`, `STARTUP/HOT STANDBY`, `RUN`), scram reset & SDV drain
+  - Exact FSAR trip setpoints (high APRM/IRM flux, high RPV pressure, RPV Level 3/2/1/8, MSIV closure, turbine stop/control valve fast closure, high drywell pressure, low condenser vacuum)
+- [ ] **ECCS, Safe Shutdown & Mark II Containment (FSAR Ch. 6, 7.3, 7.4)**:
+  - HPCS, LPCS, RHR Loops A/B/C (LPCI, Shutdown Cooling, Suppression Pool Cooling, Containment Spray), RCIC, ADS (auto/manual inhibit & timer), Standby Liquid Control (SLC)
+  - Mark II Drywell + Wetwell (Suppression Pool) thermal-hydraulics, downcomer steam condensation, vacuum breakers, containment spray & venting
+- [ ] **Annunciator System**:
+  - Authentic ISA-18.1 / CGS tile state machine (`NORMAL` → `ALARM_FLASH` + horn → `ACK_STEADY` → `CLEARED_SLOW_FLASH` / `RESET`), Lamp Test, Silence, Acknowledge, Reset per panel
+
+---
+
+## Phase 4: 3D Main Control Room & Reusable Hardware Kit (`mcr/`)
+- [ ] **Player & Camera Controller (`mcr/player/`)**:
+  - First-person walking around the Main Control Room (WASD + mouse look)
+  - Click-to-focus / smooth zoom onto any benchboard or vertical panel section, free cursor interaction while focused, quick-jump camera bookmarks for panels (`P601`, `P602`, `P603`, `P800s`, etc.)
+  - Live hover inspection tooltip showing exact CGS tag ID, description, and engineering value
+- [ ] **3D Reusable Hardware Components (`mcr/components/`)** modeled directly from `references/`:
+  - CGS teal-blue benchboard & vertical panel geometry with stainless trim, black borders, and color-coded mimic bus tape
+  - GE Edgewise Vertical & Horizontal Analog Meters (curved glass, accurate scales, colored danger/caution bands, smooth damped needle)
+  - GE SBM Pistol-Grip Breaker Switches (with spring-return, pull-to-lock, sync permit)
+  - Metallic Rotary Control Switches (`CLOSE/NOR/OPEN`, `STOP/AUTO/START`, mode switches)
+  - Faceted Red/Green/Amber/Blue/White Jewel Indicator Lights & Backlit Pushbuttons
+  - Overhead Annunciator Panel Modules (e.g., `ANN PANEL P800-C6`) with crisp legible tile text
+  - Full Core Display (FCD) 185-rod illuminated matrix (`FULL IN`, `FULL OUT`, `ACCUM`, `SCRAM`, `DRIFT`) + 4-rod display + rod select pushbutton matrix
+  - Digital/Chart Recorders & Plant Process Computer / SPDS screens
+- [ ] **Control Room Shell & Audio (`mcr/room/`, `assets/`)**:
+  - Accurate horseshoe/wrap-around Main Control Room layout, drop-ceiling fluorescent lighting, carpet, Shift Supervisor desk, stanchions/doors
+  - Procedural/sampled control room audio: switch clacks, breaker thumps, annunciator horns/chimes, ambient HVAC hum
+
+---
+
+## Phase 5: Panel-by-Panel Control Room Population (`mcr/panels/`)
+Build each panel directly from `docs/reference_index.md` + `references/` photos + FSAR Ch. 7/8/10:
+- [ ] **H13-P603** (Reactor Core): Full Core Display, CRD controls, SRM/IRM/APRM meters & status tiles, Reactor Mode Switch, Manual SCRAM pushbuttons, RPS, Recirculation flow/pump controls
+- [ ] **H13-P601** (ECCS & Containment): HPCS, LPCS, RHR A/B/C, RCIC, ADS, Containment isolation & drywell/wetwell instrumentation
+- [ ] **H13-P602** (Reactor Aux & Feedwater): RPV Level Control (FWLC), TDRFP A/B, RWCU, SLC, Main Steam / MSIVs / SRVs
+- [ ] **Electrical Benchboards (`P800` series)**: `BUS SM-7`, `BUS SM-8`, `BUS SM-85`, `DG-1`/`DG-2`/`DG-3`, Backup Power, Main Generator & Synchroscope, `ANN PANEL P800-C6`
+- [ ] **Turbine & BOP Benchboards**: Main Turbine / EHC, Condensate & Booster Pumps, Circulating Water (`CW-P-1A/B/C`), Steam Evaporators, Main Condenser
+
+---
+
+## Phase 6: Operating Modes, Initial Conditions & FSAR Ch. 15 Malfunctions
+- [ ] **Initial Condition (IC) Presets**:
+  - `IC-01`: Cold Shutdown (Mode 4, 100°F, atmospheric, all 185 rods `00`, RHR SDC running)
+  - `IC-02`: Approach to Criticality / Startup (Mode 2, SRM range, ready for BPWS rod pull)
+  - `IC-03`: Hot Standby / Heatup & Pressurization (Mode 2/3, 500–920 psig)
+  - `IC-04`: Low Power (~15% rated, Turbine Rolling / Ready to Sync)
+  - `IC-05`: 100% Rated Full Power Equilibrium (Mode 1, 3,486 MWt, equilibrium Xenon)
+- [ ] **Instructor / Malfunction Panel (`ui/`)**:
+  - Time acceleration (`1x`, `2x`, `5x`, `10x`, pause), IC save/load, trend plotter
+  - FSAR Ch. 15 Transients: Turbine Trip (with & without bypass), MSIV Closure, Loss of Feedwater, Recirc Pump Trip / Seizure, Control Rod Drop / Continuous Withdrawal, Small/Large Break LOCA, Loss of Offsite Power (LOOP) / Station Blackout (SBO), ATWS
+- [ ] **End-to-End Validation**:
+  - Verify steady-state heat balance at 100% power against FSAR Table 1.3-1 / Ch. 10
+  - Verify Cold Shutdown → Criticality → Heatup → Sync → 100% Power full startup sequence
+  - Verify key FSAR Ch. 15 transient responses (peak pressure, minimum water level, SCRAM timing, ECCS actuation)
+
+---
+
+## Progress Log
+
+- **2026-12-16**: Initialized git repo, configured `.gitignore` (excluding `references/` and `.godot/`), linked `origin` (`https://github.com/LemionLaLemon/vibecoded-cgs.git`), confirmed Godot `4.7.2.stable.official`, and authored `agents.md` and `plan.md`.
