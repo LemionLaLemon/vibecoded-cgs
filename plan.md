@@ -39,7 +39,7 @@ Port [`bwhewe-13/NeutronDiffusion`](https://github.com/bwhewe-13/NeutronDiffusio
   - Slab, Cylinder, and Sphere geometries
   - Matrix-free Gauss-Seidel group sweep + Thomas tridiagonal inner solve
   - `KEigenSolver1D`, `FixedSourceSolver1D`, `TimeDependentSolver1D` (theta-weighted / Crank-Nicolson + delayed precursors + time-dependent external source for SRM startup)
-- [ ] Port 2-D structured XY / RZ finite-volume multigroup solver (`sim/neutronics/keigen_solver_2d.gd` ✅ for `KEigenSolver2D`, CG + GS, matches upstream to 1e-8; `FixedSourceSolver2D` and `TimeDependentSolver2D` ⬜):
+- [x] Port 2-D structured XY / RZ finite-volume multigroup solver: `Structured2DOperator` ✅ (shared stencil + CG), `KEigenSolver2D` ✅, `FixedSourceSolver2D` ✅, `TimeDependentSolver2D` ✅ (theta-weighted, delayed, Aitken). All match the compiled upstream to 1e-7:
   - Matrix-free Gauss-Seidel group sweep + Jacobi-preconditioned Conjugate Gradient (PCG) inner solve
   - `KEigenSolver2D`, `FixedSourceSolver2D`, `TimeDependentSolver2D`
 - [ ] Build BWR/5 coupled 3-D core neutronics model (`sim/neutronics/bwr_core_neutronics.gd`):
@@ -147,3 +147,4 @@ Build each panel directly from `docs/reference_index.md` + `references/` photos 
 - **2026-12-16 (cross-check)**: Compiled upstream ndiffusion (scratch build, not in repo) and ran its driver. Port matches all 10 computed cases. 45/45 headless tests pass.
 - **2026-12-16 (Phase 1, KEigenSolver2D)**: Ported structured XY/RZ k-eigenvalue solver with CG (default) and line-GS inner solvers. Cross-checked against the compiled upstream on 4 cases (XY/RZ × 1g/2g2m), all within 1e-8. Shared helpers: `tridiagonal_solver.gd`, `sweep_floor.gd`, `linalg.gd`. 61/61 headless tests pass.
 - **2026-12-16 (Phase 1, 1-D fixed-source and time-dependent)**: Ported `FixedSourceSolver1D` and `TimeDependentSolver1D` (with delayed neutrons and the Aitken accelerator). Cross-checked against the compiled upstream: fixed source 1g slab and 2g sphere downscatter to 1e-7; kinetics critical stays at 1 and the $0.50 step gives 1.8990090 (BE) and 1.8991404 (CN). Fixed a Materials aliasing bug in `copy()`. 76/76 headless tests pass.
+- **2026-12-16 (Phase 1, 2-D fixed-source and time-dependent)**: Refactored the 2-D stencil and CG into `structured_2d_operator.gd`, then ported `FixedSourceSolver2D` and `TimeDependentSolver2D`. Cross-checked against the compiled upstream (XY/RZ, 1g/2g2m, CG and GS, kinetics BE and CN). 96/96 headless tests pass.

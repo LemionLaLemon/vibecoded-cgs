@@ -301,3 +301,77 @@ func _ones(n: int) -> PackedFloat64Array:
 	out.resize(n)
 	out.fill(1.0)
 	return out
+
+
+## 2-D fixed-source and time-dependent solvers vs compiled upstream (scratch driver).
+func _split_map_rz(nx: int, ny: int, split: int) -> PackedInt32Array:
+	var out: PackedInt32Array = PackedInt32Array()
+	out.resize(nx * ny)
+	for i: int in range(nx):
+		for j: int in range(ny):
+			out[i * ny + j] = 0 if j < split else 1
+	return out
+
+
+func test_2d_fixed_source_matches_upstream(t: Object) -> void:
+	var zf: BoundaryCondition = BoundaryCondition.new(1.0, 0.0)
+	var m1: Materials = _mats(1, 1, [1.0], [0.1], [0.0], [1.0], [0.11])
+	m1.velocity = PackedFloat64Array([2e5])
+	var q_a: PackedFloat64Array = PackedFloat64Array()
+	q_a.resize(100)
+	q_a.fill(1.0)
+	for use_cg: bool in [true, false]:
+		var tag: String = "FS2A %s" % ("CG" if use_cg else "GS")
+		var fs: FixedSourceSolver2D = FixedSourceSolver2D.new(m1, _zero(100), _linspace(0, 20, 11), _linspace(0, 20, 11),
+			KEigenSolver2D.Coords.XY, _bcs(zf, 1), _bcs(zf, 1), 1e-10, 2000, false, use_cg)
+		var res: FixedSourceResult = fs.solve(q_a)
+		t.check(res.converged, "%s converged" % tag)
+		t.check_near(res.flux[0], 9.9232111744, 1e-7, "%s flux cell 0" % tag)
+		t.check_near(res.flux[55], 8.9419272207, 1e-7, "%s flux mid" % tag)
+		t.check_near(res.flux[99], 1.3437990957, 1e-7, "%s flux last" % tag)
+
+	var refl: BoundaryCondition = BoundaryCondition.new(0.0, 1.0)
+	var mrz: Materials = _mats(2, 2, [1.0, 0.4, 1.5, 0.5], [0.05, 0.1, 0.03, 0.08],
+		[0, 0, 0.02, 0, 0, 0, 0.01, 0], [1, 0, 1, 0], [0.012, 0.10, 0, 0])
+	mrz.velocity = PackedFloat64Array([1e7, 2e5, 1e7, 2e5])
+	var q_b: PackedFloat64Array = PackedFloat64Array()
+	q_b.resize(60)
+	q_b.fill(0.0)
+	for c: int in range(30):
+		q_b[c * 2] = 1.0
+	for use_cg: bool in [true, false]:
+		var tag2: String = "FSB rz 2g2m %s" % ("CG" if use_cg else "GS")
+		var fs2: FixedSourceSolver2D = FixedSourceSolver2D.new(mrz, _split_map_rz(6, 5, 3), _linspace(0, 12, 7), _linspace(0, 10, 6),
+			KEigenSolver2D.Coords.RZ, _bcs(zf, 2), _bcs(zf, 2), 1e-10, 2000, false, use_cg)
+		var res2: FixedSourceResult = fs2.solve(q_b)
+		t.check(res2.converged, "%s converged" % tag2)
+		t.check_near(res2.flux[0], 10.8410715822, 1e-7, "%s g0 cell0" % tag2)
+		t.check_near(res2.flux[1], 1.7528642793, 1e-7, "%s g1 cell0" % tag2)
+		t.check_near(res2.flux[59], 0.0472330235, 1e-7, "%s g1 last cell" % tag2)
+
+
+func test_2d_kinetics_matches_upstream(t: Object) -> void:
+	var refl: BoundaryCondition = BoundaryCondition.new(0.0, 1.0)
+	var init: PackedFloat64Array = PackedFloat64Array([1.0, 1.0, 1.0, 1.0])
+	var map: PackedInt32Array = _zero(4)
+	var crit: TimeDependentSolver2D = TimeDependentSolver2D.new(_medium_rho(0.0), map, _linspace(0, 10, 3), _linspace(0, 10, 3),
+		KEigenSolver2D.Coords.XY, _bcs(refl, 1), _bcs(refl, 1), init, 1e-10, 500, false, _kinetics_6g())
+	t.check(crit.valid, "2-D time solver constructs: " + crit.error_message)
+	var rc: TimeDependentResult = crit.run(1.0, 10)
+	t.check_near(rc.flux[0], 1.0, 1e-9, "2-D critical kinetics stays at amplitude 1")
+
+	var bt: float = 0.0
+	for b: float in _kinetics_6g().beta:
+		bt += b
+	var be: TimeDependentSolver2D = TimeDependentSolver2D.new(_medium_rho(0.0), map, _linspace(0, 10, 3), _linspace(0, 10, 3),
+		KEigenSolver2D.Coords.XY, _bcs(refl, 1), _bcs(refl, 1), init, 1e-10, 500, false, _kinetics_6g())
+	be.update_materials(_medium_rho(0.5 * bt))
+	var rb: TimeDependentResult = be.run(1e-5, 2000)
+	t.check_near(rb.flux[0], 1.8990090076, 1e-7, "2-D $0.50 step amplitude (BE) vs upstream")
+
+	var cn: TimeDependentSolver2D = TimeDependentSolver2D.new(_medium_rho(0.0), map, _linspace(0, 10, 3), _linspace(0, 10, 3),
+		KEigenSolver2D.Coords.XY, _bcs(refl, 1), _bcs(refl, 1), init, 1e-10, 500, false, _kinetics_6g(),
+		PackedFloat64Array(), 0.5)
+	cn.update_materials(_medium_rho(0.5 * bt))
+	var rcn: TimeDependentResult = cn.run(1e-5, 2000)
+	t.check_near(rcn.flux[0], 1.8991403596, 1e-7, "2-D $0.50 step amplitude (CN) vs upstream")
