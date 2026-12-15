@@ -220,3 +220,9 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - Three condensate pumps and three condensate booster pumps, each one-third capacity (FSAR 10.4).
 - Turbine 1800 rpm, tandem compound (FSAR 10.2).
 - Open: the number and type of reactor feed pumps (plan says two TDRFPs) is not confirmed in the text I read.
+
+### 18. Reactor mode switch (implemented: `sim/safety/mode_switch.gd`)
+- SHUTDOWN, REFUEL, STARTUP, RUN (FSAR 7.2). IRM upscale and inoperative trips are effective in REFUEL and STARTUP. APRM 15 % fast trip is active in STARTUP. SDV high-level trip bypass requires SHUTDOWN or REFUEL.
+
+### 19. Containment (open)
+- Mark II drywell and suppression pool volumes and the containment thermal model are not implemented. The FSAR text searched so far did not state the free volumes in a usable form. The FSAR 6.2 tables need a closer read before this can be modelled.
