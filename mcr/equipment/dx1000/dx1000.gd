@@ -31,6 +31,12 @@ const FONT_SIZE_VALUE: int = 96
 		decimals = v
 		_refresh()
 ## Channel names printed on the label card under the screen (up to four).
+## Trend screen (pens scrolling down a grid, as on the SRM recorders in photo 08-34-31) instead of digits.
+@export var trend: bool = false:
+	set(v):
+		trend = v
+		if _screen != null:
+			ViewportFace.refresh(_screen)
 @export var card_lines: PackedStringArray = PackedStringArray():
 	set(v):
 		card_lines = v
@@ -42,7 +48,7 @@ var _logo: Control
 
 
 func _ready() -> void:
-	_screen = ViewportFace.attach(self, "Screen", "ScreenView", Vector2i(640, 510), _draw_screen, 0.9)
+	_screen = ViewportFace.attach(self, "Screen", "ScreenView", Vector2i(640, 510), _draw_screen, 0.4)
 	_card = ViewportFace.attach(self, "LabelCard", "CardView", Vector2i(400, 104), _draw_card)
 	_logo = ViewportFace.attach(self, "Logo", "LogoView", Vector2i(320, 56), _draw_logo)
 	ViewportFace.tag_pick_body(self, tag, "screen")
@@ -104,6 +110,9 @@ func _draw_screen() -> void:
 		var ib: Rect2 = Rect2(Vector2(sz.x * (0.725 + k * 0.075), 8), Vector2(sz.x * 0.06, bar - 16))
 		c.draw_rect(ib, Color(0.92, 0.94, 0.97), false, 2.5)
 	c.draw_rect(Rect2(Vector2(sz.x * 0.95, 6), Vector2(sz.x * 0.045, bar - 12)), Color(0.85, 0.12, 0.12))
+	if trend:
+		_draw_trend(c, Rect2(Vector2(0, bar), Vector2(sz.x, sz.y - bar)))
+		return
 	var n: int = maxi(channels.size(), 1)
 	var row_h: float = (sz.y - bar) / n
 	for i: int in range(channels.size()):
@@ -144,3 +153,31 @@ func _draw_logo() -> void:
 	c.draw_string(f, Vector2(2, 46), "YOKOGAWA", HORIZONTAL_ALIGNMENT_LEFT, -1, 50, Color(0.92, 0.92, 0.92))
 	var x: float = 16 + f.get_string_size("YOKOGAWA", HORIZONTAL_ALIGNMENT_LEFT, -1, 50).x
 	c.draw_colored_polygon(PackedVector2Array([Vector2(x, 29), Vector2(x + 15, 14), Vector2(x + 30, 29), Vector2(x + 15, 44)]), Color(0.92, 0.92, 0.92))
+
+
+## Vertical trend: scale strip on top, grid, and two pens drawn as slowly wandering traces.
+func _draw_trend(c: Control, r: Rect2) -> void:
+	var f: Font = ThemeDB.fallback_font
+	var strip: float = 46.0
+	c.draw_rect(Rect2(r.position, Vector2(r.size.x, strip)), Color(0.9, 0.92, 0.95))
+	var pens: Array[Color] = [Color(0.85, 0.12, 0.12), Color(0.12, 0.3, 0.85)]
+	for i: int in range(mini(channels.size(), 2)):
+		c.draw_rect(Rect2(r.position + Vector2(8 + i * r.size.x * 0.5, 8), Vector2(14, 14)), pens[i])
+		c.draw_string(f, r.position + Vector2(28 + i * r.size.x * 0.5, 22), channels[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.1, 0.1, 0.1))
+	var g: Rect2 = Rect2(r.position + Vector2(10, strip + 6), r.size - Vector2(20, strip + 14))
+	c.draw_rect(g, Color(0.97, 0.97, 0.97))
+	for k: int in range(1, 10):
+		var x: float = g.position.x + g.size.x * k / 10.0
+		c.draw_line(Vector2(x, g.position.y), Vector2(x, g.end.y), Color(0.75, 0.78, 0.82), 1.0)
+	for k: int in range(1, 6):
+		var y: float = g.position.y + g.size.y * k / 6.0
+		c.draw_line(Vector2(g.position.x, y), Vector2(g.end.x, y), Color(0.75, 0.78, 0.82), 1.0)
+	for i: int in range(mini(channels.size(), 2)):
+		var pts: PackedVector2Array = PackedVector2Array()
+		var base: float = 0.35 + 0.3 * i
+		for k: int in range(41):
+			var t: float = k / 40.0
+			var xw: float = base + 0.04 * sin(t * 9.0 + i * 2.0) + 0.02 * sin(t * 23.0 + i)
+			pts.append(Vector2(g.position.x + g.size.x * xw, g.position.y + g.size.y * t))
+		c.draw_polyline(pts, pens[i], 3.0)
+	c.draw_rect(g, Color(0.3, 0.3, 0.35), false, 2.0)

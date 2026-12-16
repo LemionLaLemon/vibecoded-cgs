@@ -364,3 +364,32 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
 - **Sizes from the fit:** CRT 0.30 × 0.21 m, NUMAC APRM/RBM 0.28 × 0.175 m, four-rod display 92 mm, mode switch 68 mm, full-core display about 0.88 m across (26.2 mm modules), vertical section 1.45 m above the junction. CRT centre 0.38-0.40 m above the junction.
 - **Upper vertical items** (SRM, SBLC, RPV monitors, annunciators) come from a second homography in photo 08-34-31, using the measured items as control points (3-10 mm residual).
 - **Not camera-matched:** the board ends (CRD, SDV interior, RFW) are only in the wide-angle photo, which has barrel distortion. They are good to about ±3 cm.
+
+## 41. P603 matched to the wide photo 08-34-31
+
+- **Camera.** A pinhole camera with two radial distortion terms is fitted (scipy least squares, soft-L1) to 24 features of known position on the P603 vertical and desk. The rms residual is 24 px on the 4032 px original. The camera stands 1.96 m above the floor and 0.78 m in front of the desk front, looking down 21°, with f = 2410 px (64° vertical field of view) and k1 = -0.061, k2 = 0.113. `mcr/main.gd --p603local=pos,fwd,up,fov --screenshot=…` renders from that pose. `tools/photomatch/undist31.py` removes the lens distortion from the photo and writes the photo, render and blend side by side. `tools/photomatch/bp31.py` back-projects photo pixels onto the face or desk plane. Result: `docs/visual/p603_vs_photo_08-34-31.png`.
+- **Outlines traced.** The black demarcation lines were traced on the undistorted photo and back-projected:
+  - full-core display frame: x -0.425…0.45, bottom h 0.495;
+  - SRM A/B box: notched at its lower left, x -0.84…-0.455, h 0.58…1.06, step at h 0.79 to x -0.72;
+  - SRM C/D: x 0.475…0.832, h 0.57…1.035;
+  - IRM/APRM/RBM regions, left and right, each with a step;
+  - SBLC: x 0.842…1.105, h 0.592…1.015;
+  - RPV red box: x 1.125…1.29, h 0.453…0.907;
+  - RFW region;
+  - SDV and IRM boxes on the desk.
+
+  Corners carry 12 mm chamfers (`poly()` in p603.gd).
+- **Items moved** by 2–7 cm: SRM meter pairs, SRM status blocks, SRM DX1000s, scram group lamps, SBLC meters, lamps and keys, the RPV monitors, CRD lamps, SDV items, scram resets, and the CRD-end joysticks and keypad. Raised items (knobs, collars) project too far back, so their desk positions were taken from the 08-34-28 fit or corrected for height (about +0.02 m of d per 0.02 m of height).
+- **New equipment:**
+  - bypass joystick (octagonal escutcheon, knurled chrome collar, lever with a mushroom knob);
+  - status display (screwed black plate with eight framed windows, at the top left);
+  - SDV ATWS test switch guard;
+  - RFW hand station.
+- **Appearance:**
+  - Paint #9EC3C5 (was the more saturated #8CC6CB), with an overhead field light so the desk reads brighter than the face, as in the photo.
+  - Full-core display: every grid position inside a regular octagon now has a module, each module has a silver frame, unlit lenses are frosted grey and full-out lenses are pink-red.
+  - Rod select buttons: thick black housings on bright base plates with light-grey lenses.
+  - DX1000 screens dimmed; the SRM recorders show trend screens.
+  - Desk front: a 44 mm chrome lip (was a 14 cm nosing).
+  - Edgewise meter: R 135 mm, 40 mm proud.
+

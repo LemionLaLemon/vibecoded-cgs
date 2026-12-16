@@ -261,7 +261,7 @@ def build_materials():
         "aprm": tex_aprm(), "ppc": tex_ppc(), "bargraph": tex_bargraph(), "ann": tex_ann(),
         "rod": tex_rod_display(), "ceiling": tex_ceiling(), "carpet": tex_carpet(),
     }
-    mat("paint", "#8CC6CB", rough=0.55)
+    mat("paint", "#9EC3C5", rough=0.55)
     mat("lower", "#7DB6BC", rough=0.6)
     mat("kick", "#2B3034", rough=0.7)
     mat("steel", "#C9CDD1", metal=0.55, rough=0.32)

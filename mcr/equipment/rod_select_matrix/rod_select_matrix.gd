@@ -30,6 +30,7 @@ func _ready() -> void:
 		xf.append(Transform3D(Basis(), button_position(ij)))
 	xf.append(Transform3D(Basis(), no_rod_sel_position()))
 	MultiMeshUtil.make(self, "Housings", housing, xf)
+	MultiMeshUtil.make(self, "Bases", MultiMeshUtil.part_mesh(BUTTON_SCENE, "Base"), xf)
 	_lens_mesh = lens
 	_xf = xf
 	_recolour()
@@ -61,7 +62,7 @@ var _xf: Array[Transform3D] = []
 func _recolour() -> void:
 	if _lens_mesh == null:
 		return
-	MultiMeshUtil.make_lens_groups(self, "Lens", _lens_mesh, _xf, _colours(), 0.95)
+	MultiMeshUtil.make_lens_groups(self, "Lens", _lens_mesh, _xf, _colours(), 0.80)   # the white lenses read light grey in photo 08-34-31
 
 
 func _build_legends() -> void:
@@ -88,7 +89,7 @@ func _build_legends() -> void:
 	var qm: QuadMesh = QuadMesh.new()
 	qm.size = Vector2(cols * PITCH.x, rows * PITCH.y)
 	quad.mesh = qm
-	quad.position = Vector3(0, 0, 0.0108)
+	quad.position = Vector3(0, 0, 0.0127)
 	var m: StandardMaterial3D = StandardMaterial3D.new()
 	m.albedo_texture = vp.get_texture()
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR

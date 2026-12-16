@@ -38,7 +38,7 @@ func _initialize() -> void:
 	var pm: BoxMesh = BoxMesh.new()
 	pm.size = Vector3(2.0, 2.0, 0.02)
 	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = Color("8cc6cb")
+	mat.albedo_color = Color("9ec3c5")
 	pm.material = mat
 	panel.mesh = pm
 	panel.position = Vector3(0, 0, -0.01)

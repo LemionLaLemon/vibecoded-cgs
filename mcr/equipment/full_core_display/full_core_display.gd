@@ -18,7 +18,7 @@ enum Kind { DRIFT, FULL, ACCUM, BLANK }
 
 const C_WHITE: Color = Color(0.92, 0.92, 0.88)
 const C_GREEN: Color = Color(0.25, 0.95, 0.4)
-const C_RED: Color = Color(1.0, 0.15, 0.12)
+const C_RED: Color = Color(1.0, 0.32, 0.36)   # the FULL OUT filters glow pink-red in the photo
 const C_ORANGE: Color = Color(1.0, 0.5, 0.12)
 const C_BLUE: Color = Color(0.15, 0.55, 1.0)
 const C_DARK: Color = Color(0.08, 0.09, 0.12)
@@ -80,6 +80,34 @@ func _layout() -> void:
 	for c: Array in _cells:
 		_cols = maxi(_cols, c[0] + 1)
 		_rows = maxi(_rows, c[1] + 1)
+	# Every grid position inside the octagon carries a module in the photo; the ones with no rod
+	# function are blank (black lens, silver frame).
+	var used: Dictionary = {}
+	for c: Array in _cells:
+		used[Vector2i(c[0], c[1])] = true
+	var poly: PackedVector2Array = octagon()
+	for col: int in range(-1, _cols + 1):
+		for row: int in range(-1, _rows + 1):
+			if used.has(Vector2i(col, row)):
+				continue
+			var p: Vector3 = cell_position(col, row)
+			var inside: bool = true
+			for dx: float in [-0.5, 0.5]:
+				for dy: float in [-0.5, 0.5]:
+					if not Geometry2D.is_point_in_polygon(Vector2(p.x + dx * PITCH, p.y + dy * PITCH), poly):
+						inside = false
+			if inside:
+				_cells.append([col, row, -1, Kind.BLANK])
+
+
+## The black plate: a regular octagon round the module grid.
+func octagon() -> PackedVector2Array:
+	var hw: float = _cols * PITCH * 0.5 + BORDER
+	var hh: float = _rows * PITCH * 0.5 + BORDER
+	var cut: float = 0.293 * 2.0 * minf(hw, hh)
+	return PackedVector2Array([
+		Vector2(-hw + cut, hh), Vector2(hw - cut, hh), Vector2(hw, hh - cut), Vector2(hw, -hh + cut),
+		Vector2(hw - cut, -hh), Vector2(-hw + cut, -hh), Vector2(-hw, -hh + cut), Vector2(-hw, hh - cut)])
 
 
 func cell_position(col: int, row: int) -> Vector3:
@@ -95,12 +123,37 @@ func _build() -> void:
 	for c: Array in _cells:
 		xf.append(Transform3D(Basis(), cell_position(c[0], c[1])))
 	MultiMeshUtil.make(self, "Housings", housing, xf)
+	MultiMeshUtil.make(self, "Bezels", MultiMeshUtil.part_mesh(CELL_SCENE, "Bezel"), xf)
+	_build_dots()
 	_top_mesh = top
 	_bottom_mesh = bottom
 	_xf = xf
 	_recolour()
 	_build_legends()
 	ViewportFace.tag_pick_body(self, tag, "rod_matrix")
+
+
+## Small yellow marker dots where the 4 x 4 rod groups meet (photo 08-34-31).
+func _build_dots() -> void:
+	var dot: SphereMesh = SphereMesh.new()
+	dot.radius = 0.0016
+	dot.height = 0.0016
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.albedo_color = Color(0.85, 0.7, 0.15)
+	m.emission_enabled = true
+	m.emission = Color(0.9, 0.7, 0.1)
+	m.emission_energy_multiplier = 0.3
+	dot.material = m
+	var occupied: Dictionary = {}
+	for c: Array in _cells:
+		occupied[Vector2i(c[0], c[1])] = true
+	var xf: Array[Transform3D] = []
+	for col: int in range(4, _cols, 4):
+		for row: int in range(4, _rows, 4):
+			if occupied.has(Vector2i(col, row)) and occupied.has(Vector2i(col - 1, row - 1)):
+				var p: Vector3 = (cell_position(col, row) + cell_position(col - 1, row - 1)) * 0.5
+				xf.append(Transform3D(Basis(), Vector3(p.x, p.y, 0.0095)))
+	MultiMeshUtil.make(self, "Dots", dot, xf)
 
 
 func _notch(k: int) -> int:
@@ -124,8 +177,9 @@ func _colours(top: bool) -> Array[Color]:
 				lit = 0.05 if top else (1.0 if _flag(drift, k) else 0.05)
 			Kind.FULL:
 				if top:
-					col = C_GREEN
-					lit = 1.0 if _notch(k) == 0 else 0.0
+					# the FULL OUT lamp floods the whole frosted lens red in the photo; FULL IN lights green
+					col = C_GREEN if _notch(k) != 48 else C_RED
+					lit = 1.0 if _notch(k) == 0 or _notch(k) == 48 else 0.0
 				else:
 					# FULL OUT lights red: at power almost every rod is full out, which gives the red
 					# pattern in photo 08-34-31 (APRMs reading ~101 %).
@@ -149,17 +203,15 @@ var _xf: Array[Transform3D] = []
 func _recolour() -> void:
 	if _top_mesh == null:
 		return
-	MultiMeshUtil.make_lens_groups(self, "LensTop", _top_mesh, _xf, _colours(true))
-	MultiMeshUtil.make_lens_groups(self, "LensBottom", _bottom_mesh, _xf, _colours(false))
+	# unlit lenses are frosted pale grey with black legends, as in photo 08-34-31
+	MultiMeshUtil.make_lens_groups(self, "LensTop", _top_mesh, _xf, _colours(true), 0.1, 0.58)
+	MultiMeshUtil.make_lens_groups(self, "LensBottom", _bottom_mesh, _xf, _colours(false), 0.1, 0.58)
 
 
 func _build_plate() -> void:
 	var hw: float = _cols * PITCH * 0.5 + BORDER
 	var hh: float = _rows * PITCH * 0.5 + BORDER
-	var cut: float = 8.0 * PITCH
-	var poly: PackedVector2Array = PackedVector2Array([
-		Vector2(-hw + cut, hh), Vector2(hw - cut, hh), Vector2(hw, hh - cut), Vector2(hw, -hh + cut),
-		Vector2(hw - cut, -hh), Vector2(-hw + cut, -hh), Vector2(-hw, -hh + cut), Vector2(-hw, hh - cut)])
+	var poly: PackedVector2Array = octagon()
 	var mi: MeshInstance3D = get_node_or_null("Plate")
 	if mi == null:
 		mi = MeshInstance3D.new()

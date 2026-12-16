@@ -32,7 +32,22 @@ func _ready() -> void:
 			# photo-match camera in P603 vertical-face coordinates (origin CRT centre):
 			# x, h, out, fwd x/y/z, up x/y/z, vertical fov (see docs/cgs_design_data.md section 40)
 			panel_cam = a.trim_prefix("--p603cam=").split_floats(",")
-	if headless_shot and panel_cam.size() == 10:
+	var local_cam: PackedFloat64Array = PackedFloat64Array()
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--p603local="):
+			# photo-match camera in P603 scene coordinates: pos x/y/z, fwd x/y/z, up x/y/z, vertical fov
+			local_cam = a.trim_prefix("--p603local=").split_floats(",")
+	if headless_shot and local_cam.size() == 10:
+		var p603l: Node3D = room.find_child("H13_P603", true, false)
+		var gl: Transform3D = p603l.global_transform if p603l.is_inside_tree() else p603l.transform
+		var pl: Vector3 = Vector3(local_cam[0], local_cam[1], local_cam[2])
+		var cam: Camera3D = Camera3D.new()
+		cam.fov = local_cam[9]
+		add_child(cam)
+		cam.look_at_from_position(gl * pl, gl * (pl + Vector3(local_cam[3], local_cam[4], local_cam[5])), gl.basis * Vector3(local_cam[6], local_cam[7], local_cam[8]))
+		cam.current = true
+		_cam = cam
+	elif headless_shot and panel_cam.size() == 10:
 		var p603: Node3D = room.find_child("H13_P603", true, false)
 		var crt_h: float = 0.396
 		var o: Transform3D = PanelP603.vert_xf(panel_cam[0], crt_h + panel_cam[1])

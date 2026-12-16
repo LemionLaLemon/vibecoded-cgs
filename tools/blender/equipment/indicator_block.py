@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import eqlib as E  # noqa: E402
 
 P = 0.022
-SIZES = [(2, 3), (3, 2), (1, 2), (6, 1), (4, 6)]
+SIZES = [(2, 3), (3, 2), (1, 2), (6, 1), (4, 6), (4, 2)]
 for cols, rows in SIZES:
     E.reset()
     black = E.material("Housing_Black", "#121213", rough=0.45)

@@ -20,8 +20,8 @@ import eqlib as E  # noqa: E402
 W, H = 0.046, 0.162
 TOP_H, BOT_H = 0.017, 0.016
 WIN_Y0, WIN_Y1 = -H / 2 + BOT_H, H / 2 - TOP_H
-R = 0.170                   # radius of the front arc (glass surface)
-Z_MID = 0.030               # glass stands this far proud at the middle
+R = 0.135                   # radius of the front arc (glass surface)
+Z_MID = 0.040               # glass stands this far proud at the middle (the drums read deep in photo 08-34-31)
 ZC = Z_MID - R              # pivot / arc centre, behind the panel
 RAIL = 0.0025
 

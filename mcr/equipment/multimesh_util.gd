@@ -48,7 +48,7 @@ static func set_lens(mm: MultiMesh, i: int, colour: Color) -> void:
 ## Lens MultiMeshes grouped by colour and lit state (one StandardMaterial per group). colours[i].a is the
 ## lit level (> 0.5 = lit). Replaces any previous groups named <prefix>_*.
 static func make_lens_groups(owner_node: Node3D, prefix: String, mesh: Mesh, xforms: Array[Transform3D],
-		colours: Array[Color], unlit_scale: float = 0.1) -> void:
+		colours: Array[Color], unlit_scale: float = 0.1, unlit_grey: float = -1.0) -> void:
 	for c: Node in owner_node.get_children():
 		if c.name.begins_with(prefix + "_"):
 			owner_node.remove_child(c)
@@ -72,6 +72,11 @@ static func make_lens_groups(owner_node: Node3D, prefix: String, mesh: Mesh, xfo
 			m.emission = Color(col.r, col.g, col.b)
 			m.emission_energy_multiplier = 0.9
 		else:
-			m.albedo_color = Color(col.r * unlit_scale + 0.02, col.g * unlit_scale + 0.02, col.b * unlit_scale + 0.02)
+			if unlit_grey >= 0.0 and col.r + col.g + col.b > 0.5:
+				# frosted lens, unlit: pale grey with a trace of the filter colour
+				m.albedo_color = Color(unlit_grey, unlit_grey, unlit_grey).lerp(col, 0.08)
+				m.roughness = 0.55
+			else:
+				m.albedo_color = Color(col.r * unlit_scale + 0.02, col.g * unlit_scale + 0.02, col.b * unlit_scale + 0.02)
 		make(owner_node, "%s_%d" % [prefix, n], mesh, g["xf"], [], m)
 		n += 1

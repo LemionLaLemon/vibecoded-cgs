@@ -29,15 +29,15 @@ DEPTH = 1.60
 MITRE = math.tan(math.radians(22.5))
 
 PROFILE = [
-    (0.10, 0.00), (0.10, 0.10), (0.045, 0.10), (0.045, 0.80),
-    (0.030, 0.83), (0.012, 0.86), (0.002, 0.885), (0.0, 0.905), (0.006, 0.925), (0.022, 0.938), (0.045, 0.944),
+    (0.10, 0.00), (0.10, 0.10), (0.045, 0.10), (0.045, 0.90),
+    # slim rounded chrome lip along the desk front (photo 08-34-31 and the operator photos), 44 mm tall
+    (0.040, 0.902), (0.022, 0.905), (0.008, 0.912), (0.002, 0.924), (0.006, 0.936), (0.022, 0.943), (0.045, 0.946),
     (0.07, 0.946), (0.697, 1.012),           # desk surface: 0.63 m deep, 6 deg (20.8 x 30.2 mm lattice pitches)
     (0.712, 1.020),                          # small step at the junction
     (0.788, 2.468),                          # vertical face, 1.45 m, 3 deg lean (desk-to-face angle 99 deg)
     (0.80, 2.49), (DEPTH, 2.49), (DEPTH, 0.0),
 ]
-MATS = ["kick", "kick", "lower", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel",
-        "paint", "paint", "paint", "paint", "paint", "paint", None]
+MATS = ["kick", "kick", "lower"] + ["steel"] * 8 + ["paint"] * 6 + [None]
 
 DESK_FRONT = Vector((0.07, 0.946))
 DESK_BACK = Vector((0.697, 1.012))
@@ -46,11 +46,11 @@ VERT_TOP = Vector((0.788, 2.468))
 
 E.reset()
 mats = {
-    "paint": E.material("Panel_Paint", "#8CC6CB", rough=0.55),
+    "paint": E.material("Panel_Paint", "#9EC3C5", rough=0.55),
     "lower": E.material("Panel_Lower", "#83BDC2", rough=0.6),
     "kick": E.material("Kick_Dark", "#2B3034", rough=0.7),
-    "steel": E.material("Nosing_Steel", "#C9CDD0", metal=0.65, rough=0.22),
-    "insert": E.material("Insert_Paint", "#9FD3D6", rough=0.5),
+    "steel": E.material("Nosing_Steel", "#C9CDD0", metal=0.85, rough=0.18),
+    "insert": E.material("Insert_Paint", "#AACFD0", rough=0.5),
     "strip": E.material("Strip_Black", "#151517", rough=0.45),
     "pink": E.material("Scram_Pink", "#D4566A", rough=0.45),
 }

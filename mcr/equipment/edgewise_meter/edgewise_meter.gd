@@ -3,11 +3,11 @@ class_name EdgewiseMeter
 extends Node3D
 ## GE type 180 vertical edgewise meter (P603 SRM LEVEL/PERIOD style). Model: edgewise_meter.blend.
 ## The scale and the unit strip are drawn into SubViewports and shown on the Scale and UnitStrip
-## meshes, which are bands of the meter's curved front (an arc about X, radius 170 mm). The Pointer
+## meshes, which are bands of the meter's curved front (an arc about X, radius 135 mm). The Pointer
 ## swings about its origin, the pivot behind the meter. value is in engineering units.
 
-const POINTER_A0: float = -0.35453   # pointer elevation at the bottom / top of the drawn scale, radians
-const POINTER_A1: float = 0.34803    # (printed by tools/blender/equipment/edgewise_meter.py)
+const POINTER_A0: float = -0.45694   # pointer elevation at the bottom / top of the drawn scale, radians
+const POINTER_A1: float = 0.44825    # (printed by tools/blender/equipment/edgewise_meter.py)
 const SCALE_PX: Vector2i = Vector2i(128, 820)
 const UNIT_PX: Vector2i = Vector2i(58, 820)
 

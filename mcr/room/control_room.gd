@@ -251,7 +251,7 @@ func _build_environment() -> void:
 	env.ambient_light_color = Color(0.95, 0.96, 0.94)
 	env.ambient_light_energy = 0.28
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 0.95
+	env.tonemap_exposure = 0.82
 	# Forward+ only (ignored by the compatibility renderer): contact shading that the flat ambient lacks.
 	env.ssao_enabled = true
 	env.ssao_radius = 0.6
@@ -266,6 +266,17 @@ func _build_environment() -> void:
 	we.name = "Environment"
 	we.environment = env
 	add_child(we)
+	# The troffer field as a whole: light from overhead, so the desks (facing up) read brighter than the
+	# vertical faces, as in the photos.
+	var sky: DirectionalLight3D = DirectionalLight3D.new()
+	sky.name = "CeilingField"
+	sky.rotation_degrees = Vector3(-80.0, 15.0, 0.0)
+	sky.light_energy = 0.40
+	sky.light_color = Color(1.0, 0.98, 0.95)
+	sky.shadow_enabled = true
+	sky.shadow_blur = 3.0
+	sky.directional_shadow_max_distance = 25.0
+	add_child(sky)
 	# Fluorescent troffers: a grid of omni lights just under the ceiling; the ones over the horseshoe
 	# cast soft shadows.
 	var lay: Dictionary = layout()
