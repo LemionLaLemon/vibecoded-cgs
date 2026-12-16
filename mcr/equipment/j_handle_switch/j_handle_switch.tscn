@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://mcr/equipment/j_handle_switch/j_handle_switch.gd" id="2_script"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
-size = Vector3(0.07, 0.07, 0.08)
+size = Vector3(0.072, 0.072, 0.09)
 
 [node name="j_handle_switch" instance=ExtResource("1_model")]
 script = ExtResource("2_script")
