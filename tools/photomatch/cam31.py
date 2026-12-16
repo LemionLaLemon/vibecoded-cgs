@@ -47,5 +47,6 @@ R = rod(sol.x[0:3]); t = sol.x[3:6]; f = sol.x[6]
 fwd = R[2]; up = -R[1]
 print("pos", t.round(3), "fwd", fwd.round(4), "up", up.round(4), "f", round(f,1), "k1 k2", sol.x[7:9].round(4))
 vfov = np.degrees(2*np.arctan(H/2/f)); print("vfov", round(vfov,2))
-np.save("/tmp/claude-1000/-home-lemion/58b3e02d-3f43-4001-abac-df91e6248acb/scratchpad/p603/cam31.npy", sol.x)
+import os
+np.save(os.path.join(os.environ.get("PHOTOMATCH_DIR", "/tmp/photomatch/"), "p603/cam31.npy"), sol.x)
 print("ARG --p603local=%s" % ",".join("%.4f" % v for v in list(t)+list(fwd)+list(up)+[vfov]))

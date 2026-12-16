@@ -4,7 +4,7 @@ from scipy.ndimage import map_coordinates
 import os
 S = os.environ.get("PHOTOMATCH_DIR", "/tmp/photomatch/")
 p = np.load(S + "p603/cam31.npy"); f, k1, k2 = p[6], p[7], p[8]
-src = np.asarray(Image.open("/home/lemion/Documents/egs/references/2026-05-01-08-34-31-968.jpg").convert("RGB"), float)
+src = np.asarray(Image.open(os.path.join(os.path.dirname(__file__), "..", "..", "references", "2026-05-01-08-34-31-968.jpg")).convert("RGB"), float)
 W, H = 4032, 3024; cx, cy = W/2, H/2; OW, OH = 1600, 1200
 v, u = np.mgrid[0:OH, 0:OW].astype(float)
 U, Vv = (u + 0.5) * W / OW, (v + 0.5) * H / OH
