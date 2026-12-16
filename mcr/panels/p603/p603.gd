@@ -32,13 +32,16 @@ const DESK_FRONT: Vector2 = Vector2(0.07, 0.946)
 const DESK_BACK: Vector2 = Vector2(0.697, 1.012)
 const VERT_BASE: Vector2 = Vector2(0.712, 1.020)
 const VERT_TOP: Vector2 = Vector2(0.788, 2.468)
+## Equipment x is measured from the full-core display centre, which sits 0.18 m left of the board centre:
+## the board runs 1.70 m right of it and 1.34 m left at the vertical base (photos 08-34-31, 08-34-41).
+const EQUIP_X: float = -0.18
 
 const KIND_OF: Dictionary = {
 	"edgewise_meter": "meter", "dx1000": "screen", "numac_display": "screen", "crt_monitor": "screen",
 	"four_rod_display": "rod_matrix", "full_core_display": "rod_matrix", "rod_select_matrix": "rod_matrix",
 	"mode_switch": "key_switch", "key_lock_switch": "key_switch", "collared_pushbutton": "pushbutton",
 	"pushbutton": "pushbutton", "square_pushbutton": "pushbutton", "guarded_pushbutton": "pushbutton",
-	"irm_range_switch": "switch", "j_handle_switch": "switch", "joystick_switch": "switch", "test_switch_guard": "switch", "rfw_controller": "screen", "status_display": "lamp", "pistol_grip_switch": "switch",
+	"irm_range_switch": "switch", "j_handle_switch": "switch", "joystick_switch": "switch", "test_switch_guard": "switch", "rfw_controller": "screen", "ma_station": "screen", "status_display": "lamp", "pistol_grip_switch": "switch",
 	"valve_control_switch": "switch", "pilot_light": "lamp", "square_pilot_light": "lamp",
 }
 const PAINT: Color = Color("9ec3c5")
@@ -79,7 +82,7 @@ func build() -> void:
 static func vert_xf(x: float, h: float, lift: float = 0.0) -> Transform3D:
 	var up: Vector3 = Vector3(0.0, VERT_TOP.y - VERT_BASE.y, -(VERT_TOP.x - VERT_BASE.x)).normalized()
 	var n: Vector3 = Vector3(0.0, -up.z, up.y)
-	var base: Vector3 = Vector3(x, VERT_BASE.y, -VERT_BASE.x)
+	var base: Vector3 = Vector3(x + EQUIP_X, VERT_BASE.y, -VERT_BASE.x)
 	return Transform3D(Basis(Vector3.RIGHT, up, n), base + up * h + n * lift)
 
 
@@ -87,7 +90,7 @@ static func vert_xf(x: float, h: float, lift: float = 0.0) -> Transform3D:
 static func desk_xf(x: float, d: float, lift: float = 0.0) -> Transform3D:
 	var up: Vector3 = Vector3(0.0, DESK_BACK.y - DESK_FRONT.y, -(DESK_BACK.x - DESK_FRONT.x)).normalized()
 	var n: Vector3 = Vector3(0.0, -up.z, up.y)
-	var base: Vector3 = Vector3(x, DESK_BACK.y, -DESK_BACK.x)
+	var base: Vector3 = Vector3(x + EQUIP_X, DESK_BACK.y, -DESK_BACK.x)
 	return Transform3D(Basis(Vector3.RIGHT, up, n), base - up * d + n * lift)
 
 
@@ -290,6 +293,17 @@ func _vertical() -> void:
 	put("edgewise_meter", vert_xf(1.178, 0.563), {"unit_text": "PSIG", "max_value": 1200.0, "major_step": 200.0})
 	put("edgewise_meter", vert_xf(1.254, 0.563), {"unit_text": "PSIG", "max_value": 1200.0, "major_step": 200.0})
 
+	# Right end beyond the RPV box (photo 08-34-41): second pair of bypass/inoperable status displays,
+	# a group of four and a pair of edgewise meters, a single pair lower down, and a fifth DX1000.
+	put("status_display", vert_xf(1.42, 0.93), {"caption": "RPS BYPASS AND INOPERABLE"})
+	put("status_display", vert_xf(1.59, 0.93), {"caption": "STATUS DISPLAY - DIV 2"})
+	for k: int in range(4):
+		put("edgewise_meter", vert_xf(1.41 + (k - 1.5) * 0.047, 0.795), {"unit_text": "PERCENT"})
+	for k: int in range(2):
+		put("edgewise_meter", vert_xf(1.59 + (k - 0.5) * 0.047, 0.795), {"unit_text": "PERCENT"})
+		put("edgewise_meter", vert_xf(1.49 + (k - 0.5) * 0.047, 0.55), {"unit_text": "INCHES", "max_value": 60.0, "major_step": 10.0})
+	put("dx1000", vert_xf(1.475, 0.297), {"channels": PackedStringArray(["RX PRESSURE", "RX LEVEL"]), "units": PackedStringArray(["PSIG", "IN"]), "values": PackedFloat32Array([1021.6, 36.9])})
+
 	# RFW control system readouts.
 	put("dx1000", vert_xf(1.077, 0.300), {"channels": PackedStringArray(["TOTAL STEAM FLOW", "TOTAL FEED FLOW"]), "units": PackedStringArray(["MLB/HR", "MLB/HR"]), "values": PackedFloat32Array([14.73, 15.44]), "decimals": 2})
 	put("dx1000", vert_xf(1.282, 0.298), {"channels": PackedStringArray(["SPEED", "SPEED"]), "units": PackedStringArray(["RPM", "RPM"]), "values": PackedFloat32Array([39.61, 36.39]), "decimals": 2})
@@ -297,7 +311,7 @@ func _vertical() -> void:
 	# Left end: bypass blocks, APRM/IRM joystick switches, CRD lamps.
 	put("status_display", vert_xf(-0.98, 0.955), {"colours": PackedStringArray(["white", "white", "yellow", "yellow", "white", "white", "yellow", "yellow"]),
 		"lit": PackedInt32Array([2, 3, 6, 7]), "caption": "SRM BYPASS AND INOPERABLE"})
-	put("status_display", vert_xf(-0.838, 0.965), {"caption": "IRM BYPASS AND INOPERABLE\nSTATUS DISPLAY - DIV 1"})
+	put("status_display", vert_xf(-0.838, 0.955), {"caption": "IRM BYPASS AND INOPERABLE\nSTATUS DISPLAY - DIV 1"})
 	put("joystick_switch", vert_xf(-1.063, 0.503), {"tag": "IRM BYPASS", "tilt_deg": 62.0, "tilt_dir_deg": 180.0})
 	put("joystick_switch", vert_xf(-0.842, 0.502), {"tag": "APRM BYPASS", "tilt_deg": 62.0, "tilt_dir_deg": 180.0})
 	put("joystick_switch", vert_xf(1.047, 0.489), {"tag": "RBM BYPASS", "tilt_deg": 62.0, "tilt_dir_deg": 0.0})
@@ -312,7 +326,7 @@ func _vertical() -> void:
 
 	# Annunciator boxes, flat on the vertical face (nameplates centred under them, photo 08-34-31/41).
 	put("annunciator_box", vert_xf(1.13, 1.205), {"box_name": "ANN PANEL P603-A8", "rows": 6, "cols": 8, "legends": A8_LEGENDS})
-	put("annunciator_box", vert_xf(-1.03, 1.245), {"box_name": "ANN PANEL", "rows": 6, "cols": 8})
+	put("annunciator_box", vert_xf(-1.03, 1.217), {"box_name": "ANN PANEL", "rows": 6, "cols": 8})
 
 	# Demarcation lines, traced in the undistorted photo 08-34-31 and projected onto the face through its
 	# fitted camera (docs/cgs_design_data.md section 41). Corners carry the panel's small chamfers.
@@ -424,7 +438,7 @@ func _desk() -> void:
 		plate("REACTOR SCRAM\n" + logic, desk_xf(x, 0.49), 0.065, 0.019)
 
 	# CRD system (left end) and RFW control (right end), wide photo only.
-	outline(dk, -1.30, 0.005, -0.77, 0.615)
+	poly(dk, [Vector2(-0.77, 0.005), Vector2(-1.28, 0.005), Vector2(-1.03, 0.615), Vector2(-0.77, 0.615)])
 	put("joystick_switch", desk_xf(-0.99, 0.05), {"tilt_deg": 8.0, "tilt_dir_deg": 90.0})
 	plate("IRM DETECTOR\nDRIVE", desk_xf(-0.93, 0.045), 0.05, 0.014)
 	indicator_block(desk_xf(-0.86, 0.235), 4, 6, [], "cream")
@@ -434,8 +448,10 @@ func _desk() -> void:
 	put("rfw_controller", desk_xf(1.31, 0.065), {"tag": "RFW CONTROL STATION", "scale": Vector3(1.0, 0.8, 1.0)})
 	put("j_handle_switch", desk_xf(1.11, 0.52), {"tag": "REACTOR VESSEL LEVEL CONTROL"})
 	put("j_handle_switch", desk_xf(1.22, 0.52), {"tag": "REACTOR VESSEL LEVEL CONTROL"})
-	for k: int in range(2):
-		var x: float = 1.29 + k * 0.07
-		put("square_pilot_light", desk_xf(x, 0.40), {"colour": "amber", "lit": false})
-		put("pushbutton", desk_xf(x, 0.52), {})
-		plate("RESET", desk_xf(x, 0.48), 0.05, 0.014)
+	# Right end of the desk (photo 08-34-41): RFW manual/auto station, three amber lamps over pushbuttons.
+	put("ma_station", desk_xf(1.30, 0.26), {"tag": "RFW MASTER FLOW CONTROLLER"})
+	for k: int in range(3):
+		var x: float = 1.32 + k * 0.07
+		put("square_pilot_light", desk_xf(x, 0.38), {"colour": "amber", "lit": false})
+		put("pushbutton", desk_xf(x, 0.45), {})
+		plate("RESET", desk_xf(x, 0.415), 0.05, 0.012)

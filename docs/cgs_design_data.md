@@ -392,4 +392,13 @@ Inputs from the FSAR: core flow 108.5 Mlb/hr, core inlet enthalpy 528.5 Btu/lb, 
   - DX1000 screens dimmed; the SRM recorders show trend screens.
   - Desk front: a 44 mm chrome lip (was a 14 cm nosing).
   - Edgewise meter: R 135 mm, 40 mm proud.
+- **The board is not centred on the full-core display.** Photo 08-34-41 (camera fitted the same way, `tools/photomatch/cam41.py`) shows P603 running about 1.70 m right of the full-core display at the vertical base, and about 1.34 m left of it. Equipment coordinates stay measured from the full-core display centre; `EQUIP_X = -0.18` (p603.gd, p603_shell.py) places that point 0.18 m left of the board centre. The shell is unchanged and still centred on the floor-plan segment.
+- **Right end (08-34-41), now modelled:**
+  - vertical face: a second pair of bypass/inoperable status displays at h 0.93 (x 1.42, 1.59), a group of four edgewise meters (x 1.41, h 0.795), a pair beside it (x 1.59), a single pair lower down (x 1.49, h 0.55), and a fifth DX1000 at x 1.475;
+  - desk: the RFW manual/auto station (`ma_station`, silver case with a bar-graph window) at (1.30, 0.26), and three amber lamps over RESET pushbuttons at x 1.32/1.39/1.46. The pistol grips at (1.11, 0.52) and (1.22, 0.52) and the RFW hand station were confirmed.
+- **Corrected after the in-game check:**
+  - Full-core display plate chamfer: computed so that every rod module sits inside the octagon (modules had stuck out at the corners).
+  - DX1000 lower front re-measured: LED slot, label card at x -36..+25 mm, an 8 × 4.5 mm ESC key, and the DISP/ENTER key as a 25 mm rounded diamond with an arrow on each lobe.
+  - Annunciator boxes: flat 28 mm black boxes with a 40 mm bottom border carrying the nameplate and row numbers on the left border. Each window is a cream moulding with a raised rim and a recessed legend face.
+  - The two left status displays are level at h 0.955, with the left annunciator box just above them.
 

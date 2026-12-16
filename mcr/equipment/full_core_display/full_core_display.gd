@@ -44,6 +44,7 @@ const C_DARK: Color = Color(0.08, 0.09, 0.12)
 		_recolour()
 
 var _cells: Array = []   # [col, row, rod index, Kind]
+var _cut: float = 0.0
 var _cols: int = 0
 var _rows: int = 0
 var _legend_vp: SubViewport
@@ -85,6 +86,14 @@ func _layout() -> void:
 	var used: Dictionary = {}
 	for c: Array in _cells:
 		used[Vector2i(c[0], c[1])] = true
+	# Chamfer the plate just clear of the outermost rod modules (their outer corners plus the border).
+	var hw: float = _cols * PITCH * 0.5 + BORDER
+	var hh: float = _rows * PITCH * 0.5 + BORDER
+	var reach: float = 0.0
+	for c: Array in _cells:
+		var p: Vector3 = cell_position(c[0], c[1])
+		reach = maxf(reach, absf(p.x) + absf(p.y) + PITCH)
+	_cut = maxf(0.0, hw + hh - reach - BORDER * 1.41)
 	var poly: PackedVector2Array = octagon()
 	for col: int in range(-1, _cols + 1):
 		for row: int in range(-1, _rows + 1):
@@ -104,7 +113,7 @@ func _layout() -> void:
 func octagon() -> PackedVector2Array:
 	var hw: float = _cols * PITCH * 0.5 + BORDER
 	var hh: float = _rows * PITCH * 0.5 + BORDER
-	var cut: float = 0.293 * 2.0 * minf(hw, hh)
+	var cut: float = _cut
 	return PackedVector2Array([
 		Vector2(-hw + cut, hh), Vector2(hw - cut, hh), Vector2(hw, hh - cut), Vector2(hw, -hh + cut),
 		Vector2(hw - cut, -hh), Vector2(-hw + cut, -hh), Vector2(-hw, -hh + cut), Vector2(-hw, hh - cut)])

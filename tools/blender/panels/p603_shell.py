@@ -121,12 +121,16 @@ p.box(-0.12, 0.70, -0.030, 0.12, 0.72, -0.022, mats["kick"])      # recessed pul
 p.build(bevel=0.003)
 
 # Panel inserts (same coordinates as p603.gd).
+# Equipment coordinates are measured from the full-core display centre, which sits 0.18 m left of the
+# board centre (the board runs 1.70 m right of it and 1.34 m left at the vertical base; photos 08-34-31,
+# 08-34-41). EQUIP_X converts them to shell coordinates; mcr/panels/p603/p603.gd uses the same offset.
+EQUIP_X = -0.18
 p = E.Part("Inserts")
-plate_on(p, "vertical", -0.165, 0.185, 0.21, 0.50, 0.004, mats["insert"])          # CRT insert
-plate_on(p, "desk", -0.44, -0.325, 0.10, 0.57, 0.003, mats["strip"])              # STABILIZER VALVES strip
-plate_on(p, "desk", 0.322, 0.432, 0.105, 0.575, 0.003, mats["strip"])             # RDCS STATUS strip
+plate_on(p, "vertical", -0.165 + EQUIP_X, 0.185 + EQUIP_X, 0.21, 0.50, 0.004, mats["insert"])     # CRT insert
+plate_on(p, "desk", -0.44 + EQUIP_X, -0.325 + EQUIP_X, 0.10, 0.57, 0.003, mats["strip"])         # STABILIZER VALVES strip
+plate_on(p, "desk", 0.322 + EQUIP_X, 0.432 + EQUIP_X, 0.105, 0.575, 0.003, mats["strip"])        # RDCS STATUS strip
 for cx in (-0.60, 0.60):
-    plate_on(p, "desk", cx - 0.12, cx + 0.12, 0.045, 0.135, 0.002, mats["pink"])  # manual scram plates
+    plate_on(p, "desk", cx - 0.12 + EQUIP_X, cx + 0.12 + EQUIP_X, 0.045, 0.135, 0.002, mats["pink"])  # manual scram plates
 p.build(bevel=0.0015)
 
 out = os.path.join(E.ROOT, "mcr", "panels", "p603")

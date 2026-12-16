@@ -58,11 +58,11 @@ func _ready() -> void:
 		k.name = "KeypadLegend"
 		add_child(k)
 	k.text = "DISP/\nENTER"
-	k.font_size = 24
-	k.pixel_size = 0.00012
+	k.font_size = 20
+	k.pixel_size = 0.000085
 	k.outline_size = 0
 	k.modulate = Color(0.92, 0.92, 0.92)
-	k.position = Vector3(0.0405, -0.055, 0.0176)
+	k.position = Vector3(0.047, -0.050, 0.0175)
 	_refresh()
 
 
@@ -149,9 +149,9 @@ func _draw_card() -> void:
 func _draw_logo() -> void:
 	var c: Control = _logo
 	var f: Font = _bold(0)
-	c.draw_rect(Rect2(Vector2.ZERO, c.size), Color(0.27, 0.3, 0.32))
-	c.draw_string(f, Vector2(2, 46), "YOKOGAWA", HORIZONTAL_ALIGNMENT_LEFT, -1, 50, Color(0.92, 0.92, 0.92))
-	var x: float = 16 + f.get_string_size("YOKOGAWA", HORIZONTAL_ALIGNMENT_LEFT, -1, 50).x
+	c.draw_rect(Rect2(Vector2.ZERO, c.size), Color(0.2, 0.22, 0.24))
+	c.draw_string(f, Vector2(2, 44), "YOKOGAWA", HORIZONTAL_ALIGNMENT_LEFT, -1, 42, Color(0.85, 0.86, 0.86))
+	var x: float = 14 + f.get_string_size("YOKOGAWA", HORIZONTAL_ALIGNMENT_LEFT, -1, 42).x
 	c.draw_colored_polygon(PackedVector2Array([Vector2(x, 29), Vector2(x + 15, 14), Vector2(x + 30, 29), Vector2(x + 15, 44)]), Color(0.92, 0.92, 0.92))
 
 
