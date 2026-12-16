@@ -17,7 +17,7 @@ extends Node3D
 	set(v):
 		legends = v
 		_build()
-@export_enum("white", "yellow", "amber", "green", "red") var colour: String = "white":
+@export_enum("white", "cream", "yellow", "amber", "green", "red") var colour: String = "white":
 	set(v):
 		colour = v
 		_build()

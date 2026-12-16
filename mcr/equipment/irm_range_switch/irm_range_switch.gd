@@ -22,6 +22,11 @@ var _dial: Control
 
 func _ready() -> void:
 	_dial = ViewportFace.attach(self, "Dial", "DialView", Vector2i(300, 320), _draw_dial)
+	var dm: MeshInstance3D = get_node_or_null("Dial")
+	if dm != null and dm.get_surface_override_material(0) is StandardMaterial3D:
+		var mat: StandardMaterial3D = dm.get_surface_override_material(0)
+		mat.metallic = 0.7       # printed straight on the brushed aluminium plate
+		mat.roughness = 0.38
 	ViewportFace.tag_pick_body(self, tag, "switch")
 	Lens.legend(self, "RANGE SWITCH", Vector3(0, -0.012, 0.0045), 0.07, 26, 0.00018, Color(0.2, 0.2, 0.2))
 	var ge: Label3D = Label3D.new()
@@ -54,7 +59,8 @@ func _apply() -> void:
 func _draw_dial() -> void:
 	var c: Control = _dial
 	var f: Font = ThemeDB.fallback_font
-	c.draw_rect(Rect2(Vector2.ZERO, c.size), Color(0.78, 0.79, 0.8))
+	# numbers printed straight on the brushed aluminium (photo 08-34-28): background = plate colour
+	c.draw_rect(Rect2(Vector2.ZERO, c.size), Color(0.72, 0.74, 0.75))
 	# knob centre sits 25 mm above the face bottom edge (face spans y 0.005..0.0835 m, 300 x 320 px)
 	var centre: Vector2 = Vector2(c.size.x * 0.5, c.size.y * (1.0 - (0.030 - 0.005) / 0.0785))
 	for p: int in range(1, POSITIONS + 1):

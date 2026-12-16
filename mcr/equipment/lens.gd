@@ -22,7 +22,7 @@ static func apply(mi: MeshInstance3D, colour: String, lit: bool, glow: float = 1
 		m.emission = c
 		m.emission_energy_multiplier = glow
 	else:
-		m.albedo_color = c.darkened(0.25)
+		m.albedo_color = c.darkened(0.12)
 	for i: int in range(mi.get_surface_override_material_count()):
 		mi.set_surface_override_material(i, m)
 

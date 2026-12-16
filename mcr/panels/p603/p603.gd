@@ -345,7 +345,7 @@ func _desk() -> void:
 	for it: Array in irm:
 		put("irm_range_switch", desk_xf(it[0], it[1]), {"tag": it[2], "knob_colour": it[3], "range_position": 6})
 		plate(it[2], desk_xf(it[0], it[1] - 0.10), 0.075, 0.015)
-		indicator_block(desk_xf(it[0], it[1] - 0.135), 1, 2, ["", "BYPASS"], "white")
+		indicator_block(desk_xf(it[0], it[1] - 0.135), 1, 2, ["", "BYPASS"], "cream")
 	outline(dk, -0.735, 0.16, -0.48, 0.39)
 	outline(dk, 0.48, 0.16, 0.735, 0.39)
 	plate("IRM RANGE SELECT", desk_xf(-0.607, 0.168), 0.10, 0.014)
