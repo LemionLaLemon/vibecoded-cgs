@@ -20,7 +20,7 @@ func _ready() -> void:
 		if a.begins_with("--cam="):
 			# debug camera for screenshots: --cam=x,y,z,look_x,look_y,look_z (camera height is y)
 			var v: PackedFloat64Array = a.trim_prefix("--cam=").split_floats(",")
-			stand = Vector3(v[0], v[1] - 1.6, v[2])
+			stand = Vector3(v[0], v[1] - FirstPersonPlayer.EYE_HEIGHT, v[2])
 			look = Vector3(v[3], v[4], v[5])
 	var headless_shot: bool = false
 	for a: String in OS.get_cmdline_user_args():
@@ -48,7 +48,7 @@ func _ready() -> void:
 		_cam = cam
 	elif headless_shot:
 		var cam: Camera3D = Camera3D.new()
-		cam.position = stand + Vector3(0.0, float(pose.get("eye", 1.6)), 0.0)
+		cam.position = stand + Vector3(0.0, float(pose.get("eye", FirstPersonPlayer.EYE_HEIGHT)), 0.0)
 		add_child(cam)
 		cam.look_at(look)
 		cam.current = true
@@ -68,8 +68,48 @@ func _ready() -> void:
 	layer.add_child(_tip)
 
 	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--figure="):
+			_add_scale_figure(a.trim_prefix("--figure="))
+	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--screenshot="):
 			_capture(a.trim_prefix("--screenshot="))
+
+
+## Debug: a 1.78 m grey figure standing at a board's desk edge, for checking scale against the photos.
+## --figure=P603 or --figure=P603:0.3 (fraction along the board).
+func _add_scale_figure(spec: String) -> void:
+	var parts: PackedStringArray = spec.split(":")
+	var seg: Dictionary = ControlRoomShell._segment(parts[0])
+	if seg.is_empty():
+		return
+	var fr: Dictionary = ControlRoomShell.segment_frame(seg)
+	var t: float = float(parts[1]) if parts.size() > 1 else 0.5
+	var at: Vector3 = fr["a"] + fr["u"] * fr["length"] * t - fr["back"] * 0.30
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_color = Color(0.55, 0.32, 0.30)
+	var fig: Node3D = Node3D.new()
+	fig.position = at
+	fig.look_at_from_position(at, at + fr["back"], Vector3.UP)
+	add_child(fig)
+	var pieces: Array = [
+		[CapsuleMesh, Vector3(0.0, 0.45, 0.0), 0.09, 0.90, Vector3(-0.10, 0, 0)],    # legs
+		[CapsuleMesh, Vector3(0.0, 0.45, 0.0), 0.09, 0.90, Vector3(0.10, 0, 0)],
+		[CapsuleMesh, Vector3(0.0, 1.22, 0.0), 0.19, 0.62, Vector3.ZERO],             # torso
+		[SphereMesh, Vector3(0.0, 1.665, 0.0), 0.115, 0.23, Vector3.ZERO],            # head, top at 1.78 m
+	]
+	for pc: Array in pieces:
+		var mi: MeshInstance3D = MeshInstance3D.new()
+		var m: PrimitiveMesh = CapsuleMesh.new() if pc[0] == CapsuleMesh else SphereMesh.new()
+		if m is CapsuleMesh:
+			(m as CapsuleMesh).radius = pc[2]
+			(m as CapsuleMesh).height = pc[3]
+		else:
+			(m as SphereMesh).radius = pc[2]
+			(m as SphereMesh).height = pc[3]
+		m.material = mat
+		mi.mesh = m
+		mi.position = (pc[1] as Vector3) + (pc[4] as Vector3)
+		fig.add_child(mi)
 
 
 var _tip: Label = null

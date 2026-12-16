@@ -5,7 +5,7 @@ extends CharacterBody3D
 ## WASD moves, mouse looks while the cursor is captured, Escape releases or recaptures the cursor.
 ## Panels are interacted with through the hover picker in main.gd.
 
-const EYE_HEIGHT: float = 1.4
+const EYE_HEIGHT: float = 1.65   # eye of a 1.78 m operator (the man at the desk in the CGS photos)
 const MOUSE_SENS: float = 0.003
 const GRAVITY: float = 9.8
 
